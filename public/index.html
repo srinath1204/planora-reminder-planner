@@ -110,11 +110,45 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#241a55;border:1px solid var(--gold);color:var(--text);padding:12px 20px;border-radius:14px;z-index:95;opacity:0;pointer-events:none;transition:.3s;font-weight:700;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
-/* ===== v1.1.0 Category themes + Festival animations ===== */
+/* ===== v1.2.0 Category themes, shining lights + premium front festival layer ===== */
+:root{--ambient:#8b6cff}
 #themeBg{position:fixed;inset:0;z-index:-3;overflow:hidden;transition:opacity .6s ease;pointer-events:none}
 #themeBg.swap{opacity:.25}
-#themeMotifs,#festivalLayer{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-#festivalLayer{z-index:-1}
+#themeMotifs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+/* Ambient category lights behind content; intensify when a category is selected */
+#ambientLights{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.35;transition:opacity .6s ease}
+body.theme-on #ambientLights{opacity:1}
+#ambientLights i{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform,opacity;
+  background:radial-gradient(circle,var(--ambient) 0%,transparent 68%);animation:ambientDrift 11s ease-in-out infinite}
+#ambientLights i:nth-child(1){width:340px;height:340px;left:-110px;top:-90px;opacity:.5}
+#ambientLights i:nth-child(2){width:300px;height:300px;right:-100px;top:24%;opacity:.42;animation-delay:-4s}
+#ambientLights i:nth-child(3){width:380px;height:380px;left:32%;bottom:-190px;opacity:.34;animation-delay:-8s}
+@keyframes ambientDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,22px) scale(1.14)}}
+/* Festival layer floats IN FRONT of the app (above cards, below menus/modals),
+   pointer-events none so it never blocks icons, text or taps. */
+#festivalLayer{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
+.bokeh{position:absolute;border-radius:50%;filter:blur(7px);will-change:transform,opacity;
+  animation:bokehFloat 9s ease-in-out infinite}
+@keyframes bokehFloat{0%,100%{transform:translateY(0) scale(1);opacity:.16}50%{transform:translateY(-30px) scale(1.18);opacity:.42}}
+.snow{position:absolute;top:-46px;color:#fff;will-change:transform,opacity;animation:snowFall linear infinite}
+.snow.far{filter:blur(1.6px)}
+.snow.near{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 34px rgba(190,225,255,.7)}
+@keyframes snowFall{
+  0%{transform:translate(0,-6vh) rotate(0deg)}
+  25%{transform:translate(2.4vw,24vh) rotate(90deg)}
+  50%{transform:translate(-1.8vw,54vh) rotate(180deg)}
+  75%{transform:translate(2vw,84vh) rotate(270deg)}
+  100%{transform:translate(-1vw,114vh) rotate(350deg)}}
+.santa-wrap{position:absolute;left:-260px;width:220px;animation:santaFly 17s linear infinite;will-change:transform}
+.santa-wrap .santa{position:static;left:auto;width:100%;animation:santaBob 2.6s ease-in-out infinite}
+.santa-wrap::after{content:"✦ ✧ · ✦ ·";position:absolute;right:96%;top:44%;white-space:nowrap;
+  color:#ffe9a8;font-size:15px;letter-spacing:7px;text-shadow:0 0 12px rgba(255,215,120,.95);
+  animation:twinkle 1.5s ease-in-out infinite}
+@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-11px) rotate(1.6deg)}}
+.lantern{position:absolute;top:-8px;transform-origin:top center;animation:sway 5.2s ease-in-out infinite;
+  color:#f6c453;text-shadow:0 0 20px rgba(246,196,83,.95),0 0 46px rgba(246,150,40,.65);will-change:transform}
+.petal{position:absolute;top:-40px;will-change:transform,opacity;animation:snowFall linear infinite;
+  text-shadow:0 0 12px rgba(255,205,80,.65)}
 .motif{position:absolute;opacity:.16;animation:floaty 9s ease-in-out infinite;will-change:transform}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
 .themebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 14px}
@@ -133,10 +167,10 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .diyarow{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-around;pointer-events:none}
 .diya{width:34px;height:18px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#a8541c,#6e3310);position:relative}
 .diya i{position:absolute;left:50%;top:-17px;width:11px;height:17px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
-  background:radial-gradient(circle at 50% 75%,#fff6c9,#ffc93c 55%,#ff7b1c);box-shadow:0 0 18px 6px rgba(255,170,40,.75);
+  background:radial-gradient(circle at 50% 75%,#fff6c9,#ffc93c 55%,#ff7b1c);box-shadow:0 0 24px 9px rgba(255,170,40,.85),0 0 58px 22px rgba(255,140,30,.34);
   transform-origin:bottom center;animation:flicker .5s ease-in-out infinite alternate}
 @keyframes flicker{from{transform:scaleY(.88) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}
-.moon{position:absolute;top:5%;right:7%;font-size:92px;color:#ffe9a8;text-shadow:0 0 34px rgba(255,220,130,.9);animation:twinkle 5s ease-in-out infinite}
+.moon{position:absolute;top:5%;right:7%;font-size:92px;color:#ffe9a8;text-shadow:0 0 34px rgba(255,220,130,.95),0 0 84px rgba(255,210,110,.5);animation:twinkle 5s ease-in-out infinite}
 .sunrays{position:absolute;top:-160px;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(255,205,80,.20) 0 9deg,transparent 9deg 20deg);
   -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);
@@ -145,11 +179,38 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .pookalam{position:absolute;border-radius:50%;opacity:.5;animation:spinSlow 46s linear infinite}
 .tricolour{position:absolute;left:-10%;right:-10%;height:150px;filter:blur(26px);opacity:.5;animation:waveBand 7s ease-in-out infinite}
 @keyframes waveBand{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(2deg)}}
+/* Shining category lights: glow ring + light sweep + pulsing halo */
+.cat{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.cat::before,.ic.shine::before{content:"";position:absolute;inset:-40% -70%;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);
+  transform:translateX(-75%) rotate(4deg);opacity:0}
+.cat:hover,.cat:focus-visible,.cat:active,.cat.on{
+  border-color:var(--catglow,var(--gold));color:var(--text);
+  transform:translateY(-2px) scale(1.025);
+  box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 3px var(--catglow,var(--gold)),0 14px 30px rgba(0,0,0,.4)}
+.cat:hover::before,.cat:focus-visible::before,.cat:active::before,.cat.on::before{opacity:1;animation:shineSweep .85s ease}
+.cat .ic{transition:box-shadow .22s ease,transform .22s ease}
+.cat:hover .ic,.cat:focus-visible .ic,.cat:active .ic,.cat.on .ic{
+  transform:scale(1.09);box-shadow:0 0 20px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
+.cat.on .ic{animation:haloPulse 2.2s ease-in-out infinite}
+.ic.shine{position:relative;overflow:hidden;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.ic.shine:hover,.ic.shine:focus-visible,.ic.shine:active{outline:none;transform:scale(1.08) translateY(-1px);
+  box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
+.ic.shine:hover::before,.ic.shine:focus-visible::before,.ic.shine:active::before{opacity:1;animation:shineSweep .85s ease}
+@keyframes shineSweep{from{transform:translateX(-75%) rotate(4deg)}to{transform:translateX(75%) rotate(4deg)}}
+@keyframes haloPulse{0%,100%{box-shadow:0 0 13px 2px var(--catglow,var(--gold))}50%{box-shadow:0 0 26px 7px var(--catglow,var(--gold))}}
+.toolbar select:focus{border-color:var(--ambient);box-shadow:0 0 16px 1px var(--ambient)}
 body.anim-paused .motif,body.anim-paused .particle,body.anim-paused .sparkle,body.anim-paused .sway,
-body.anim-paused .santa,body.anim-paused .diya i,body.anim-paused .moon,body.anim-paused .sunrays,
+body.anim-paused .santa,body.anim-paused .santa-wrap,body.anim-paused .snow,body.anim-paused .bokeh,
+body.anim-paused .lantern,body.anim-paused .petal,body.anim-paused #ambientLights i,
+body.anim-paused .diya i,body.anim-paused .moon,body.anim-paused .sunrays,
 body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){
-  .motif,.particle,.sparkle,.sway,.santa,.diya i,.moon,.sunrays,.pookalam,.tricolour{animation:none!important}
+  .motif,.particle,.sparkle,.sway,.santa,.santa-wrap,.snow,.bokeh,.lantern,.petal,
+  #ambientLights i,.diya i,.moon,.sunrays,.pookalam,.tricolour{animation:none!important}
+  .cat,.cat .ic,.ic.shine{transition:none}
+  .cat::before,.ic.shine::before{display:none}
+  .cat.on .ic{animation:none!important}
   #themeBg{transition:none}
 }
 </style>
@@ -157,6 +218,7 @@ body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paus
 <body>
 <div id="themeBg" aria-hidden="true"></div>
 <div id="themeMotifs" aria-hidden="true"></div>
+<div id="ambientLights" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="festivalLayer" aria-hidden="true"></div>
 
 <div class="lock" id="lock">
@@ -198,7 +260,7 @@ body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paus
   <section class="view" id="view-planner"></section>
 
   <footer>
-    Planora v1.1.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
+    Planora v1.2.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
     Built with clean TypeScript core architecture (see <b>core/</b> in the repository) + a secure dependency-free Node server.
   </footer>
 </div>
@@ -238,6 +300,9 @@ const I = {
   route:'<circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.4" stroke-dasharray="3.5 3"/>',
   flag:'<path d="M5 21V4"/><path d="M5 4.5c4-2.4 7 2 12 0v8c-5 2-8-2.4-12 0"/>',
   food:'<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 12.5V21"/><path d="M17 3c-1.8 1.6-2.5 4-2.5 6.5 0 2 .8 3 2.5 3V21M17 3v18"/>',
+  eldercare:'<path d="M12 20.5S4.6 15.6 4.6 10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.4 2.8c0 5.2-7.4 10.1-7.4 10.1Z"/><path d="M12 9.5v5M9.5 12h5"/><path d="M3 18.5c2.4 1.8 5.6 2.7 9 2.7s6.6-.9 9-2.7"/>',
+  medclock:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.6 1.6"/><path d="M9.5 3.5h5M12 3.5v2"/><rect x="14.6" y="15.4" width="7" height="3.4" rx="1.7" transform="rotate(-45 18.1 17.1)"/>',
+  medbag:'<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/><path d="M12 11.5v6M9 14.5h6"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-1.8 5.2-5.2 1.8 1.8-5.2 5.2-1.8Z"/>'
 };
 const svg = (name) =>
@@ -253,11 +318,14 @@ const REMINDER_CATS = [
   ["insurance","Insurance","shield","linear-gradient(135deg,#4fe3b1,#0ca678)"],
   ["documents","Documents Expiry","file","linear-gradient(135deg,#ffa94d,#e8590c)"],
   ["medicine","Medicine / Health","pill","linear-gradient(135deg,#63e6be,#12b886)"],
+  ["elder-care","Elder Care","eldercare","linear-gradient(135deg,#ffb3c1,#e64980)"],
+  ["medicine-reminder","Medicine Reminder","medclock","linear-gradient(135deg,#3bc9db,#0b7285)"],
+  ["buy-medicine","Buy Medicine","medbag","linear-gradient(135deg,#ffa94d,#d9480f)"],
   ["vehicle","Vehicle","car","linear-gradient(135deg,#748ffc,#3b5bdb)"],
   ["subscription","Subscription","refresh","linear-gradient(135deg,#da77f2,#862e9c)"],
   ["work","Work","brief","linear-gradient(135deg,#66d9e8,#1098ad)"],
   ["custom","Custom","spark","linear-gradient(135deg,#b197fc,#7048e8)"]
-].map(([id,label,icon,color]) => ({id,label,icon,color}));
+].map(([id,label,icon,color]) => ({id,label,icon,color,glow:(color.match(/#[0-9a-f]{6}/i)||["#f6c453"])[0]}));
 
 const PLANNER_CATS = [
   ["trip","Trip with Friends","users","linear-gradient(135deg,#4dabf7,#1864ab)"],
@@ -272,7 +340,7 @@ const PLANNER_CATS = [
   ["event","Event","flag","linear-gradient(135deg,#ff7ab6,#a61e4d)"],
   ["food","Food Routine","food","linear-gradient(135deg,#a9e34b,#5c940d)"],
   ["custom","Custom","compass","linear-gradient(135deg,#b197fc,#5f3dc4)"]
-].map(([id,label,icon,color]) => ({id,label,icon,color}));
+].map(([id,label,icon,color]) => ({id,label,icon,color,glow:(color.match(/#[0-9a-f]{6}/i)||["#f6c453"])[0]}));
 
 const catOf = (list,id) => list.find(c => c.id === id) || list[list.length-1];
 
@@ -352,7 +420,7 @@ function reminderCard(r){
     : "Remind "+r.advance+(Number(r.advance)===1?" day":" days")+" before";
   return `<article class="card ${r.done?"done":""}">
     <div class="row">
-      <div class="ic" style="background:${c.color}" data-theme-cat="reminders:${esc(r.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
+      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="reminders:${esc(r.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(r.title)}</h4>
         <div class="meta">${esc(c.label)}${r.person?" · "+esc(r.person):""}<br>
@@ -388,7 +456,7 @@ function planCard(p){
     <span class="${s.done?"fin":""}">${esc(s.text)}</span></label></li>`).join("");
   return `<article class="card ${p.status==="done"?"done":""}">
     <div class="row">
-      <div class="ic" style="background:${c.color}" data-theme-cat="planner:${esc(p.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
+      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="planner:${esc(p.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(p.title)}</h4>
         <div class="meta">${esc(c.label)}${p.target?" · target "+esc(fmtDate(p.target)):""}
@@ -502,7 +570,7 @@ function render(){
 /* ---------- Forms ---------- */
 function catGrid(cats,selected,kind){
   return `<div class="catgrid" id="catGrid" data-kind="${kind||""}">${cats.map(c=>`
-    <button type="button" class="cat ${c.id===selected?"on":""}" data-cat="${esc(c.id)}">
+    <button type="button" class="cat ${c.id===selected?"on":""}" data-cat="${esc(c.id)}" style="--catglow:${c.glow}">
       <span class="ic" style="background:${c.color}">${svg(c.icon)}</span>${esc(c.label)}
     </button>`).join("")}</div>`;
 }
@@ -664,6 +732,10 @@ document.addEventListener("click",e=>{
     save(); render();
   }
 });
+document.addEventListener("keydown",e=>{
+  const tc=e.target.closest&&e.target.closest("[data-theme-cat]");
+  if(tc&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tc.click(); }
+});
 document.addEventListener("change",e=>{
   const step=e.target.closest("[data-step]");
   if(step){
@@ -698,7 +770,7 @@ document.querySelectorAll("#tabs button").forEach(b=>{
 });
 
 
-/* ============ v1.1.0 Category themes ============ */
+/* ============ v1.2.0 Category themes ============ */
 /* Every category: own gradient + pattern + floating motif symbols.
    pattern: dots | stripes | rings | grid | waves | rays */
 const THEMES = {
@@ -710,6 +782,9 @@ const THEMES = {
   "reminders:insurance":  ["Insurance","#04291f","#0a5c46","#4fe3b1","⬢","#99f6d8","grid"],
   "reminders:documents":  ["Documents Expiry","#331b06","#7a3d0a","#ffa94d","▤","#ffd8a8","stripes"],
   "reminders:medicine":   ["Medicine / Health","#06302a","#0b6b5c","#63e6be","✚","#b2f2e2","dots"],
+  "reminders:elder-care": ["Elder Care","#38101f","#7a2447","#ff8fab","♥","#ffd6e0","rings"],
+  "reminders:medicine-reminder":["Medicine Reminder","#052e3a","#0b5c6e","#3bc9db","◷","#b2ecf5","dots"],
+  "reminders:buy-medicine":["Buy Medicine","#331c06","#7a3d0a","#ffa94d","✚","#ffe0b3","stripes"],
   "reminders:vehicle":    ["Vehicle","#10182e","#26356b","#748ffc","═","#bac8ff","stripes"],
   "reminders:subscription":["Subscription","#2b0f3d","#5c1e7a","#da77f2","↻","#eebefa","rings"],
   "reminders:work":       ["Work","#062a33","#0b5a6e","#66d9e8","▦","#b2ecf5","grid"],
@@ -767,10 +842,12 @@ function applyTheme(kind, catId){
       layer.appendChild(m);
     }
   }
+  document.documentElement.style.setProperty("--ambient", glow);
+  document.body.classList.toggle("theme-on", key!=="default");
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.1.0 Festival mode ============ */
+/* ============ v1.2.0 Festival mode (premium front layer) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
@@ -828,15 +905,34 @@ const SANTA_SVG = `<svg viewBox="0 0 260 90" fill="none" aria-hidden="true">
   <circle cx="88" cy="16" r="5" fill="#fff"/><path d="M56 38 q10 14 22 2 q-2 16-12 18 q-10-2-10-20Z" fill="#fff"/>
   <rect x="88" y="34" width="20" height="20" rx="3" fill="#2e9e6b"/><path d="M98 34v20M88 44h20" stroke="#ffd98a" stroke-width="3"/>
 </svg>`;
+/* Edge-biased x: most particles hug the sides/top/bottom so centre
+   text and icons stay clear under the front festival layer. */
+function edgeLeft(i){
+  const r=(i*67)%100;
+  if(r<34) return (r%16)+"%";            // left edge band
+  if(r<68) return (84+(r%15))+"%";       // right edge band
+  return (14+((i*37)%72))+"%";           // sparse middle
+}
+function spawnBokeh(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const b=document.createElement("span"); b.className="bokeh";
+    const size=26+((i*29)%64);
+    b.style.width=b.style.height=size+"px";
+    b.style.left=edgeLeft(i+3); b.style.top=((i*43)%88)+"%";
+    b.style.background=`radial-gradient(circle, ${colors[i%colors.length]}cc 0%, transparent 68%)`;
+    b.style.animationDelay=(-i*0.9)+"s"; b.style.animationDuration=(8+(i%5)*1.7)+"s";
+    layer.appendChild(b);
+  }
+}
 function spawnParticles(layer, chars, count, colors, opts={}){
   for(let i=0;i<count;i++){
     const p=document.createElement("span");
     p.className = opts.cls || "particle";
     p.textContent = chars[i%chars.length];
-    p.style.left = ((i*67)%98)+"%";
+    p.style.left = edgeLeft(i);
     p.style.fontSize = (opts.min||12)+((i*11)%(opts.range||16))+"px";
     p.style.color = colors[i%colors.length];
-    p.style.opacity = String(.55+((i*7)%45)/100);
+    p.style.opacity = String(((opts.maxOp||100)-45+((i*7)%45))/100);
     p.style.animationDuration = (opts.dur||9)+((i*13)%7)+"s";
     p.style.animationDelay = (-((i*17)%12))+"s";
     if(opts.top) p.style.top = ((i*41)%86)+"%";
@@ -860,28 +956,38 @@ function renderFestival(){
   if(reducedMotion) return;
   const kind = fest.kind;
   if(kind==="christmas"){
-    spawnParticles(layer,["❄","❅","✦"],36,["#ffffff","#cfe8ff","#ffe9a8"],{min:11,range:18,dur:8});
-    spawnParticles(layer,["●"],18,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc"],{cls:"sparkle",top:true,min:7,range:6});
-    const santa=document.createElement("div"); santa.className="santa";
-    santa.style.top="9%"; santa.innerHTML=SANTA_SVG; layer.appendChild(santa);
+    // Multi-depth snow: tiny blurred far flakes, medium flakes, few large soft near flakes
+    spawnParticles(layer,["❄","·","❅"],14,["#dbeeff","#ffffff"],{cls:"snow far",min:8,range:7,dur:13,maxOp:62});
+    spawnParticles(layer,["❄","❅"],12,["#ffffff","#eaf6ff"],{cls:"snow",min:14,range:10,dur:10,maxOp:82});
+    spawnParticles(layer,["❄"],6,["#ffffff"],{cls:"snow near",min:26,range:16,dur:8,maxOp:72});
+    spawnBokeh(layer,["#ffd98a","#ff9d9d","#9fe8c9","#a5d8ff"],10);
+    spawnParticles(layer,["●"],12,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc"],{cls:"sparkle",top:true,min:6,range:5});
+    const santa=document.createElement("div"); santa.className="santa-wrap";
+    santa.style.top="7%"; santa.innerHTML='<div class="santa">'+SANTA_SVG+"</div>";
+    layer.appendChild(santa);
   } else if(kind==="diwali" || kind==="navratri"){
-    spawnParticles(layer,["✦","✧","●"],34,["#ffd43b","#ff9f43","#ff6b9d","#fff3bf"],{cls:"sparkle",top:true,min:10,range:16});
+    spawnBokeh(layer,["#ffb35c","#ffd98a","#ff8fab"],12);
+    spawnParticles(layer,["✦","✧","●"],30,["#ffd43b","#ff9f43","#ff6b9d","#fff3bf"],{cls:"sparkle",top:true,min:10,range:15});
     diyaRow(layer,7);
     if(kind==="navratri")
       spawnParticles(layer,["●"],16,["#ff9f43","#ffd43b","#ff6b9d"],{cls:"sway",min:12,range:8});
   } else if(kind==="pongal"){
     const sun=document.createElement("div"); sun.className="sunrays"; layer.appendChild(sun);
-    spawnParticles(layer,["●","✿","❦"],26,["#ffd43b","#ff9f43","#a9e34b","#fff3bf"],{min:11,range:14,dur:11});
+    spawnBokeh(layer,["#ffd98a","#ffb35c","#d8f5a2"],10);
+    spawnParticles(layer,["✿","❀","●"],24,["#ffd43b","#ff9f43","#a9e34b","#fff3bf"],{cls:"petal",min:12,range:15,dur:12});
   } else if(kind==="ramzan"){
     const moon=document.createElement("div"); moon.className="moon"; moon.textContent="☾";
     layer.appendChild(moon);
-    spawnParticles(layer,["★","✦"],34,["#ffe9a8","#ffffff","#99f6d8"],{cls:"sparkle",top:true,min:9,range:13});
-    spawnParticles(layer,["⬟"],7,["#f6c453"],{cls:"sway",min:26,range:14});
+    spawnBokeh(layer,["#ffe9a8","#99f6d8","#f6c453"],10);
+    spawnParticles(layer,["★","✦"],30,["#ffe9a8","#ffffff","#99f6d8"],{cls:"sparkle",top:true,min:9,range:12});
+    spawnParticles(layer,["⬟"],7,["#f6c453"],{cls:"lantern",min:26,range:14});
   } else if(kind==="newyear"){
-    spawnParticles(layer,["▮","●","✦"],38,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],{min:10,range:12,dur:7});
+    spawnBokeh(layer,["#ffd98a","#ff9d9d","#a5d8ff","#eebefa"],12);
+    spawnParticles(layer,["▮","●","✦"],34,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],{min:10,range:12,dur:7});
     spawnParticles(layer,["✦"],16,["#fff3bf","#ffd43b"],{cls:"sparkle",top:true,min:14,range:18});
   } else if(kind==="holi"){
-    spawnParticles(layer,["●"],30,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],{min:18,range:34,dur:10});
+    spawnBokeh(layer,["#ff8fab","#ffd43b","#74c0fc","#b197fc"],12);
+    spawnParticles(layer,["●"],26,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],{min:16,range:30,dur:10});
   } else if(kind==="onam"){
     const cols=["#ffd43b","#ff922b","#ff4d8d","#ffffff"];
     for(let i=0;i<4;i++){ const ring=document.createElement("div"); ring.className="pookalam";
@@ -890,13 +996,15 @@ function renderFestival(){
       ring.style.background=`repeating-conic-gradient(${cols[i]} 0 12deg, transparent 12deg 24deg)`;
       ring.style.webkitMaskImage="radial-gradient(circle,transparent 56%,#000 58% 72%,transparent 74%)";
       ring.style.maskImage=ring.style.webkitMaskImage; layer.appendChild(ring); }
-    spawnParticles(layer,["✿","❀"],24,["#ffd43b","#ff9f43","#ffffff"],{min:12,range:14,dur:11});
+    spawnBokeh(layer,["#ffd98a","#ffffff","#ffb35c"],9);
+    spawnParticles(layer,["✿","❀"],22,["#ffd43b","#ff9f43","#ffffff"],{cls:"petal",min:12,range:14,dur:12});
   } else if(kind==="tricolour"){
     [["#ff9933","4%"],["#ffffff","13%"],["#138808","22%"]].forEach(([c,top],i)=>{
       const band=document.createElement("div"); band.className="tricolour";
       band.style.background=c; band.style.top=top; band.style.animationDelay=(-i*1.4)+"s";
       layer.appendChild(band); });
-    spawnParticles(layer,["✦"],18,["#ffffff","#ffd43b"],{cls:"sparkle",top:true,min:10,range:12});
+    spawnBokeh(layer,["#ffb35c","#ffffff","#69db7c"],9);
+    spawnParticles(layer,["✦"],16,["#ffffff","#ffd43b"],{cls:"sparkle",top:true,min:10,range:12});
   }
 }
 /* Pause / resume ambient animations (remembered on this device) */
