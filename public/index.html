@@ -110,7 +110,7 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#241a55;border:1px solid var(--gold);color:var(--text);padding:12px 20px;border-radius:14px;z-index:95;opacity:0;pointer-events:none;transition:.3s;font-weight:700;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
-/* ===== v1.2.0 Category themes, shining lights + premium front festival layer ===== */
+/* ===== v1.3.0 Category themes, shining lights + premium front festival layer ===== */
 :root{--ambient:#8b6cff}
 #themeBg{position:fixed;inset:0;z-index:-3;overflow:hidden;transition:opacity .6s ease;pointer-events:none}
 #themeBg.swap{opacity:.25}
@@ -260,7 +260,7 @@ body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paus
   <section class="view" id="view-planner"></section>
 
   <footer>
-    Planora v1.2.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
+    Planora v1.3.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
     Built with clean TypeScript core architecture (see <b>core/</b> in the repository) + a secure dependency-free Node server.
   </footer>
 </div>
@@ -384,10 +384,10 @@ function seed(){
     reminders:[
       {id:uid(),title:"Amma's birthday (Example)",person:"Amma",category:"birthday",
        date:addDays(t,12),time:"09:00",advance:3,repeat:"yearly",priority:"high",
-       amount:"",notes:"Buy gift + cake. Delete this example anytime.",done:false},
+       amount:"",notes:"Delete this example anytime.",done:false,details:{gift:"Saree + cake"}},
       {id:uid(),title:"Electricity bill due (Example)",person:"",category:"bills",
        date:addDays(t,5),time:"10:00",advance:1,repeat:"monthly",priority:"medium",
-       amount:850,notes:"Pay before due date to avoid fine.",done:false}
+       amount:850,notes:"Pay before due date to avoid fine.",done:false,details:{provider:"TNEB"}}
     ],
     plans:[
       {id:uid(),title:"Weekend trip with friends (Example)",category:"trip",
@@ -430,7 +430,7 @@ function reminderCard(r){
         ${r.notes?"<br>"+esc(r.notes):""}</div>
         <span class="chip ${r.done?"ok":cd.cls}">${r.done?"Done":esc(cd.text)}</span>
         <span class="chip">${esc(adv)}</span>
-        <span class="chip">${esc(r.priority||"medium")} priority</span>
+        <span class="chip">${esc(r.priority||"medium")} priority</span>${detailChips("reminders",r)}
       </div>
     </div>
     <div class="acts">
@@ -466,7 +466,7 @@ function planCard(p){
         ${p.notes?"<br>"+esc(p.notes):""}</div>
         <span class="chip ok">${pct}% done</span>
         ${cd?`<span class="chip ${cd.cls}">${esc(cd.text)}</span>`:""}
-        <span class="chip">${esc(p.status||"planned")}</span>
+        <span class="chip">${esc(p.status||"planned")}</span>${detailChips("planner",p)}
       </div>
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
@@ -532,6 +532,7 @@ function matches(item,f,cats){
   if(f.cat!=="all"&&item.category!==f.cat) return false;
   if(!f.q) return true;
   const hay=(item.title+" "+(item.person||"")+" "+(item.notes||"")+" "+
+    Object.values(item.details||{}).join(" ")+" "+
     catOf(cats,item.category).label).toLowerCase();
   return hay.includes(f.q.toLowerCase());
 }
@@ -567,6 +568,167 @@ function render(){
     s.classList.toggle("on",s.id==="view-"+view));
 }
 
+
+/* ============ v1.3.0 Dynamic per-category form schemas ============
+   Every category defines its own heading, labels, placeholders and
+   extra fields — the form shows only what that category needs.
+   fields: [key, label, type, placeholderOrOptions, "req"?]            */
+const FORM_SCHEMAS = {
+reminders:{
+ birthday:{heading:"Birthday Reminder",sub:"Whose birthday, when to wish, gift plan — Planora reminds you before.",
+  titleLabel:"Whose birthday? *",titlePh:"e.g. Amma",person:null,dateLabel:"Birthday date *",timeLabel:"Wish time",
+  amount:null,advance:3,repeat:"yearly",notesPh:"Cake, gift, surprise plan…",
+  fields:[["gift","Gift plan","text","e.g. Saree + cake"],["turning","Turning age","number","e.g. 55"],["wish","How to wish","select",["Call","Visit","WhatsApp","Party"]]]},
+ anniversary:{heading:"Anniversary Reminder",sub:"Couple names, date and gift — never miss their special day.",
+  titleLabel:"Couple names *",titlePh:"e.g. Appa & Amma",person:null,dateLabel:"Anniversary date *",timeLabel:"Wish time",
+  amount:null,advance:3,repeat:"yearly",notesPh:"Gift, dinner plan…",
+  fields:[["years","Years completing","number","e.g. 30"],["gift","Gift / plan","text","e.g. Dinner + photo frame"]]},
+ favourite:{heading:"Favourite Person",sub:"A special person and their special occasion.",
+  titleLabel:"Person name *",titlePh:"e.g. Priya (best friend)",person:null,dateLabel:"Occasion date *",timeLabel:"Time",
+  amount:null,advance:1,repeat:"yearly",notesPh:"What makes it special…",
+  fields:[["occasion","Occasion","select",["Birthday","Anniversary","Achievement","Reunion","Other"]],["gift","Gift / plan","text","e.g. Book + coffee"]]},
+ important:{heading:"Important Date",sub:"Any date you must not forget.",
+  titleLabel:"What is it? *",titlePh:"e.g. House warming / Exam day",person:null,dateLabel:"Date *",timeLabel:"Time",
+  amount:null,advance:3,repeat:"none",notesPh:"Things to carry / prepare…",
+  fields:[["place","Place","text","e.g. Chennai"],["prepare","Prepare","text","e.g. Documents + photos"]]},
+ bills:{heading:"Bill / EMI Reminder",sub:"Bill name, amount and due date — pay on time, no fine.",
+  titleLabel:"Bill / EMI name *",titlePh:"e.g. EB bill / Home loan EMI",person:null,dateLabel:"Due date *",timeLabel:"Pay by time",
+  amount:"Amount ₹",advance:1,repeat:"monthly",notesPh:"Payment app / autopay note…",
+  fields:[["provider","Provider / bank","text","e.g. TNEB / HDFC"],["account","Account last 4 (optional)","text","e.g. 4821"]]},
+ insurance:{heading:"Insurance Reminder",sub:"Claim or renewal — policy details in one place.",
+  titleLabel:"Insurance name *",titlePh:"e.g. Star Health policy",person:["Policy holder","e.g. Appa"],
+  dateLabel:"Claim / renewal date *",timeLabel:"Time",amount:"Premium ₹",advance:7,repeat:"yearly",
+  notesPh:"Claim documents, agent number…",
+  fields:[["type","Insurance type","select",["Health","Vehicle","Life","Home","Travel","Other"]],
+          ["kind","Claim or Renewal","select",["Renewal","Claim"]],
+          ["company","Company","text","e.g. Star Health"]]},
+ documents:{heading:"Document Expiry",sub:"Licence, passport, RC, warranty — renew before expiry.",
+  titleLabel:"Document name *",titlePh:"e.g. Driving licence",person:["Whose document","e.g. Mine / Appa"],
+  dateLabel:"Expiry date *",timeLabel:null,amount:"Renewal fee ₹",advance:30,repeat:"none",
+  notesPh:"Renewal office / online link…",
+  fields:[["type","Document type","select",["Driving licence","Passport","Vehicle RC","Warranty","ID card","Other"]],
+          ["where","Where kept / last 4 (optional)","text","e.g. Home file · 4821"]]},
+ medicine:{heading:"Health Appointment",sub:"Doctor visit, health check or test appointment.",
+  titleLabel:"Appointment / check-up *",titlePh:"e.g. Full body check-up",person:["For whom","e.g. Amma"],
+  dateLabel:"Appointment date *",timeLabel:"Appointment time",amount:"Approx cost ₹",advance:1,repeat:"none",
+  notesPh:"Reports to carry, fasting needed…",
+  fields:[["hospital","Hospital / doctor","text","e.g. Apollo, Dr. Kumar"],["test","Test / reason","text","e.g. Blood test + ECG"]]},
+ "elder-care":{heading:"Elder Care Reminder",sub:"Doctor visits, BP/sugar checks and care for elders.",
+  titleLabel:"Elder person's name *",titlePh:"e.g. Thatha",person:null,dateLabel:"Care date *",timeLabel:"Care time",
+  amount:null,advance:1,repeat:"weekly",notesPh:"Medicine list, reports to carry…",
+  fields:[["care","Care type","select",["BP check","Sugar check","Doctor visit","Tablet help","Eye check","Physiotherapy","Other"]],
+          ["place","Hospital / place","text","e.g. Home / Govt hospital"]]},
+ "medicine-reminder":{heading:"Medicine Reminder",sub:"Medicine name, dosage and timing — take tablets on time.",
+  titleLabel:"Medicine name *",titlePh:"e.g. Paracetamol 500mg",person:["For whom","e.g. Amma"],
+  dateLabel:"Start date *",timeLabel:"Tablet time",amount:null,advance:0,repeat:"daily",
+  notesPh:"Doctor advice, side effects to watch…",
+  fields:[["dosage","Dosage","text","e.g. 1 tablet","req"],
+          ["when","When","select",["Morning","Afternoon","Night","Morning + Night","Morning + Afternoon + Night"]],
+          ["food","Before / after food","select",["After food","Before food","Any time"]],
+          ["stock","Tablets left","number","e.g. 20"]]},
+ "buy-medicine":{heading:"Buy Medicine",sub:"Pharmacy list — buy before tablets finish.",
+  titleLabel:"Medicine / item to buy *",titlePh:"e.g. BP tablet strip",person:["For whom","e.g. Thatha"],
+  dateLabel:"Buy by date *",timeLabel:null,amount:"Approx amount ₹",advance:1,repeat:"monthly",
+  notesPh:"Prescription needed? Brand name…",
+  fields:[["qty","Quantity","text","e.g. 2 strips"],["pharmacy","Pharmacy / shop","text","e.g. Apollo Pharmacy"]]},
+ vehicle:{heading:"Vehicle Reminder",sub:"Service, PUC, insurance or FC — keep vehicle ready.",
+  titleLabel:"Vehicle name *",titlePh:"e.g. Activa / Swift car",person:null,dateLabel:"Due date *",timeLabel:"Time",
+  amount:"Approx cost ₹",advance:3,repeat:"yearly",notesPh:"RC, insurance copy to carry…",
+  fields:[["vtype","Vehicle type","select",["Bike","Scooter","Car","Auto","Other"]],
+          ["number","Vehicle number","text","e.g. TN 59 AB 1234"],
+          ["work","Work type","select",["Service","PUC","Insurance","FC","Tyre / battery","Other"]],
+          ["centre","Service centre","text","e.g. Honda service, Madurai"]]},
+ subscription:{heading:"Subscription / Recharge",sub:"OTT, mobile recharge, apps — renew before it stops.",
+  titleLabel:"Service name *",titlePh:"e.g. Netflix / Jio recharge",person:null,dateLabel:"Renewal date *",timeLabel:null,
+  amount:"Amount ₹",advance:1,repeat:"monthly",notesPh:"Offer / plan change note…",
+  fields:[["plan","Plan","text","e.g. 239 · 28 days"],["autopay","Auto-pay","select",["No","Yes"]]]},
+ work:{heading:"Work Reminder",sub:"Meeting or task — place, people and time.",
+  titleLabel:"Meeting / task *",titlePh:"e.g. Client call — project review",person:["With whom","e.g. Team / Manager"],
+  dateLabel:"Date *",timeLabel:"Start time",amount:null,advance:0,repeat:"none",notesPh:"Agenda, files to prepare…",
+  fields:[["place","Place / online link","text","e.g. Office / Google Meet"]]},
+ custom:{heading:"Custom Reminder",sub:"Anything else you want Planora to remind you about.",
+  titleLabel:"Title *",titlePh:"e.g. Water the plants",person:["Person (optional)","Name"],
+  dateLabel:"Date *",timeLabel:"Time",amount:"Amount ₹ (optional)",advance:1,repeat:"none",notesPh:"Anything…",
+  fields:[]}
+},
+planner:{
+ trip:{heading:"Trip with Friends",sub:"Destination, friends, budget and steps for the trip.",
+  titleLabel:"Trip name *",titlePh:"e.g. Pondy weekend trip",targetLabel:"Trip start date",budget:"Trip budget ₹",
+  values:null,stepsPh:"Decide place\nBook stay\nPlan route & stops\nPack bags",notesPh:"Stay, food, split expenses…",
+  fields:[["destination","Destination","text","e.g. Pondicherry"],["members","Members","text","e.g. 4 friends"],["travel","Travel by","select",["Car","Bike","Bus","Train","Flight"]]]},
+ places:{heading:"Places to Go",sub:"A place you want to visit, with whom and when.",
+  titleLabel:"Place name *",titlePh:"e.g. Meenakshi temple",targetLabel:"Go on date",budget:"Budget ₹",
+  values:null,stepsPh:"Check timings\nPlan travel\nBook tickets",notesPh:"Best time, things to see…",
+  fields:[["with","With whom","text","e.g. Family"],["city","City / area","text","e.g. Madurai"]]},
+ buy:{heading:"Buy This Month",sub:"Item, price and where to buy — planned buying, no impulse.",
+  titleLabel:"Item to buy *",titlePh:"e.g. Laptop sleeve 16 inch",targetLabel:"Buy by date",budget:"Approx price ₹",
+  values:null,stepsPh:"Compare price\nCheck offers\nBuy",notesPh:"Model, colour, warranty…",
+  fields:[["where","Shop / online","text","e.g. Amazon / local shop"],["priority","Priority","select",["Need","Want","Later"]]]},
+ weight:{heading:"Weight Loss Plan",sub:"Current to target weight, daily routine and weekly check.",
+  titleLabel:"Plan name *",titlePh:"e.g. Lose 10 kg in 3 months",targetLabel:"Target date",budget:null,
+  values:["Current weight","Goal weight","kg"],stepsPh:"Daily 30-min walk\nNo sugar drinks\nMonday weigh-in",
+  notesPh:"Diet plan, walk time…",
+  fields:[["walk","Daily walk (mins)","number","e.g. 30"],["diet","Diet focus","text","e.g. Less rice at night"]]},
+ savings:{heading:"Savings Goal",sub:"Goal amount, saved so far and monthly saving.",
+  titleLabel:"Goal name *",titlePh:"e.g. New bike fund",targetLabel:"Goal date",budget:null,
+  values:["Saved so far","Target amount","₹"],stepsPh:"Open separate account\nMonthly transfer\nTrack monthly",
+  notesPh:"Bank / RD details…",
+  fields:[["monthly","Monthly save ₹","number","e.g. 5000"]]},
+ home:{heading:"Home / Family Plan",sub:"Home work, family function or family needs.",
+  titleLabel:"Plan name *",titlePh:"e.g. Paint the house",targetLabel:"Target date",budget:"Budget ₹",
+  values:null,stepsPh:"List items\nGet quotes\nFinish work",notesPh:"Family notes…",
+  fields:[["who","For whom / where","text","e.g. Home, kitchen"],["help","Help from","text","e.g. Painter / family"]]},
+ project:{heading:"Work / Project Plan",sub:"Project, client, deadline and steps.",
+  titleLabel:"Project name *",titlePh:"e.g. WaitLess hotel pilot",targetLabel:"Deadline",budget:"Budget ₹",
+  values:null,stepsPh:"Plan tasks\nBuild\nTest\nDeliver",notesPh:"Client notes, links…",
+  fields:[["client","Client / team","text","e.g. Hotel owner"],["priority","Priority","select",["High","Medium","Low"]]]},
+ learning:{heading:"Learning Plan",sub:"Course or skill, daily practice and finish date.",
+  titleLabel:"Course / topic *",titlePh:"e.g. Flutter basics",targetLabel:"Finish by date",budget:"Course fee ₹",
+  values:null,stepsPh:"Watch basics\nDaily practice\nBuild mini project",notesPh:"Course link, notes…",
+  fields:[["daily","Daily practice (mins)","number","e.g. 45"],["source","Where learning","text","e.g. YouTube / Udemy"]]},
+ route:{heading:"Route / Stops Plan",sub:"From, to and the stops on the way.",
+  titleLabel:"Journey name *",titlePh:"e.g. Chennai to Dindigul drive",targetLabel:"Travel date",budget:"Travel budget ₹",
+  values:null,stepsPh:"Fuel check\nRest stop\nReach safely",notesPh:"Toll, food stops…",
+  fields:[["from","From","text","e.g. Chennai"],["to","To","text","e.g. Dindigul"],["stops","Stops","text","e.g. Trichy tea stop"]]},
+ event:{heading:"Event Plan",sub:"Function or event — venue, guests and arrangements.",
+  titleLabel:"Event name *",titlePh:"e.g. Amma 60th birthday function",targetLabel:"Event date",budget:"Event budget ₹",
+  values:null,stepsPh:"Book hall\nFood order\nInvite guests",notesPh:"Decoration, photos…",
+  fields:[["venue","Venue","text","e.g. Community hall"],["guests","Guests count","number","e.g. 100"]]},
+ food:{heading:"Food Routine Plan",sub:"Weekly food routine — healthy and simple.",
+  titleLabel:"Routine name *",titlePh:"e.g. Weekday lunch routine",targetLabel:"Start / review date",budget:"Monthly food budget ₹",
+  values:null,stepsPh:"Plan menu\nBuy groceries\nCook / pack lunch",notesPh:"Avoid list, favourites…",
+  fields:[["meals","Meals","select",["Breakfast","Lunch","Dinner","All meals"]],["focus","Focus","text","e.g. More protein, less oil"]]},
+ custom:{heading:"Custom Plan",sub:"Any plan — break it into steps and track progress.",
+  titleLabel:"Plan title *",titlePh:"e.g. My custom plan",targetLabel:"Target date",budget:"Budget ₹ (optional)",
+  values:["Current value","Goal value",""],stepsPh:"Step 1\nStep 2\nStep 3",notesPh:"Notes…",
+  fields:[]}
+}};
+const schemaOf = (kind,catId) =>
+  (FORM_SCHEMAS[kind]||{})[catId] || FORM_SCHEMAS[kind].custom;
+function extraFieldsHtml(schema, details){
+  if(!schema.fields.length) return "";
+  return `<div class="two">${schema.fields.map(([k,label,type,ph,req])=>`
+    <div><label class="f">${esc(label)}${req?" *":""}</label>${
+      type==="select"
+      ? `<select data-detail="${esc(k)}"><option value="">Select…</option>${ph.map(o=>
+          `<option ${details[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+      : `<input data-detail="${esc(k)}" type="${esc(type)}" ${type==="number"?'step="any" min="0"':""}
+           value="${esc(details[k]??"")}" placeholder="${esc(ph||"")}">`
+    }</div>`).join("")}</div>`;
+}
+function readDetails(sheet){
+  const details={};
+  sheet.querySelectorAll("[data-detail]").forEach(el=>{
+    const v=el.value.trim(); if(v!=="") details[el.dataset.detail]=v;
+  });
+  return details;
+}
+function detailChips(kind,item){
+  const schema=schemaOf(kind,item.category), d=item.details||{};
+  return schema.fields.filter(([k])=>d[k]!=null&&d[k]!=="")
+    .map(([k,label])=>`<span class="chip">${esc(label)}: ${esc(d[k])}</span>`).join("");
+}
+
 /* ---------- Forms ---------- */
 function catGrid(cats,selected,kind){
   return `<div class="catgrid" id="catGrid" data-kind="${kind||""}">${cats.map(c=>`
@@ -578,126 +740,166 @@ function openSheet(html){ $("#sheet").innerHTML=html; $("#modal").classList.add(
 function closeSheet(){ $("#modal").classList.remove("on"); }
 
 function reminderForm(existing){
-  const r=existing||{title:"",person:"",category:"birthday",date:todayStr(),time:"09:00",
-    advance:1,repeat:"none",priority:"medium",amount:"",notes:""};
-  openSheet(`
-    <h2>${existing?"Edit":"Add"} Reminder</h2>
-    <p class="sub">Birthday, anniversary, bill, insurance — Planora reminds you before the date.</p>
-    <label class="f">Category</label>${catGrid(REMINDER_CATS,r.category,'reminders')}
-    <label class="f">Title *</label>
-    <input id="f-title" value="${esc(r.title)}" placeholder="e.g. Amma's birthday / EB bill">
-    <label class="f">Person (optional)</label>
-    <input id="f-person" value="${esc(r.person||"")}" placeholder="Favourite person's name">
+  const draft = existing ? {...existing, details:{...(existing.details||{})}}
+    : {title:"",person:"",category:"birthday",date:todayStr(),time:"09:00",
+       advance:3,repeat:"yearly",priority:"medium",amount:"",notes:"",details:{}};
+  const draw = () => {
+    const sc = schemaOf("reminders", draft.category);
+    openSheet(`
+    <h2>${existing?"Edit":"Add"} ${esc(sc.heading)}</h2>
+    <p class="sub">${esc(sc.sub)}</p>
+    <label class="f">Category</label>${catGrid(REMINDER_CATS,draft.category,'reminders')}
+    <label class="f">${esc(sc.titleLabel)}</label>
+    <input id="f-title" value="${esc(draft.title)}" placeholder="${esc(sc.titlePh)}">
+    ${sc.person?`<label class="f">${esc(sc.person[0])}</label>
+    <input id="f-person" value="${esc(draft.person||"")}" placeholder="${esc(sc.person[1])}">`:""}
+    ${extraFieldsHtml(sc, draft.details)}
     <div class="two">
-      <div><label class="f">Date *</label><input id="f-date" type="date" value="${esc(r.date)}"></div>
-      <div><label class="f">Time</label><input id="f-time" type="time" value="${esc(r.time||"09:00")}"></div>
+      <div><label class="f">${esc(sc.dateLabel)}</label><input id="f-date" type="date" value="${esc(draft.date)}"></div>
+      ${sc.timeLabel?`<div><label class="f">${esc(sc.timeLabel)}</label><input id="f-time" type="time" value="${esc(draft.time||"09:00")}"></div>`:""}
     </div>
     <div class="two">
       <div><label class="f">Remind me</label>
         <select id="f-advance">${[[0,"Same day"],[1,"1 day before"],[3,"3 days before"],
           [7,"7 days before"],[30,"30 days before"]].map(([v,l])=>
-          `<option value="${v}" ${Number(r.advance)===v?"selected":""}>${l}</option>`).join("")}</select></div>
+          `<option value="${v}" ${Number(draft.advance)===v?"selected":""}>${l}</option>`).join("")}</select></div>
       <div><label class="f">Repeat</label>
-        <select id="f-repeat">${["none","weekly","monthly","yearly"].map(v=>
-          `<option ${r.repeat===v?"selected":""}>${v}</option>`).join("")}</select></div>
+        <select id="f-repeat">${["none","daily","weekly","monthly","yearly"].map(v=>
+          `<option ${draft.repeat===v?"selected":""}>${v}</option>`).join("")}</select></div>
     </div>
     <div class="two">
       <div><label class="f">Priority</label>
         <select id="f-priority">${["low","medium","high"].map(v=>
-          `<option ${r.priority===v?"selected":""}>${v}</option>`).join("")}</select></div>
-      <div><label class="f">Amount ₹ (bills/insurance)</label>
-        <input id="f-amount" type="number" min="0" value="${esc(r.amount??"")}" placeholder="850"></div>
+          `<option ${draft.priority===v?"selected":""}>${v}</option>`).join("")}</select></div>
+      ${sc.amount?`<div><label class="f">${esc(sc.amount)}</label>
+        <input id="f-amount" type="number" min="0" value="${esc(draft.amount??"")}" placeholder="850"></div>`:""}
     </div>
     <label class="f">Notes</label>
-    <textarea id="f-notes" rows="2" placeholder="Gift idea, policy number, anything…">${esc(r.notes||"")}</textarea>
+    <textarea id="f-notes" rows="2" placeholder="${esc(sc.notesPh)}">${esc(draft.notes||"")}</textarea>
     <div class="foot">
       <button class="btn ghost" data-act="close">Cancel</button>
       <button class="btn gold" id="saveR">${existing?"Save changes":"Add reminder"}</button>
     </div>`);
-  let category=r.category;
-  $("#catGrid").addEventListener("click",e=>{
-    const b=e.target.closest("[data-cat]"); if(!b) return;
-    category=b.dataset.cat;
-    document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
-    applyTheme($("#catGrid").dataset.kind, category);
-  });
-  $("#saveR").onclick=()=>{
-    const title=$("#f-title").value.trim(), date=$("#f-date").value;
-    if(!title||!date){ toast("Title and date are required"); return; }
-    const data={title,person:$("#f-person").value.trim(),category,date,
-      time:$("#f-time").value,advance:Number($("#f-advance").value),
-      repeat:$("#f-repeat").value,priority:$("#f-priority").value,
-      amount:$("#f-amount").value===""?"":Number($("#f-amount").value),
-      notes:$("#f-notes").value.trim()};
-    if(existing) Object.assign(existing,data);
-    else state.reminders.push({id:uid(),done:false,...data});
-    save(); closeSheet(); render(); toast("Reminder saved 🔔");
+    const capture = () => {
+      draft.title=$("#f-title").value; draft.date=$("#f-date").value;
+      const pe=$("#f-person"); if(pe) draft.person=pe.value;
+      const te=$("#f-time"); if(te) draft.time=te.value;
+      draft.advance=Number($("#f-advance").value); draft.repeat=$("#f-repeat").value;
+      draft.priority=$("#f-priority").value;
+      const ae=$("#f-amount"); if(ae) draft.amount=ae.value;
+      draft.notes=$("#f-notes").value;
+      draft.details={...draft.details, ...readDetails($("#sheet"))};
+    };
+    $("#catGrid").addEventListener("click",e=>{
+      const b=e.target.closest("[data-cat]"); if(!b||b.dataset.cat===draft.category) return;
+      capture(); draft.category=b.dataset.cat;
+      const nsc=schemaOf("reminders",draft.category);
+      draft.advance=nsc.advance; draft.repeat=nsc.repeat;
+      if(!nsc.person) draft.person="";
+      if(!nsc.amount) draft.amount="";
+      applyTheme("reminders", draft.category); draw();
+    });
+    $("#saveR").onclick=()=>{
+      capture();
+      const title=draft.title.trim();
+      if(!title||!draft.date){ toast(sc.titleLabel.replace(" *","")+" and date are required"); return; }
+      const missing=sc.fields.find(([k,,, ,req])=>req && !draft.details[k]);
+      if(missing){ toast(missing[1]+" is required"); return; }
+      const data={title,person:(draft.person||"").trim(),category:draft.category,date:draft.date,
+        time:draft.time||"",advance:Number(draft.advance),repeat:draft.repeat,priority:draft.priority,
+        amount:draft.amount===""||draft.amount==null?"":Number(draft.amount),
+        notes:(draft.notes||"").trim(),details:draft.details};
+      if(existing) Object.assign(existing,data);
+      else state.reminders.push({id:uid(),done:false,...data});
+      save(); closeSheet(); render(); toast(sc.heading+" saved 🔔");
+    };
   };
+  draw();
 }
 
 function planForm(existing){
-  const p=existing||{title:"",category:"trip",target:addDays(todayStr(),14),budget:"",
-    status:"planned",current:"",goal:"",unit:"",notes:"",steps:[]};
-  openSheet(`
-    <h2>${existing?"Edit":"Add"} Plan</h2>
-    <p class="sub">Trip, buying, weight loss, savings — break it into steps and track progress.</p>
-    <label class="f">Category</label>${catGrid(PLANNER_CATS,p.category,'planner')}
-    <label class="f">Title *</label>
-    <input id="f-title" value="${esc(p.title)}" placeholder="e.g. Pondy trip with friends">
+  const draft = existing ? {...existing, details:{...(existing.details||{})}}
+    : {title:"",category:"trip",target:addDays(todayStr(),14),budget:"",
+       status:"planned",current:"",goal:"",unit:"",notes:"",steps:[],details:{}};
+  const draw = () => {
+    const sc = schemaOf("planner", draft.category);
+    openSheet(`
+    <h2>${existing?"Edit":"Add"} ${esc(sc.heading)}</h2>
+    <p class="sub">${esc(sc.sub)}</p>
+    <label class="f">Category</label>${catGrid(PLANNER_CATS,draft.category,'planner')}
+    <label class="f">${esc(sc.titleLabel)}</label>
+    <input id="f-title" value="${esc(draft.title)}" placeholder="${esc(sc.titlePh)}">
+    ${extraFieldsHtml(sc, draft.details)}
     <div class="two">
-      <div><label class="f">Target date</label><input id="f-target" type="date" value="${esc(p.target||"")}"></div>
-      <div><label class="f">Budget ₹</label>
-        <input id="f-budget" type="number" min="0" value="${esc(p.budget??"")}" placeholder="8000"></div>
+      <div><label class="f">${esc(sc.targetLabel)}</label><input id="f-target" type="date" value="${esc(draft.target||"")}"></div>
+      ${sc.budget?`<div><label class="f">${esc(sc.budget)}</label>
+        <input id="f-budget" type="number" min="0" value="${esc(draft.budget??"")}" placeholder="8000"></div>`:""}
     </div>
     <div class="two">
       <div><label class="f">Status</label>
         <select id="f-status">${[["planned","Planned"],["in-progress","In progress"],["done","Done"]]
-          .map(([v,l])=>`<option value="${v}" ${p.status===v?"selected":""}>${l}</option>`).join("")}</select></div>
-      <div><label class="f">Unit (kg, ₹, km…)</label>
-        <input id="f-unit" value="${esc(p.unit||"")}" placeholder="kg"></div>
+          .map(([v,l])=>`<option value="${v}" ${draft.status===v?"selected":""}>${l}</option>`).join("")}</select></div>
+      ${sc.values?`<div><label class="f">Unit</label>
+        <input id="f-unit" value="${esc(draft.unit||sc.values[2])}" placeholder="${esc(sc.values[2]||"unit")}"></div>`:""}
     </div>
-    <div class="two">
-      <div><label class="f">Current value</label>
-        <input id="f-current" type="number" step="any" value="${esc(p.current??"")}" placeholder="82"></div>
-      <div><label class="f">Goal value</label>
-        <input id="f-goal" type="number" step="any" value="${esc(p.goal??"")}" placeholder="75"></div>
-    </div>
+    ${sc.values?`<div class="two">
+      <div><label class="f">${esc(sc.values[0])}</label>
+        <input id="f-current" type="number" step="any" value="${esc(draft.current??"")}" placeholder="82"></div>
+      <div><label class="f">${esc(sc.values[1])}</label>
+        <input id="f-goal" type="number" step="any" value="${esc(draft.goal??"")}" placeholder="75"></div>
+    </div>`:""}
     <label class="f">Steps (one per line)</label>
-    <textarea id="f-steps" rows="4" placeholder="Decide place&#10;Book stay&#10;Plan route &amp; stops">${esc((p.steps||[]).map(s=>s.text).join("\n"))}</textarea>
+    <textarea id="f-steps" rows="4" placeholder="${esc(sc.stepsPh)}">${esc((draft.steps||[]).map(s=>s.text).join("\n"))}</textarea>
     <label class="f">Notes</label>
-    <textarea id="f-notes" rows="2">${esc(p.notes||"")}</textarea>
+    <textarea id="f-notes" rows="2" placeholder="${esc(sc.notesPh)}">${esc(draft.notes||"")}</textarea>
     <div class="foot">
       <button class="btn ghost" data-act="close">Cancel</button>
       <button class="btn gold" id="saveP">${existing?"Save changes":"Add plan"}</button>
     </div>`);
-  let category=p.category;
-  $("#catGrid").addEventListener("click",e=>{
-    const b=e.target.closest("[data-cat]"); if(!b) return;
-    category=b.dataset.cat;
-    document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
-    applyTheme($("#catGrid").dataset.kind, category);
-  });
-  $("#saveP").onclick=()=>{
-    const title=$("#f-title").value.trim();
-    if(!title){ toast("Title is required"); return; }
-    const oldSteps=existing?existing.steps||[]:[];
-    const steps=$("#f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean)
-      .map(text=>({text,done:!!(oldSteps.find(o=>o.text===text)||{}).done}));
-    const data={title,category,target:$("#f-target").value,
-      budget:$("#f-budget").value===""?"":Number($("#f-budget").value),
-      status:$("#f-status").value,unit:$("#f-unit").value.trim(),
-      current:$("#f-current").value,goal:$("#f-goal").value,
-      notes:$("#f-notes").value.trim(),steps};
-    if(existing) Object.assign(existing,data);
-    else state.plans.push({id:uid(),...data});
-    save(); closeSheet(); render(); toast("Plan saved 🗺️");
+    const capture = () => {
+      draft.title=$("#f-title").value; draft.target=$("#f-target").value;
+      const be=$("#f-budget"); if(be) draft.budget=be.value;
+      draft.status=$("#f-status").value;
+      const ue=$("#f-unit"); if(ue) draft.unit=ue.value;
+      const ce=$("#f-current"); if(ce) draft.current=ce.value;
+      const ge=$("#f-goal"); if(ge) draft.goal=ge.value;
+      draft.notes=$("#f-notes").value;
+      const old=draft.steps||[];
+      draft.steps=$("#f-steps").value.split("\n").map(x=>x.trim()).filter(Boolean)
+        .map(text=>({text,done:!!(old.find(o=>o.text===text)||{}).done}));
+      draft.details={...draft.details, ...readDetails($("#sheet"))};
+    };
+    $("#catGrid").addEventListener("click",e=>{
+      const b=e.target.closest("[data-cat]"); if(!b||b.dataset.cat===draft.category) return;
+      capture(); draft.category=b.dataset.cat;
+      const nsc=schemaOf("planner",draft.category);
+      if(!nsc.budget) draft.budget="";
+      if(!nsc.values){ draft.current=""; draft.goal=""; draft.unit=""; }
+      else if(!draft.unit) draft.unit=nsc.values[2];
+      applyTheme("planner", draft.category); draw();
+    });
+    $("#saveP").onclick=()=>{
+      capture();
+      const title=draft.title.trim();
+      if(!title){ toast(sc.titleLabel.replace(" *","")+" is required"); return; }
+      const data={title,category:draft.category,target:draft.target,
+        budget:draft.budget===""||draft.budget==null?"":Number(draft.budget),
+        status:draft.status,unit:(draft.unit||"").trim(),
+        current:draft.current,goal:draft.goal,
+        notes:(draft.notes||"").trim(),steps:draft.steps,details:draft.details};
+      if(existing) Object.assign(existing,data);
+      else state.plans.push({id:uid(),...data});
+      save(); closeSheet(); render(); toast(sc.heading+" saved 🗺️");
+    };
   };
+  draw();
 }
 
 /* ---------- Actions ---------- */
 function nextOccurrence(r){
   const d=new Date(r.date+"T00:00:00");
-  if(r.repeat==="weekly") d.setDate(d.getDate()+7);
+  if(r.repeat==="daily") d.setDate(d.getDate()+1);
+  else if(r.repeat==="weekly") d.setDate(d.getDate()+7);
   else if(r.repeat==="monthly") d.setMonth(d.getMonth()+1);
   else if(r.repeat==="yearly") d.setFullYear(d.getFullYear()+1);
   return toStr(d);
@@ -770,7 +972,7 @@ document.querySelectorAll("#tabs button").forEach(b=>{
 });
 
 
-/* ============ v1.2.0 Category themes ============ */
+/* ============ v1.3.0 Category themes ============ */
 /* Every category: own gradient + pattern + floating motif symbols.
    pattern: dots | stripes | rings | grid | waves | rays */
 const THEMES = {
@@ -847,7 +1049,7 @@ function applyTheme(kind, catId){
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.2.0 Festival mode (premium front layer) ============ */
+/* ============ v1.3.0 Festival mode (premium front layer) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
