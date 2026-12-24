@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planora — Reminder + Planner</title>
 <meta name="description" content="Planora: premium reminder and planner for birthdays, bills, insurance, trips, buying plans and goals. Your data stays on your device.">
-<meta name="theme-color" content="#14102e">
+<meta name="theme-color" id="themeColor" content="#14102e">
+<script>
+(function(){try{
+  var pref=localStorage.getItem("planora_mode")||"system";
+  var dark=pref==="dark"||(pref!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.mode=dark?"dark":"light";
+  document.documentElement.dataset.modePref=pref;
+}catch(e){document.documentElement.dataset.mode="dark";document.documentElement.dataset.modePref="system";}})();
+</script>
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -110,104 +118,126 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#241a55;border:1px solid var(--gold);color:var(--text);padding:12px 20px;border-radius:14px;z-index:95;opacity:0;pointer-events:none;transition:.3s;font-weight:700;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 
-/* ===== v1.3.0 Category themes, shining lights + premium front festival layer ===== */
-:root{--ambient:#8b6cff}
+/* ===== v1.4.0 Category themes, shining lights, premium festival layer, Light/Dark/System ===== */
+:root{--ambient:#8b6cff;color-scheme:dark}
+html[data-mode="light"]{color-scheme:light;
+  --bg:#f4f1ff;--bg2:#e9f4ff;--card:rgba(255,255,255,.72);--card2:rgba(255,255,255,.9);
+  --line:rgba(52,38,110,.16);--text:#211a45;--muted:#5d5685;--gold:#d98a12;--gold2:#9a5b00;
+  --shadow:0 18px 42px rgba(70,52,160,.18)}
+html[data-mode="light"] body{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(139,108,255,.28),transparent 60%),
+  radial-gradient(700px 450px at -10% 25%,rgba(79,227,177,.22),transparent 60%),
+  radial-gradient(600px 400px at 50% 110%,rgba(246,196,83,.24),transparent 60%),
+  linear-gradient(160deg,#f7f3ff,#eaf3ff 55%,#e6f7f1)}
+html[data-mode="light"] nav.tabs{background:rgba(255,255,255,.72);box-shadow:0 10px 28px rgba(70,52,160,.14)}
+html[data-mode="light"] .hero{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(233,255,246,.72))}
+html[data-mode="light"] .card,html[data-mode="light"] .stat{box-shadow:0 12px 30px rgba(70,52,160,.13)}
+html[data-mode="light"] input,html[data-mode="light"] select,html[data-mode="light"] textarea{background:rgba(255,255,255,.92);color:var(--text)}
+html[data-mode="light"] input::placeholder,html[data-mode="light"] textarea::placeholder{color:#8a84ad}
+html[data-mode="light"] .cat{background:rgba(255,255,255,.66)}
+html[data-mode="light"] .cat.on{background:rgba(246,196,83,.22)}
+html[data-mode="light"] .steps label{background:rgba(70,52,160,.07)}
+html[data-mode="light"] .bar{background:rgba(52,38,110,.13)}
+html[data-mode="light"] .chip{background:rgba(52,38,110,.09)}
+html[data-mode="light"] .chip.hot{background:rgba(220,60,60,.14);color:#b4232a}
+html[data-mode="light"] .chip.soon{background:rgba(217,138,18,.16);color:#8a5200}
+html[data-mode="light"] .chip.ok{background:rgba(10,150,105,.14);color:#067a58}
+html[data-mode="light"] .modal{background:rgba(38,28,86,.42)}
+html[data-mode="light"] .sheet{background:linear-gradient(170deg,#ffffff,#f2eeff)}
+html[data-mode="light"] .themechip{background:rgba(255,255,255,.78)}
+html[data-mode="light"] .lock{background:linear-gradient(160deg,#f7f3ff,#e7f2ff)}
+html[data-mode="light"] .toast{background:#ffffff}
+html[data-mode="light"] .empty{background:rgba(255,255,255,.55)}
+.modeseg{display:inline-flex;gap:3px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.30);backdrop-filter:blur(10px)}
+html[data-mode="light"] .modeseg{background:rgba(255,255,255,.78)}
+.modeseg button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:transparent;color:var(--muted);font-weight:700;font-size:12.5px;transition:.2s}
+.modeseg button svg{width:15px;height:15px}
+.modeseg button.on{background:linear-gradient(135deg,var(--gold),#e89b2e);color:#2a1a00;box-shadow:0 6px 16px rgba(246,196,83,.42)}
+.modeseg button:focus-visible{outline:2px solid var(--ambient);outline-offset:2px}
+@media(max-width:560px){.modeseg button{padding:7px 9px}.modeseg button span{display:none}.modeseg button.on span{display:inline}}
 #themeBg{position:fixed;inset:0;z-index:-3;overflow:hidden;transition:opacity .6s ease;pointer-events:none}
 #themeBg.swap{opacity:.25}
 #themeMotifs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-/* Ambient category lights behind content; intensify when a category is selected */
 #ambientLights{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.35;transition:opacity .6s ease}
 body.theme-on #ambientLights{opacity:1}
-#ambientLights i{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform,opacity;
-  background:radial-gradient(circle,var(--ambient) 0%,transparent 68%);animation:ambientDrift 11s ease-in-out infinite}
+html[data-mode="light"] #ambientLights{opacity:.22}
+html[data-mode="light"] body.theme-on #ambientLights{opacity:.55}
+#ambientLights i{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform,opacity;background:radial-gradient(circle,var(--ambient) 0%,transparent 68%);animation:ambientDrift 11s ease-in-out infinite}
 #ambientLights i:nth-child(1){width:340px;height:340px;left:-110px;top:-90px;opacity:.5}
 #ambientLights i:nth-child(2){width:300px;height:300px;right:-100px;top:24%;opacity:.42;animation-delay:-4s}
 #ambientLights i:nth-child(3){width:380px;height:380px;left:32%;bottom:-190px;opacity:.34;animation-delay:-8s}
 @keyframes ambientDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,22px) scale(1.14)}}
-/* Festival layer floats IN FRONT of the app (above cards, below menus/modals),
-   pointer-events none so it never blocks icons, text or taps. */
+.motif{position:absolute;border-radius:50%;will-change:transform,opacity;animation:floaty 10s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.12)}}
+/* Premium festival front layer: layered glow/blur/bokeh only, no glyph particles */
 #festivalLayer{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
-.bokeh{position:absolute;border-radius:50%;filter:blur(7px);will-change:transform,opacity;
-  animation:bokehFloat 9s ease-in-out infinite}
-@keyframes bokehFloat{0%,100%{transform:translateY(0) scale(1);opacity:.16}50%{transform:translateY(-30px) scale(1.18);opacity:.42}}
-.snow{position:absolute;top:-46px;color:#fff;will-change:transform,opacity;animation:snowFall linear infinite}
-.snow.far{filter:blur(1.6px)}
-.snow.near{text-shadow:0 0 14px rgba(255,255,255,.95),0 0 34px rgba(190,225,255,.7)}
-@keyframes snowFall{
-  0%{transform:translate(0,-6vh) rotate(0deg)}
-  25%{transform:translate(2.4vw,24vh) rotate(90deg)}
-  50%{transform:translate(-1.8vw,54vh) rotate(180deg)}
-  75%{transform:translate(2vw,84vh) rotate(270deg)}
-  100%{transform:translate(-1vw,114vh) rotate(350deg)}}
-.santa-wrap{position:absolute;left:-260px;width:220px;animation:santaFly 17s linear infinite;will-change:transform}
-.santa-wrap .santa{position:static;left:auto;width:100%;animation:santaBob 2.6s ease-in-out infinite}
-.santa-wrap::after{content:"✦ ✧ · ✦ ·";position:absolute;right:96%;top:44%;white-space:nowrap;
-  color:#ffe9a8;font-size:15px;letter-spacing:7px;text-shadow:0 0 12px rgba(255,215,120,.95);
-  animation:twinkle 1.5s ease-in-out infinite}
-@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-11px) rotate(1.6deg)}}
-.lantern{position:absolute;top:-8px;transform-origin:top center;animation:sway 5.2s ease-in-out infinite;
-  color:#f6c453;text-shadow:0 0 20px rgba(246,196,83,.95),0 0 46px rgba(246,150,40,.65);will-change:transform}
-.petal{position:absolute;top:-40px;will-change:transform,opacity;animation:snowFall linear infinite;
-  text-shadow:0 0 12px rgba(255,205,80,.65)}
-.motif{position:absolute;opacity:.16;animation:floaty 9s ease-in-out infinite;will-change:transform}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+.aurora{position:absolute;left:-18%;right:-18%;top:-24%;height:56%;filter:blur(38px);opacity:.5;will-change:transform,opacity;animation:auroraDrift 14s ease-in-out infinite}
+html[data-mode="light"] .aurora{opacity:.34}
+@keyframes auroraDrift{0%,100%{transform:translateX(-2%) translateY(0) rotate(-2deg)}50%{transform:translateX(2%) translateY(26px) rotate(2deg)}}
+.bokeh{position:absolute;border-radius:50%;filter:blur(9px);will-change:transform,opacity;animation:bokehFloat 10s ease-in-out infinite}
+@keyframes bokehFloat{0%,100%{transform:translateY(0) scale(1);opacity:.13}50%{transform:translateY(-34px) scale(1.16);opacity:.38}}
+.snow-orb{position:absolute;top:-30px;border-radius:50%;will-change:transform,opacity;background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,.92) 38%,rgba(210,232,255,.28) 72%,transparent 100%);animation:snowDrift linear infinite}
+.snow-orb.far{filter:blur(1.4px)}
+.snow-orb.mid{filter:blur(.5px);box-shadow:0 0 8px rgba(255,255,255,.75)}
+.snow-orb.near{filter:blur(2.4px);box-shadow:0 0 22px rgba(220,240,255,.9)}
+html[data-mode="light"] .snow-orb{background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,.96) 42%,rgba(150,190,245,.42) 76%,transparent 100%);box-shadow:0 0 10px rgba(130,175,240,.55)}
+@keyframes snowDrift{0%{transform:translate3d(0,-5vh,0);opacity:0}9%{opacity:var(--op,.8)}30%{transform:translate3d(2.2vw,28vh,0)}55%{transform:translate3d(-1.7vw,56vh,0)}80%{transform:translate3d(1.8vw,84vh,0);opacity:var(--op,.8)}100%{transform:translate3d(-.8vw,110vh,0);opacity:0}}
+.glint{position:absolute;width:5px;height:5px;border-radius:50%;will-change:transform,opacity;animation:glintTwinkle 3.4s ease-in-out infinite}
+.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;border-radius:99px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.glint::before{width:22px;height:1.6px;transform:translate(-50%,-50%)}
+.glint::after{width:1.6px;height:22px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent,currentColor,transparent)}
+@keyframes glintTwinkle{0%,100%{opacity:.08;transform:scale(.55) rotate(0deg)}50%{opacity:.95;transform:scale(1.12) rotate(38deg)}}
+.confetti{position:absolute;top:-24px;border-radius:2.5px;will-change:transform,opacity;animation:confettiFall linear infinite}
+@keyframes confettiFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg) rotateY(0deg);opacity:0}10%{opacity:.92}100%{transform:translate3d(3vw,108vh,0) rotate(560deg) rotateY(720deg);opacity:.25}}
+.petal-shape{position:absolute;top:-30px;border-radius:82% 6% 82% 6%;will-change:transform,opacity;animation:petalFall linear infinite;box-shadow:0 0 14px rgba(255,190,90,.34)}
+@keyframes petalFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}10%{opacity:.86}50%{transform:translate3d(-2.4vw,52vh,0) rotate(210deg)}100%{transform:translate3d(2vw,108vh,0) rotate(430deg);opacity:.2}}
+.powder{position:absolute;top:-70px;border-radius:50%;filter:blur(13px);will-change:transform,opacity;animation:powderDrift linear infinite}
+@keyframes powderDrift{0%{transform:translate3d(0,-6vh,0) scale(.8);opacity:0}16%{opacity:.42}100%{transform:translate3d(4vw,108vh,0) scale(1.35);opacity:.1}}
+.santa-wrap{position:absolute;left:-210px;width:168px;opacity:.88;will-change:transform;animation:santaFly 24s cubic-bezier(.45,.05,.55,.95) infinite}
+html[data-mode="light"] .santa-wrap{opacity:.52}
+.santa-wrap .santa{animation:santaBob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(10,16,48,.4))}
+@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.3deg)}}
+@keyframes santaFly{0%{transform:translate(0,0)}25%{transform:translate(30vw,-30px)}50%{transform:translate(57vw,4px)}75%{transform:translate(83vw,-26px)}100%{transform:translate(116vw,0)}}
+.trail-orb{position:absolute;border-radius:50%;will-change:transform,opacity;background:radial-gradient(circle,#fff3bf 0%,rgba(255,217,138,.75) 42%,transparent 100%);animation:trailFade 2.8s ease-out infinite}
+@keyframes trailFade{0%{transform:translate(0,0) scale(1);opacity:.9}100%{transform:translate(-44px,14px) scale(.25);opacity:0}}
+.lantern-svg{position:absolute;top:-4px;transform-origin:top center;will-change:transform;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(246,196,83,.72))}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.garland-orb{position:absolute;top:0;border-radius:50%;will-change:transform;transform-origin:top center;animation:sway 5.4s ease-in-out infinite;box-shadow:0 0 16px currentColor}
+.garland-orb::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:64px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.42))}
+.moon-svg{position:absolute;top:4.5%;right:6%;width:92px;will-change:transform,opacity;animation:moonGlow 6s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,220,130,.82))}
+@keyframes moonGlow{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(7px);opacity:1}}
+.diyarow{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around;pointer-events:none}
+.diya{width:38px;height:20px;border-radius:0 0 22px 22px;position:relative;background:linear-gradient(180deg,#b85c20,#6e3310);box-shadow:0 5px 16px rgba(0,0,0,.36)}
+.diya::before{content:"";position:absolute;left:50%;top:-34px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,70,.52) 0%,rgba(255,140,30,.18) 46%,transparent 72%);animation:haloBreath 2.6s ease-in-out infinite}
+@keyframes haloBreath{0%,100%{transform:scale(.9);opacity:.68}50%{transform:scale(1.13);opacity:1}}
+.diya i{position:absolute;left:50%;top:-19px;width:12px;height:19px;margin-left:-6px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:radial-gradient(circle at 50% 78%,#ffffff 0%,#fff3b0 26%,#ffc93c 58%,#ff7b1c 100%);box-shadow:0 0 20px 7px rgba(255,170,40,.78);transform-origin:bottom center;animation:flicker .55s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scaleY(.9) rotate(-2.6deg)}to{transform:scaleY(1.13) rotate(2.6deg)}}
+.sunrays{position:absolute;top:-170px;left:50%;width:540px;height:540px;margin-left:-270px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,205,80,.17) 0 8deg,transparent 8deg 19deg);-webkit-mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);animation:spinSlow 70s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.pookalam{position:absolute;border-radius:50%;opacity:.42;animation:spinSlow 52s linear infinite}
+.tricolour{position:absolute;left:-10%;right:-10%;height:150px;filter:blur(28px);opacity:.44;animation:waveBand 8s ease-in-out infinite}
+@keyframes waveBand{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(2deg)}}
 .themebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 14px}
-.themechip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
-  background:rgba(0,0,0,.34);border:1px solid var(--line);font-size:12.5px;font-weight:700;backdrop-filter:blur(8px)}
+.themechip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid var(--line);font-size:12.5px;font-weight:700;backdrop-filter:blur(8px)}
 .themechip.fest{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 18px rgba(246,196,83,.35)}
 .themebar .spacer{flex:1}
-.particle{position:absolute;top:-40px;will-change:transform,opacity;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(112vh) rotate(340deg)}}
-.sparkle{position:absolute;animation:twinkle 2.6s ease-in-out infinite;will-change:opacity,transform}
-@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
-.sway{position:absolute;top:-6px;transform-origin:top center;animation:sway 4.5s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-.santa{position:absolute;left:-240px;width:210px;opacity:.95;animation:santaFly 16s linear infinite;will-change:transform}
-@keyframes santaFly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-34px)}50%{transform:translate(58vw,6px)}75%{transform:translate(84vw,-30px)}100%{transform:translate(118vw,0)}}
-.diyarow{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-around;pointer-events:none}
-.diya{width:34px;height:18px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#a8541c,#6e3310);position:relative}
-.diya i{position:absolute;left:50%;top:-17px;width:11px;height:17px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
-  background:radial-gradient(circle at 50% 75%,#fff6c9,#ffc93c 55%,#ff7b1c);box-shadow:0 0 24px 9px rgba(255,170,40,.85),0 0 58px 22px rgba(255,140,30,.34);
-  transform-origin:bottom center;animation:flicker .5s ease-in-out infinite alternate}
-@keyframes flicker{from{transform:scaleY(.88) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}
-.moon{position:absolute;top:5%;right:7%;font-size:92px;color:#ffe9a8;text-shadow:0 0 34px rgba(255,220,130,.95),0 0 84px rgba(255,210,110,.5);animation:twinkle 5s ease-in-out infinite}
-.sunrays{position:absolute;top:-160px;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(255,205,80,.20) 0 9deg,transparent 9deg 20deg);
-  -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);
-  animation:spinSlow 60s linear infinite}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.pookalam{position:absolute;border-radius:50%;opacity:.5;animation:spinSlow 46s linear infinite}
-.tricolour{position:absolute;left:-10%;right:-10%;height:150px;filter:blur(26px);opacity:.5;animation:waveBand 7s ease-in-out infinite}
-@keyframes waveBand{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(2deg)}}
-/* Shining category lights: glow ring + light sweep + pulsing halo */
 .cat{position:relative;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
-.cat::before,.ic.shine::before{content:"";position:absolute;inset:-40% -70%;pointer-events:none;
-  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);
-  transform:translateX(-75%) rotate(4deg);opacity:0}
-.cat:hover,.cat:focus-visible,.cat:active,.cat.on{
-  border-color:var(--catglow,var(--gold));color:var(--text);
-  transform:translateY(-2px) scale(1.025);
-  box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 3px var(--catglow,var(--gold)),0 14px 30px rgba(0,0,0,.4)}
+.cat::before,.ic.shine::before{content:"";position:absolute;inset:-40% -70%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-75%) rotate(4deg);opacity:0}
+.cat:hover,.cat:focus-visible,.cat:active,.cat.on{border-color:var(--catglow,var(--gold));color:var(--text);transform:translateY(-2px) scale(1.025);box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 3px var(--catglow,var(--gold)),0 14px 30px rgba(0,0,0,.28)}
 .cat:hover::before,.cat:focus-visible::before,.cat:active::before,.cat.on::before{opacity:1;animation:shineSweep .85s ease}
 .cat .ic{transition:box-shadow .22s ease,transform .22s ease}
-.cat:hover .ic,.cat:focus-visible .ic,.cat:active .ic,.cat.on .ic{
-  transform:scale(1.09);box-shadow:0 0 20px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
+.cat:hover .ic,.cat:focus-visible .ic,.cat:active .ic,.cat.on .ic{transform:scale(1.09);box-shadow:0 0 20px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
 .cat.on .ic{animation:haloPulse 2.2s ease-in-out infinite}
 .ic.shine{position:relative;overflow:hidden;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
-.ic.shine:hover,.ic.shine:focus-visible,.ic.shine:active{outline:none;transform:scale(1.08) translateY(-1px);
-  box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
+.ic.shine:hover,.ic.shine:focus-visible,.ic.shine:active{outline:none;transform:scale(1.08) translateY(-1px);box-shadow:0 0 0 1.5px var(--catglow,var(--gold)),0 0 22px 4px var(--catglow,var(--gold)),inset 0 1px 0 rgba(255,255,255,.55)}
 .ic.shine:hover::before,.ic.shine:focus-visible::before,.ic.shine:active::before{opacity:1;animation:shineSweep .85s ease}
 @keyframes shineSweep{from{transform:translateX(-75%) rotate(4deg)}to{transform:translateX(75%) rotate(4deg)}}
 @keyframes haloPulse{0%,100%{box-shadow:0 0 13px 2px var(--catglow,var(--gold))}50%{box-shadow:0 0 26px 7px var(--catglow,var(--gold))}}
 .toolbar select:focus{border-color:var(--ambient);box-shadow:0 0 16px 1px var(--ambient)}
-body.anim-paused .motif,body.anim-paused .particle,body.anim-paused .sparkle,body.anim-paused .sway,
-body.anim-paused .santa,body.anim-paused .santa-wrap,body.anim-paused .snow,body.anim-paused .bokeh,
-body.anim-paused .lantern,body.anim-paused .petal,body.anim-paused #ambientLights i,
-body.anim-paused .diya i,body.anim-paused .moon,body.anim-paused .sunrays,
-body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paused}
+.empty{background:linear-gradient(150deg,rgba(139,108,255,.12),rgba(79,227,177,.08))}
+body.anim-paused #festivalLayer *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
-  .motif,.particle,.sparkle,.sway,.santa,.santa-wrap,.snow,.bokeh,.lantern,.petal,
-  #ambientLights i,.diya i,.moon,.sunrays,.pookalam,.tricolour{animation:none!important}
+  #festivalLayer *,#themeMotifs *,#ambientLights i{animation:none!important}
   .cat,.cat .ic,.ic.shine{transition:none}
   .cat::before,.ic.shine::before{display:none}
   .cat.on .ic{animation:none!important}
@@ -246,6 +276,11 @@ body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paus
     <span class="themechip" id="themeChip">Planora theme</span>
     <span class="themechip fest" id="festivalChip" hidden></span>
     <span class="spacer"></span>
+    <div class="modeseg" id="modeSeg" role="group" aria-label="Appearance mode">
+      <button type="button" data-mode-pref="light" aria-label="Light mode"></button>
+      <button type="button" data-mode-pref="dark" aria-label="Dark mode"></button>
+      <button type="button" data-mode-pref="system" aria-label="System mode (follows phone)"></button>
+    </div>
     <button class="btn ghost small" id="animToggle" type="button">Pause animations</button>
   </div>
 
@@ -259,10 +294,7 @@ body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paus
   <section class="view" id="view-reminders"></section>
   <section class="view" id="view-planner"></section>
 
-  <footer>
-    Planora v1.3.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
-    Built with clean TypeScript core architecture (see <b>core/</b> in the repository) + a secure dependency-free Node server.
-  </footer>
+  <footer>Planora v1.4.0</footer>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Add new">+</button>
@@ -378,35 +410,30 @@ function toast(msg){
 
 /* ---------- State (device-only persistence) ---------- */
 const STORE_KEY = "planora_v1";
-function seed(){
-  const t = todayStr();
+/* v1.4.0: no example items. New installs start empty; on upgrade the
+   original seeded examples are removed, user-added items are kept. */
+const SEED_SIGNATURES = [
+  ["reminders","Amma's birthday (Example)","birthday"],
+  ["reminders","Electricity bill due (Example)","bills"],
+  ["plans","Weekend trip with friends (Example)","trip"],
+  ["plans","Weight loss plan (Example)","weight"]
+];
+function isSeedItem(kind, item){
+  return !!item && SEED_SIGNATURES.some(([k,title,cat]) =>
+    k===kind && item.title===title && item.category===cat);
+}
+function emptyState(){ return { reminders:[], plans:[] }; }
+function migrateState(raw){
+  if(!raw || !Array.isArray(raw.reminders) || !Array.isArray(raw.plans))
+    return emptyState();
   return {
-    reminders:[
-      {id:uid(),title:"Amma's birthday (Example)",person:"Amma",category:"birthday",
-       date:addDays(t,12),time:"09:00",advance:3,repeat:"yearly",priority:"high",
-       amount:"",notes:"Delete this example anytime.",done:false,details:{gift:"Saree + cake"}},
-      {id:uid(),title:"Electricity bill due (Example)",person:"",category:"bills",
-       date:addDays(t,5),time:"10:00",advance:1,repeat:"monthly",priority:"medium",
-       amount:850,notes:"Pay before due date to avoid fine.",done:false,details:{provider:"TNEB"}}
-    ],
-    plans:[
-      {id:uid(),title:"Weekend trip with friends (Example)",category:"trip",
-       target:addDays(t,21),budget:8000,status:"planned",current:"",goal:"",unit:"",
-       notes:"Decide place, book stay, split expenses.",
-       steps:[{text:"Decide place & date",done:true},{text:"Book stay",done:false},
-              {text:"Plan route & stops",done:false},{text:"Pack bags",done:false}]},
-      {id:uid(),title:"Weight loss plan (Example)",category:"weight",
-       target:addDays(t,90),budget:"",status:"in-progress",current:82,goal:75,unit:"kg",
-       notes:"30-min walk daily, less rice at night, weigh every Monday.",
-       steps:[{text:"Daily 30-min walk",done:true},{text:"No sugar drinks",done:false},
-              {text:"Monday weigh-in",done:false}]}
-    ]
+    reminders: raw.reminders.filter(r => !isSeedItem("reminders", r)),
+    plans: raw.plans.filter(p => !isSeedItem("plans", p))
   };
 }
 let state;
-try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || seed(); }
-catch { state = seed(); }
-if(!Array.isArray(state.reminders) || !Array.isArray(state.plans)) state = seed();
+try { state = migrateState(JSON.parse(localStorage.getItem(STORE_KEY))); }
+catch { state = emptyState(); }
 function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
 save();
 
@@ -508,13 +535,13 @@ function renderHome(){
     </div>
     <h3 class="sec">${svg("bell")} Today &amp; overdue</h3>
     ${dueToday.length?`<div class="grid">${dueToday.map(reminderCard).join("")}</div>`
-      :emptyBox("Nothing due today. Enjoy your day 🌙")}
+      :emptyBox(state.reminders.length ? "Nothing due today. Enjoy your day 🌙" : "No reminders yet.<br>Tap <b>+ Add Reminder</b> to add your first birthday, bill or important date.")}
     <h3 class="sec">${svg("cal")} Next 7 days</h3>
     ${next7.length?`<div class="grid">${next7.map(reminderCard).join("")}</div>`
       :emptyBox("No reminders in the next 7 days. Tap + to add a birthday, bill or important date.")}
     <h3 class="sec">${svg("map")} Active plans</h3>
     ${activePlans.length?`<div class="grid">${activePlans.slice(0,6).map(planCard).join("")}</div>`
-      :emptyBox("No active plans. Plan a trip, a purchase or your weight-loss goal.")}`;
+      :emptyBox(state.plans.length ? "No active plans right now." : "No plans yet.<br>Tap <b>+ Add Plan</b> to plan a trip, a purchase or your weight-loss goal.")}`;
 }
 
 function toolbar(kind,cats){
@@ -972,7 +999,7 @@ document.querySelectorAll("#tabs button").forEach(b=>{
 });
 
 
-/* ============ v1.3.0 Category themes ============ */
+/* ============ v1.4.0 Category themes ============ */
 /* Every category: own gradient + pattern + floating motif symbols.
    pattern: dots | stripes | rings | grid | waves | rays */
 const THEMES = {
@@ -1023,24 +1050,31 @@ function applyTheme(kind, catId){
   const [name,c1,c2,glow,motif,motifColor,pattern] = THEMES[key] || DEFAULT_THEME;
   currentThemeKey = key;
   const bg = $("#themeBg");
+  const light = document.documentElement.dataset.mode === "light";
   bg.classList.add("swap");
   setTimeout(()=>{
-    bg.style.background =
-      `${PATTERNS[pattern](glow)},`+
-      `radial-gradient(900px 520px at 85% -10%, ${glow}59, transparent 62%),`+
-      `radial-gradient(720px 460px at -10% 28%, ${glow}30, transparent 60%),`+
-      `linear-gradient(160deg, ${c1}, ${c2} 58%, #0a0f24)`;
+    bg.style.background = light
+      ? `${PATTERNS[pattern](glow)},`+
+        `radial-gradient(900px 520px at 85% -10%, ${glow}40, transparent 62%),`+
+        `radial-gradient(720px 460px at -10% 28%, ${glow}26, transparent 60%),`+
+        `linear-gradient(160deg, color-mix(in srgb, ${c1} 16%, #ffffff), color-mix(in srgb, ${c2} 22%, #f6f2ff) 58%, #eaf4ff)`
+      : `${PATTERNS[pattern](glow)},`+
+        `radial-gradient(900px 520px at 85% -10%, ${glow}59, transparent 62%),`+
+        `radial-gradient(720px 460px at -10% 28%, ${glow}30, transparent 60%),`+
+        `linear-gradient(160deg, ${c1}, ${c2} 58%, #0a0f24)`;
     bg.style.backgroundSize = `${PATTERN_SIZE[pattern]},auto,auto,auto`;
     bg.classList.remove("swap");
   }, reducedMotion ? 0 : 180);
-  // floating motif layer (decorative, light)
   const layer = $("#themeMotifs"); layer.innerHTML = "";
   if(!reducedMotion){
-    for(let i=0;i<14;i++){
-      const m=document.createElement("span"); m.className="motif"; m.textContent=motif;
-      m.style.left=(3+ (i*71)%92)+"%"; m.style.top=(4+(i*37)%88)+"%";
-      m.style.fontSize=(20+(i*13)%34)+"px"; m.style.color=motifColor;
-      m.style.animationDelay=(-i*0.7)+"s"; m.style.animationDuration=(7+(i%5)*1.6)+"s";
+    for(let i=0;i<13;i++){
+      const m=document.createElement("span"); m.className="motif";
+      const size=34+((i*29)%86);
+      m.style.width=m.style.height=size+"px";
+      m.style.left=(2+(i*71)%92)+"%"; m.style.top=(3+(i*37)%88)+"%";
+      m.style.background=`radial-gradient(circle, ${motifColor}${light?"55":"38"} 0%, transparent 68%)`;
+      m.style.filter="blur(6px)";
+      m.style.animationDelay=(-i*0.8)+"s"; m.style.animationDuration=(8+(i%5)*1.8)+"s";
       layer.appendChild(m);
     }
   }
@@ -1049,7 +1083,7 @@ function applyTheme(kind, catId){
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.3.0 Festival mode (premium front layer) ============ */
+/* ============ v1.4.0 Festival mode (premium front layer) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
@@ -1097,48 +1131,146 @@ function appToday(){
   const q=new URLSearchParams(location.search).get("date");
   return (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : todayStr();
 }
-const SANTA_SVG = `<svg viewBox="0 0 260 90" fill="none" aria-hidden="true">
-  <path d="M150 62 q34 4 44-14 l6-12 14 4-4 12 q14 2 12 12 q-2 12-24 14 l-40 2 q-14 0-12-10 q1-8 4-8Z" fill="#0b1026" opacity=".92"/>
-  <circle cx="216" cy="30" r="7" fill="#0b1026"/><path d="M212 24 l-8-14 M218 24 l4-15 M204 12 l-9-3 M222 11 l8-5" stroke="#0b1026" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M158 60 L96 44 M150 68 L92 58" stroke="#ffd98a" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M38 44 q40-10 62 4 q6 16-6 24 l-44 4 q-16-2-18-16 q-1-12 6-16Z" fill="#c62828"/>
-  <path d="M30 78 q44 10 78-2" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="66" cy="30" r="13" fill="#ffcf9e"/><path d="M52 26 q14-22 30-8 l4 8 q-18-6-34 0Z" fill="#c62828"/>
-  <circle cx="88" cy="16" r="5" fill="#fff"/><path d="M56 38 q10 14 22 2 q-2 16-12 18 q-10-2-10-20Z" fill="#fff"/>
-  <rect x="88" y="34" width="20" height="20" rx="3" fill="#2e9e6b"/><path d="M98 34v20M88 44h20" stroke="#ffd98a" stroke-width="3"/>
+/* Elegant single-silhouette Santa sleigh (tasteful, small, premium). */
+const SANTA_SVG = `<svg viewBox="0 0 240 84" fill="none" aria-hidden="true">
+  <g fill="#141c44">
+    <path d="M196 50 q16-2 22-13 l4-9 9 3-3 8 q9 2 7 9 q-2 8-17 9 l-20 1 q-8-1-6-6 q1-2 4-2Z"/>
+    <circle cx="228" cy="24" r="5.4"/>
+    <path d="M104 52 q30 2 40-12 l6-9 10 3-3 8 q9 1 8 8 q-1 9-18 10 l-34 2 q-12 0-11-7 q0-3 2-3Z" opacity=".92"/>
+    <circle cx="160" cy="26" r="6" opacity=".92"/>
+    <path d="M34 40 q34-9 54 3 q5 14-5 21 l-38 4 q-14-2-16-14 q-1-10 5-14Z"/>
+    <circle cx="58" cy="27" r="11"/>
+    <path d="M45 23 q12-19 26-7 l3 7 q-15-5-29 0Z"/>
+    <path d="M49 34 q8 12 19 2 q-1 14-10 16 q-9-2-9-18Z" fill="#f4f6ff" opacity=".92"/>
+  </g>
+  <g stroke="#141c44" stroke-width="3" stroke-linecap="round">
+    <path d="M224 19 l-7-12 M230 19 l4-13 M217 9 l-8-2 M234 8 l7-4"/>
+    <path d="M156 21 l-6-11 M162 21 l3-12" opacity=".92"/>
+    <path d="M196 58 l-5 13 M214 57 l3 13 M108 60 l-4 12 M128 59 l3 12" opacity=".9"/>
+  </g>
+  <path d="M24 72 q40 9 70-2" stroke="#e9b84c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M132 50 L92 42 M124 58 L88 54" stroke="#e9b84c" stroke-width="1.7" stroke-dasharray="3.5 4" opacity=".85"/>
+  <circle cx="80" cy="13" r="4.2" fill="#ffffff"/>
+  <rect x="78" y="32" width="17" height="17" rx="3" fill="#1f7a55"/>
+  <path d="M86.5 32v17M78 40.5h17" stroke="#e9b84c" stroke-width="2.6"/>
 </svg>`;
-/* Edge-biased x: most particles hug the sides/top/bottom so centre
-   text and icons stay clear under the front festival layer. */
+const MOON_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true">
+  <defs><linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#f2c14e"/>
+  </linearGradient></defs>
+  <path d="M68 8 A42 42 0 1 0 92 66 A34 34 0 1 1 68 8Z" fill="url(#moonG)"/>
+</svg>`;
+const LANTERN_SVG = `<svg viewBox="0 0 44 76" width="34" aria-hidden="true">
+  <path d="M22 0v14" stroke="rgba(255,233,168,.75)" stroke-width="1.6"/>
+  <path d="M14 14h16l3 7H11Z" fill="#8a5a14"/>
+  <path d="M11 21h22l-3 30a8 8 0 0 1-8 7 8 8 0 0 1-8-7Z" fill="rgba(246,196,83,.30)" stroke="#f6c453" stroke-width="1.8"/>
+  <ellipse cx="22" cy="37" rx="6.5" ry="10" fill="#ffe9a8" opacity=".92"/>
+  <path d="M17 58h10l-2 8h-6Z" fill="#8a5a14"/>
+</svg>`;
 function edgeLeft(i){
   const r=(i*67)%100;
-  if(r<34) return (r%16)+"%";            // left edge band
-  if(r<68) return (84+(r%15))+"%";       // right edge band
-  return (14+((i*37)%72))+"%";           // sparse middle
+  if(r<34) return (r%16)+"%";
+  if(r<68) return (84+(r%15))+"%";
+  return (14+((i*37)%72))+"%";
+}
+function auroraWash(layer, colors){
+  const a=document.createElement("div"); a.className="aurora";
+  a.style.background=
+    `radial-gradient(46% 90% at 22% 20%, ${colors[0]}66, transparent 70%),`+
+    `radial-gradient(42% 90% at 62% 8%, ${colors[1]}55, transparent 70%),`+
+    `radial-gradient(40% 90% at 88% 24%, ${colors[2]}4d, transparent 70%)`;
+  layer.appendChild(a);
 }
 function spawnBokeh(layer, colors, count){
   for(let i=0;i<count;i++){
     const b=document.createElement("span"); b.className="bokeh";
-    const size=26+((i*29)%64);
+    const size=30+((i*29)%76);
     b.style.width=b.style.height=size+"px";
     b.style.left=edgeLeft(i+3); b.style.top=((i*43)%88)+"%";
-    b.style.background=`radial-gradient(circle, ${colors[i%colors.length]}cc 0%, transparent 68%)`;
-    b.style.animationDelay=(-i*0.9)+"s"; b.style.animationDuration=(8+(i%5)*1.7)+"s";
+    b.style.background=`radial-gradient(circle, ${colors[i%colors.length]}b8 0%, transparent 68%)`;
+    b.style.animationDelay=(-i*0.9)+"s"; b.style.animationDuration=(9+(i%5)*1.9)+"s";
     layer.appendChild(b);
   }
 }
-function spawnParticles(layer, chars, count, colors, opts={}){
-  for(let i=0;i<count;i++){
-    const p=document.createElement("span");
-    p.className = opts.cls || "particle";
-    p.textContent = chars[i%chars.length];
-    p.style.left = edgeLeft(i);
-    p.style.fontSize = (opts.min||12)+((i*11)%(opts.range||16))+"px";
-    p.style.color = colors[i%colors.length];
-    p.style.opacity = String(((opts.maxOp||100)-45+((i*7)%45))/100);
-    p.style.animationDuration = (opts.dur||9)+((i*13)%7)+"s";
-    p.style.animationDelay = (-((i*17)%12))+"s";
-    if(opts.top) p.style.top = ((i*41)%86)+"%";
+function spawnSnow(layer){
+  const depths=[
+    {cls:"snow-orb far",count:26,min:2,range:3,dur:16,op:.42,uniform:true},
+    {cls:"snow-orb mid",count:20,min:4,range:4,dur:12,op:.72,uniform:true},
+    {cls:"snow-orb near",count:8,min:9,range:7,dur:9,op:.62,uniform:false}
+  ];
+  for(const d of depths) for(let i=0;i<d.count;i++){
+    const p=document.createElement("span"); p.className=d.cls;
+    const size=d.min+((i*7)%d.range);
+    p.style.width=p.style.height=size+"px";
+    p.style.left=(d.uniform ? ((i*47+13)%100) : parseFloat(edgeLeft(i+5)))+"%";
+    p.style.setProperty("--op", String(d.op-((i*5)%22)/100));
+    p.style.animationDuration=(d.dur+((i*11)%7))+"s";
+    p.style.animationDelay=(-((i*19)%16))+"s";
     layer.appendChild(p);
+  }
+}
+function spawnGlints(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const g=document.createElement("span"); g.className="glint";
+    const c=colors[i%colors.length];
+    g.style.left=edgeLeft(i+9); g.style.top=((i*41)%86)+"%";
+    g.style.color=c; g.style.background=c;
+    g.style.boxShadow=`0 0 12px 2px ${c}`;
+    g.style.animationDelay=(-i*0.55)+"s"; g.style.animationDuration=(3+((i*7)%24)/10)+"s";
+    layer.appendChild(g);
+  }
+}
+function spawnConfetti(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span"); p.className="confetti";
+    p.style.width=(5+((i*3)%5))+"px"; p.style.height=(8+((i*5)%7))+"px";
+    p.style.left=edgeLeft(i+2); p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(7+((i*11)%6))+"s";
+    p.style.animationDelay=(-((i*13)%10))+"s";
+    layer.appendChild(p);
+  }
+}
+function spawnPetals(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span"); p.className="petal-shape";
+    const size=11+((i*7)%13);
+    p.style.width=size+"px"; p.style.height=(size*0.72)+"px";
+    p.style.left=edgeLeft(i+4);
+    p.style.background=`linear-gradient(135deg, ${colors[i%colors.length]}, ${colors[(i+1)%colors.length]})`;
+    p.style.animationDuration=(11+((i*11)%7))+"s";
+    p.style.animationDelay=(-((i*17)%12))+"s";
+    layer.appendChild(p);
+  }
+}
+function spawnPowder(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span"); p.className="powder";
+    const size=44+((i*23)%70);
+    p.style.width=p.style.height=size+"px";
+    p.style.left=edgeLeft(i+6);
+    p.style.background=`radial-gradient(circle, ${colors[i%colors.length]}99 0%, transparent 68%)`;
+    p.style.animationDuration=(10+((i*11)%7))+"s";
+    p.style.animationDelay=(-((i*15)%11))+"s";
+    layer.appendChild(p);
+  }
+}
+function spawnGarland(layer, colors, count){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span"); p.className="garland-orb";
+    const size=13+((i*5)%9), c=colors[i%colors.length];
+    p.style.width=p.style.height=size+"px";
+    p.style.left=(4+((i*89)%92))+"%"; p.style.top=(52+((i*29)%30))+"px";
+    p.style.color=c;
+    p.style.background=`radial-gradient(circle at 38% 32%, #ffffffcc, ${c} 58%, ${c}88)`;
+    p.style.animationDelay=(-i*0.6)+"s";
+    layer.appendChild(p);
+  }
+}
+function lanternRow(layer, count){
+  for(let i=0;i<count;i++){
+    const l=document.createElement("div"); l.className="lantern-svg";
+    l.style.left=(6+((i*83)%86))+"%"; l.style.animationDelay=(-i*0.8)+"s";
+    l.innerHTML=LANTERN_SVG; layer.appendChild(l);
   }
 }
 function diyaRow(layer,n){
@@ -1153,43 +1285,55 @@ function renderFestival(){
   layer.innerHTML = "";
   if(!fest){ chip.hidden = true; return; }
   chip.hidden = false;
-  chip.textContent = "✦ " + (fest.inDays===0 ? fest.greet+"!" :
-    fest.name+" in "+fest.inDays+(fest.inDays===1?" day":" days"));
+  chip.textContent = fest.inDays===0 ? fest.greet+"!" :
+    fest.name+" in "+fest.inDays+(fest.inDays===1?" day":" days");
   if(reducedMotion) return;
   const kind = fest.kind;
   if(kind==="christmas"){
-    // Multi-depth snow: tiny blurred far flakes, medium flakes, few large soft near flakes
-    spawnParticles(layer,["❄","·","❅"],14,["#dbeeff","#ffffff"],{cls:"snow far",min:8,range:7,dur:13,maxOp:62});
-    spawnParticles(layer,["❄","❅"],12,["#ffffff","#eaf6ff"],{cls:"snow",min:14,range:10,dur:10,maxOp:82});
-    spawnParticles(layer,["❄"],6,["#ffffff"],{cls:"snow near",min:26,range:16,dur:8,maxOp:72});
+    auroraWash(layer,["#7dd3fc","#f6c453","#ff9d9d"]);
+    spawnSnow(layer);
     spawnBokeh(layer,["#ffd98a","#ff9d9d","#9fe8c9","#a5d8ff"],10);
-    spawnParticles(layer,["●"],12,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc"],{cls:"sparkle",top:true,min:6,range:5});
+    spawnGlints(layer,["#ffe9a8","#ffffff","#a5d8ff"],13);
     const santa=document.createElement("div"); santa.className="santa-wrap";
-    santa.style.top="7%"; santa.innerHTML='<div class="santa">'+SANTA_SVG+"</div>";
+    santa.style.top="8%";
+    santa.innerHTML='<div class="santa">'+SANTA_SVG+"</div>";
+    for(let i=0;i<7;i++){
+      const t=document.createElement("span"); t.className="trail-orb";
+      const size=4+((i*3)%6);
+      t.style.width=t.style.height=size+"px";
+      t.style.left=(-14-i*15)+"px"; t.style.top=(38+((i*13)%22))+"px";
+      t.style.animationDelay=(-i*0.42)+"s";
+      santa.appendChild(t);
+    }
     layer.appendChild(santa);
   } else if(kind==="diwali" || kind==="navratri"){
+    auroraWash(layer,["#ffb35c","#ff8fab","#ffd98a"]);
     spawnBokeh(layer,["#ffb35c","#ffd98a","#ff8fab"],12);
-    spawnParticles(layer,["✦","✧","●"],30,["#ffd43b","#ff9f43","#ff6b9d","#fff3bf"],{cls:"sparkle",top:true,min:10,range:15});
+    spawnGlints(layer,["#ffd43b","#ff9f43","#fff3bf"],20);
     diyaRow(layer,7);
-    if(kind==="navratri")
-      spawnParticles(layer,["●"],16,["#ff9f43","#ffd43b","#ff6b9d"],{cls:"sway",min:12,range:8});
+    if(kind==="navratri") spawnGarland(layer,["#ff9f43","#ffd43b","#ff6b9d"],14);
   } else if(kind==="pongal"){
     const sun=document.createElement("div"); sun.className="sunrays"; layer.appendChild(sun);
+    auroraWash(layer,["#ffd98a","#ffb35c","#a9e34b"]);
     spawnBokeh(layer,["#ffd98a","#ffb35c","#d8f5a2"],10);
-    spawnParticles(layer,["✿","❀","●"],24,["#ffd43b","#ff9f43","#a9e34b","#fff3bf"],{cls:"petal",min:12,range:15,dur:12});
+    spawnPetals(layer,["#ffd43b","#ff9f43","#fff3bf","#a9e34b"],22);
+    spawnGlints(layer,["#fff3bf","#ffd43b"],10);
   } else if(kind==="ramzan"){
-    const moon=document.createElement("div"); moon.className="moon"; moon.textContent="☾";
-    layer.appendChild(moon);
+    auroraWash(layer,["#99f6d8","#f6c453","#74c0fc"]);
+    const moon=document.createElement("div"); moon.className="moon-svg";
+    moon.innerHTML=MOON_SVG; layer.appendChild(moon);
     spawnBokeh(layer,["#ffe9a8","#99f6d8","#f6c453"],10);
-    spawnParticles(layer,["★","✦"],30,["#ffe9a8","#ffffff","#99f6d8"],{cls:"sparkle",top:true,min:9,range:12});
-    spawnParticles(layer,["⬟"],7,["#f6c453"],{cls:"lantern",min:26,range:14});
+    spawnGlints(layer,["#ffe9a8","#ffffff","#99f6d8"],20);
+    lanternRow(layer,6);
   } else if(kind==="newyear"){
+    auroraWash(layer,["#ffd98a","#ff9d9d","#a5d8ff"]);
     spawnBokeh(layer,["#ffd98a","#ff9d9d","#a5d8ff","#eebefa"],12);
-    spawnParticles(layer,["▮","●","✦"],34,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],{min:10,range:12,dur:7});
-    spawnParticles(layer,["✦"],16,["#fff3bf","#ffd43b"],{cls:"sparkle",top:true,min:14,range:18});
+    spawnConfetti(layer,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],30);
+    spawnGlints(layer,["#fff3bf","#ffd43b","#ffffff"],16);
   } else if(kind==="holi"){
-    spawnBokeh(layer,["#ff8fab","#ffd43b","#74c0fc","#b197fc"],12);
-    spawnParticles(layer,["●"],26,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],{min:16,range:30,dur:10});
+    auroraWash(layer,["#ff8fab","#ffd43b","#74c0fc"]);
+    spawnPowder(layer,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],20);
+    spawnBokeh(layer,["#ff8fab","#ffd43b","#74c0fc","#b197fc"],10);
   } else if(kind==="onam"){
     const cols=["#ffd43b","#ff922b","#ff4d8d","#ffffff"];
     for(let i=0;i<4;i++){ const ring=document.createElement("div"); ring.className="pookalam";
@@ -1198,15 +1342,16 @@ function renderFestival(){
       ring.style.background=`repeating-conic-gradient(${cols[i]} 0 12deg, transparent 12deg 24deg)`;
       ring.style.webkitMaskImage="radial-gradient(circle,transparent 56%,#000 58% 72%,transparent 74%)";
       ring.style.maskImage=ring.style.webkitMaskImage; layer.appendChild(ring); }
+    auroraWash(layer,["#ffd98a","#ffffff","#ffb35c"]);
     spawnBokeh(layer,["#ffd98a","#ffffff","#ffb35c"],9);
-    spawnParticles(layer,["✿","❀"],22,["#ffd43b","#ff9f43","#ffffff"],{cls:"petal",min:12,range:14,dur:12});
+    spawnPetals(layer,["#ffd43b","#ff9f43","#ffffff","#ff8fab"],20);
   } else if(kind==="tricolour"){
     [["#ff9933","4%"],["#ffffff","13%"],["#138808","22%"]].forEach(([c,top],i)=>{
       const band=document.createElement("div"); band.className="tricolour";
       band.style.background=c; band.style.top=top; band.style.animationDelay=(-i*1.4)+"s";
       layer.appendChild(band); });
     spawnBokeh(layer,["#ffb35c","#ffffff","#69db7c"],9);
-    spawnParticles(layer,["✦"],16,["#ffffff","#ffd43b"],{cls:"sparkle",top:true,min:10,range:12});
+    spawnGlints(layer,["#ffffff","#ffd43b"],14);
   }
 }
 /* Pause / resume ambient animations (remembered on this device) */
@@ -1258,7 +1403,48 @@ if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
   $("#lock").classList.add("on");
 }
 refreshPinBtn();
-applyTheme(null,"all");
+
+/* ---------- Appearance: Light / Dark / System (follows phone) ---------- */
+const MODE_KEY="planora_mode";
+const MODE_ICONS={
+  light:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/>',
+  dark:'<path d="M20.5 14.5A8.6 8.6 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>',
+  system:'<rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.6h2.4"/>'
+};
+const systemDarkMq = window.matchMedia("(prefers-color-scheme: dark)");
+function modePref(){
+  const v=localStorage.getItem(MODE_KEY);
+  return (v==="light"||v==="dark"||v==="system") ? v : "system";
+}
+function applyMode(){
+  const pref=modePref();
+  const dark = pref==="dark" || (pref==="system" && systemDarkMq.matches);
+  document.documentElement.dataset.mode = dark ? "dark" : "light";
+  document.documentElement.dataset.modePref = pref;
+  const tc=$("#themeColor"); if(tc) tc.setAttribute("content", dark ? "#14102e" : "#f4f1ff");
+  document.querySelectorAll("#modeSeg button").forEach(b=>{
+    const on=b.dataset.modePref===pref;
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if(currentThemeKey==="default") applyTheme(null,"all");
+  else { const [kind,cat]=currentThemeKey.split(":"); applyTheme(kind,cat); }
+}
+document.querySelectorAll("#modeSeg button").forEach(b=>{
+  const labels={light:"Light",dark:"Dark",system:"System"};
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    +MODE_ICONS[b.dataset.modePref]+'</svg><span>'+labels[b.dataset.modePref]+'</span>';
+  b.onclick=()=>{
+    localStorage.setItem(MODE_KEY,b.dataset.modePref);
+    applyMode();
+    toast(b.dataset.modePref==="system" ? "System mode — follows your phone"
+      : labels[b.dataset.modePref]+" mode on");
+  };
+});
+if(systemDarkMq.addEventListener) systemDarkMq.addEventListener("change",()=>{
+  if(modePref()==="system") applyMode();
+});
+applyMode();
 renderFestival();
 refreshAnimToggle();
 render();
