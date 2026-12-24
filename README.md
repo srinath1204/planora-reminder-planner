@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.4.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.5.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,26 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.5.0
+- **FULL rich festival scenes:** the festival layer is now a complete,
+  colourful scene per festival (front layer, never blocks taps, centre kept
+  readable). Christmas: dense lively multi-depth snowfall, a large detailed
+  Santa in red suit with white trim/beard/hat riding a red sleigh with gold
+  runners, gift sack and colourful gift boxes, pulled by two brown reindeer
+  with antlers, red harness and gold bells (galloping legs, sparkle trail,
+  gifts dropping by parachute), decorated green Christmas trees with
+  baubles/twinkling lights/star/gifts at both bottom corners, red-green-gold-
+  white fairy-light strings across the top, hanging ornaments, candy canes,
+  holly and snow ground — full red/white/green/gold everywhere. Diwali/
+  Navratri: diya rows, marigold garlands, rangoli, fireworks, lanterns.
+  Pongal: sun, sugarcane + pongal pot, kolam. Ramzan/Bakrid: crescent,
+  mosque silhouette, hanging lanterns, stars. Onam: pookalam rings, boat,
+  flower garlands. Holi: colour powder clouds + splashes. New Year:
+  fireworks, confetti, balloons. Independence/Republic Day: tricolour
+  waves, Ashoka chakra, kites, balloons. Inline SVG/CSS art only — no
+  external images, no unicode glyph particles. Festival rule unchanged:
+  starts 7 days before, runs through the festival day, auto-removes after.
 
 ## What's new in v1.4.0
 - **Light / Dark / System modes:** prominent segmented control in the header.
