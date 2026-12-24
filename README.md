@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.6.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.7.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,27 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.7.0
+- **No festival banner — full realistic background:** the reserved banner
+  card from v1.6.0 is removed. The photorealistic festival image now fills
+  the whole app as a fixed full-screen background behind everything (cover,
+  slow 30s Ken Burns pan/zoom): Christmas, Diwali/Navratri, Pongal and
+  Ramzan/Bakrid use the real photos in `public/festival/`; Onam, Holi,
+  New Year and Independence/Republic Day get a rich animated gradient full
+  background. A readability scrim (dark in Dark mode, light in Light mode,
+  stronger behind the header) plus more opaque glass cards/tabs/header keep
+  every word and category readable over the photo, and the selected
+  category theme blends in as a translucent tint without hiding the scene.
+- **Animated flow, nothing over words:** tiny soft particles drift behind
+  the content over the background (snow for Christmas, warm embers for
+  Diwali, petals for Pongal, star glints for Ramzan), pointer-events none,
+  never obscuring text; no toy/cartoon elements. The festival greeting and
+  countdown are now just a small elegant chip near the header. Pause-
+  animations stops the Ken Burns motion and particles;
+  `prefers-reduced-motion` keeps a static background. Light/Dark/System
+  modes, dynamic category fields and the 7-days-before festival rule are
+  unchanged.
 
 ## What's new in v1.6.0
 - **Realistic festival banner, no toy graphics:** all cartoon SVG scene
