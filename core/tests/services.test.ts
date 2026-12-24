@@ -10,7 +10,7 @@ import { escapeHtml } from "../src/infrastructure/sanitise.ts";
 test("every category has a unique icon", () => {
   const icons = ALL_CATEGORIES.map((c) => c.iconName);
   assert.equal(new Set(icons).size, icons.length);
-  assert.equal(ALL_CATEGORIES.length, 20);
+  assert.equal(ALL_CATEGORIES.length, 23);
 });
 
 test("reminder service validates category and sorts upcoming", () => {
