@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.5.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.6.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,26 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.6.0
+- **Realistic festival banner, no toy graphics:** all cartoon SVG scene
+  elements (characters, trees, gifts, silhouettes) are removed — nothing is
+  ever drawn over the title, controls, words or categories. Each festival
+  now shows a photorealistic scene inside a reserved cinematic banner card
+  under the header controls (slow Ken Burns pan/zoom, gradient fade,
+  greeting + countdown chip on a readable scrim): Christmas, Diwali/
+  Navratri, Pongal and Ramzan/Bakrid use real banner photos in
+  `public/festival/` (`christmas.webp`, `diwali.webp`, `pongal.webp`,
+  `ramzan.webp`, relative paths so the APK assets work too). Onam, Holi,
+  New Year and Independence/Republic Day get an elegant animated gradient
+  banner with refined particle flow inside the banner only.
+- **Subtle ambient flow:** tiny soft particles drift BEHIND the content
+  (snow for Christmas, warm embers for Diwali, petals for Pongal, star
+  glints for Ramzan) at very low opacity, so text stays fully readable.
+  Pause-animations and `prefers-reduced-motion` stop the Ken Burns motion
+  and particles (banner stays as a static scene). Light/Dark/System modes,
+  dynamic category fields and the 7-days-before festival rule are unchanged.
+- Server serves `.webp` as `image/webp` with a 7-day image cache.
 
 ## What's new in v1.5.0
 - **FULL rich festival scenes:** the festival layer is now a complete,

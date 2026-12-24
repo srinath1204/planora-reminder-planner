@@ -10,7 +10,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -22,6 +22,7 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".svg": "image/svg+xml",
@@ -88,11 +89,14 @@ function serveStatic(req, res, pathname) {
     }
     const type = MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
     const isHtml = type.startsWith("text/html");
+    const isImage = type.startsWith("image/");
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       "Content-Type": type,
       "Content-Length": stats.size,
-      "Cache-Control": isHtml ? "no-cache" : "public, max-age=86400",
+      "Cache-Control": isHtml ? "no-cache"
+        : isImage ? "public, max-age=604800"
+        : "public, max-age=86400",
     });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(filePath).pipe(res);
