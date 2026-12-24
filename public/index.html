@@ -169,73 +169,63 @@ html[data-mode="light"] body.theme-on #ambientLights{opacity:.55}
 @keyframes ambientDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,22px) scale(1.14)}}
 .motif{position:absolute;border-radius:50%;will-change:transform,opacity;animation:floaty 10s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.12)}}
-/* ===== v1.7.0 Realistic festival FULL background (no banner) =====
-   The photorealistic festival image is a fixed full-screen layer behind
-   everything, with a readability scrim + glass content above it. No banner
-   card, no characters/decorations over words or categories. Category theme
-   becomes a translucent tint over the photo so both show through. */
+/* ===== v1.8.0 Festival ELEMENTS ONLY (no banner, no background image) =====
+   Normal category-theme background stays. Realistic transparent festival
+   elements flow/overlap only at the edges, top strip and corners — behind
+   content on one layer, in front on another — centre kept clear so text
+   and categories are never disturbed. */
 .wrap{position:relative;z-index:1}
-#festivalBg{position:fixed;inset:0;z-index:-5;overflow:hidden;pointer-events:none;background:#14102e}
-#festivalBg[hidden],#festivalScrim[hidden]{display:none}
-#festivalBg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:center 42%;will-change:transform;
-  animation:festKenBurns 30s ease-in-out infinite alternate}
-@keyframes festKenBurns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.19) translate(-1.8%,-2.4%)}}
-.fest-gradient{position:absolute;inset:0;background-size:240% 240%;will-change:background-position;
-  animation:festGradientFlow 18s ease-in-out infinite alternate}
-@keyframes festGradientFlow{from{background-position:0% 35%}to{background-position:100% 65%}}
-.fest-gradient.onam{background-image:linear-gradient(120deg,#7a4a00,#c97b12 30%,#2e7d46 62%,#f2c14e 100%)}
-.fest-gradient.holi{background-image:linear-gradient(120deg,#8e1458,#e83e8c 28%,#f6c453 52%,#1e9e8a 78%,#3a6fd8 100%)}
-.fest-gradient.newyear{background-image:linear-gradient(120deg,#12082e,#3b1d7a 34%,#8a5a00 68%,#1b2a6b 100%)}
-.fest-gradient.tricolour{background-image:linear-gradient(180deg,#d96c14 0%,#e88a2e 30%,#e9e4d8 52%,#2e8a4a 82%,#176b38 100%)}
-/* Readability scrim above photo+tint, below all content. Stronger at top
-   (header) and bottom, lighter in the middle so the scene stays visible. */
-#festivalScrim{position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(1100px 620px at 50% -8%,rgba(8,6,26,.34),transparent 62%),
-  linear-gradient(180deg,rgba(8,6,26,.66) 0%,rgba(8,6,26,.44) 34%,rgba(8,6,26,.48) 66%,rgba(8,6,26,.70) 100%)}
-html[data-mode="light"] #festivalScrim{background:
-  radial-gradient(1100px 620px at 50% -8%,rgba(255,255,255,.40),transparent 62%),
-  linear-gradient(180deg,rgba(247,243,255,.74) 0%,rgba(247,243,255,.58) 34%,rgba(247,243,255,.62) 66%,rgba(247,243,255,.80) 100%)}
-/* Category theme = tint over the festival photo, never hiding it. */
-body.festival-on #themeBg{opacity:.34}
-body.festival-on #themeBg.swap{opacity:.14}
-html[data-mode="light"] body.festival-on #themeBg{opacity:.26}
-body.festival-on #ambientLights{opacity:.5}
-html[data-mode="light"] body.festival-on #ambientLights{opacity:.3}
-/* Glass content: enough opacity + blur that every word reads over a photo. */
-body.festival-on .card,body.festival-on .stat,body.festival-on .empty{
-  background:rgba(18,13,44,.80);backdrop-filter:blur(16px) saturate(1.25)}
-body.festival-on .hero{background:linear-gradient(135deg,rgba(43,28,102,.86),rgba(10,54,48,.82));
-  backdrop-filter:blur(16px) saturate(1.25)}
-body.festival-on nav.tabs{background:rgba(12,9,34,.82);backdrop-filter:blur(18px) saturate(1.3)}
-body.festival-on .themechip,body.festival-on .modeseg,body.festival-on .btn.ghost{
-  background:rgba(12,9,34,.78);backdrop-filter:blur(14px) saturate(1.25)}
-body.festival-on .cat{background:rgba(14,10,38,.76);backdrop-filter:blur(12px)}
-body.festival-on .cat.on{background:rgba(84,58,8,.82)}
-body.festival-on input,body.festival-on select,body.festival-on textarea{background:rgba(10,7,30,.86)}
-body.festival-on header.top,body.festival-on h3.sec,body.festival-on footer{
-  text-shadow:0 2px 16px rgba(0,0,0,.72),0 1px 4px rgba(0,0,0,.6)}
-html[data-mode="light"] body.festival-on .card,
-html[data-mode="light"] body.festival-on .stat,
-html[data-mode="light"] body.festival-on .empty{background:rgba(255,255,255,.86)}
-html[data-mode="light"] body.festival-on .hero{
-  background:linear-gradient(135deg,rgba(255,255,255,.90),rgba(233,255,246,.86))}
-html[data-mode="light"] body.festival-on nav.tabs{background:rgba(255,255,255,.86)}
-html[data-mode="light"] body.festival-on .themechip,
-html[data-mode="light"] body.festival-on .modeseg,
-html[data-mode="light"] body.festival-on .btn.ghost{background:rgba(255,255,255,.86)}
-html[data-mode="light"] body.festival-on .cat{background:rgba(255,255,255,.82)}
-html[data-mode="light"] body.festival-on .cat.on{background:rgba(255,240,205,.92)}
-html[data-mode="light"] body.festival-on input,
-html[data-mode="light"] body.festival-on select,
-html[data-mode="light"] body.festival-on textarea{background:rgba(255,255,255,.94)}
-html[data-mode="light"] body.festival-on header.top,
-html[data-mode="light"] body.festival-on h3.sec,
-html[data-mode="light"] body.festival-on footer{
-  text-shadow:0 1px 12px rgba(255,255,255,.85),0 1px 3px rgba(255,255,255,.9)}
-/* Subtle realistic particle flow behind content, over the photo. Tiny and
-   soft, pointer-events none, so words/categories are never obscured. */
-#festivalLayer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#festivalBack{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#festivalFront{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
+.fest-el{position:absolute;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  opacity:.92;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45));will-change:transform}
+html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)) drop-shadow(0 0 14px rgba(255,210,120,.35))}
+/* Christmas: Santa roams the very top edge, partly cropped, above header */
+.fest-el.santa{width:clamp(170px,34vw,230px);top:-26px;left:0;
+  animation:santaRoam 46s linear infinite}
+@keyframes santaRoam{
+  0%{transform:translateX(-240px) translateY(0) rotate(-1.2deg)}
+  12%{transform:translateX(14vw) translateY(7px) rotate(.8deg)}
+  30%{transform:translateX(38vw) translateY(-3px) rotate(-.6deg)}
+  52%{transform:translateX(62vw) translateY(6px) rotate(.7deg)}
+  74%{transform:translateX(84vw) translateY(-2px) rotate(-.8deg)}
+  100%{transform:translateX(calc(100vw + 40px)) translateY(4px) rotate(.5deg)}}
+/* Pine branch corners, cropped by the screen edge */
+.fest-el.branch-tl{width:clamp(150px,30vw,215px);top:-38px;left:-46px;
+  animation:branchSway 7s ease-in-out infinite alternate;transform-origin:0 0}
+.fest-el.branch-br{width:clamp(150px,30vw,215px);bottom:-42px;right:-48px;
+  animation:branchSwayR 8s ease-in-out infinite alternate;transform-origin:100% 100%}
+@keyframes branchSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg) translateY(4px)}}
+@keyframes branchSwayR{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.7deg) translateY(-4px)}}
+/* Diwali / Navratri: diyas glowing in the bottom corners */
+.fest-el.diya-bl{width:clamp(160px,32vw,230px);bottom:-52px;left:-54px;
+  animation:diyaGlow 3.6s ease-in-out infinite alternate}
+.fest-el.diya-br{width:clamp(160px,32vw,230px);bottom:-52px;right:-54px;
+  animation:diyaGlowR 4.2s ease-in-out infinite alternate}
+@keyframes diyaGlow{from{filter:drop-shadow(0 8px 20px rgba(0,0,0,.45)) brightness(.96)}
+  to{filter:drop-shadow(0 8px 30px rgba(255,170,60,.55)) brightness(1.09)}}
+@keyframes diyaGlowR{from{transform:scaleX(-1);filter:drop-shadow(0 8px 20px rgba(0,0,0,.45)) brightness(1.05)}
+  to{transform:scaleX(-1);filter:drop-shadow(0 8px 30px rgba(255,170,60,.55)) brightness(.97)}}
+/* Ramzan / Bakrid: lanterns swinging from the top corners */
+.fest-el.lantern-tl{width:clamp(105px,21vw,150px);top:-30px;left:-16px;
+  animation:lanternSwing 6s ease-in-out infinite alternate;transform-origin:50% 0}
+.fest-el.lantern-tr{width:clamp(105px,21vw,150px);top:-30px;right:-16px;
+  animation:lanternSwingR 7s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes lanternSwing{from{transform:rotate(-3.4deg)}to{transform:rotate(3.4deg)}}
+@keyframes lanternSwingR{from{transform:scaleX(-1) rotate(3deg)}to{transform:scaleX(-1) rotate(-3deg)}}
+/* Pongal: kolam dotted rings tucked into corners (refined, not toy) */
+.fest-kolam{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(circle,transparent 58%,rgba(255,212,59,.85) 59%,transparent 61%),
+    radial-gradient(circle,transparent 72%,rgba(255,159,67,.8) 73%,transparent 75%),
+    radial-gradient(circle,transparent 86%,rgba(255,243,191,.75) 87%,transparent 89%);
+  -webkit-mask:radial-gradient(circle,#000 62%,transparent 72%);
+          mask:radial-gradient(circle,#000 62%,transparent 72%);
+  animation:kolamSpin 60s linear infinite}
+.fest-kolam.tl{top:-95px;left:-95px}.fest-kolam.br{bottom:-95px;right:-95px;animation-direction:reverse}
+@keyframes kolamSpin{to{transform:rotate(360deg)}}
+/* Subtle realistic particle flow at the edges/front. Tiny and soft,
+   pointer-events none, centre clear, words/categories never obscured. */
 .fest-particle{position:absolute;top:-14px;border-radius:50%;pointer-events:none;
   will-change:transform,opacity;animation:festFall linear infinite}
 .fest-particle.snow{background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,transparent 75%);
@@ -246,6 +236,10 @@ html[data-mode="light"] body.festival-on footer{
 .fest-particle.glint{background:radial-gradient(circle,#fff 0%,rgba(255,233,168,.9) 40%,transparent 74%);
   box-shadow:0 0 9px rgba(255,220,140,.85);animation-name:festTwinkle}
 .fest-particle.confetti{border-radius:2px;animation-name:festConfetti}
+.fest-particle.crystal{background:transparent;box-shadow:none;border-radius:0;opacity:.8}
+.fest-particle.crystal svg{width:100%;height:100%;display:block;
+  filter:drop-shadow(0 0 4px rgba(190,225,255,.9))}
+.fest-particle.bokeh{filter:blur(1.5px)}
 @keyframes festFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:var(--op,.7)}
   55%{transform:translate3d(1.6vw,54vh,0)}100%{transform:translate3d(-1vw,112vh,0);opacity:0}}
 @keyframes festRise{0%{transform:translate3d(0,4vh,0);opacity:0}14%{opacity:var(--op,.65)}
@@ -272,9 +266,9 @@ html[data-mode="light"] body.festival-on footer{
 @keyframes haloPulse{0%,100%{box-shadow:0 0 13px 2px var(--catglow,var(--gold))}50%{box-shadow:0 0 26px 7px var(--catglow,var(--gold))}}
 .toolbar select:focus{border-color:var(--ambient);box-shadow:0 0 16px 1px var(--ambient)}
 .empty{background:linear-gradient(150deg,rgba(139,108,255,.12),rgba(79,227,177,.08))}
-body.anim-paused #festivalLayer *,body.anim-paused #festivalBg *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
+body.anim-paused #festivalBack *,body.anim-paused #festivalFront *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
-  #festivalLayer *,#festivalBg *,#themeMotifs *,#ambientLights i{animation:none!important}
+  #festivalBack *,#festivalFront *,#themeMotifs *,#ambientLights i{animation:none!important}
   .cat,.cat .ic,.ic.shine{transition:none}
   .cat::before,.ic.shine::before{display:none}
   .cat.on .ic{animation:none!important}
@@ -283,15 +277,11 @@ body.anim-paused #festivalLayer *,body.anim-paused #festivalBg *,body.anim-pause
 </style>
 </head>
 <body>
-<div id="festivalBg" hidden aria-hidden="true">
-  <img id="festivalImg" alt="" decoding="async">
-  <div class="fest-gradient" id="festivalGradient" hidden></div>
-</div>
 <div id="themeBg" aria-hidden="true"></div>
 <div id="themeMotifs" aria-hidden="true"></div>
 <div id="ambientLights" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="festivalScrim" hidden aria-hidden="true"></div>
-<div id="festivalLayer" aria-hidden="true"></div>
+<div id="festivalBack" aria-hidden="true"></div>
+<div id="festivalFront" aria-hidden="true"></div>
 
 <div class="lock" id="lock">
   <div class="box">
@@ -337,7 +327,7 @@ body.anim-paused #festivalLayer *,body.anim-paused #festivalBg *,body.anim-pause
   <section class="view" id="view-reminders"></section>
   <section class="view" id="view-planner"></section>
 
-  <footer>Planora v1.7.0</footer>
+  <footer>Planora v1.8.0</footer>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Add new">+</button>
@@ -1126,7 +1116,7 @@ function applyTheme(kind, catId){
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.7.0 Festival mode (realistic full background) ============ */
+/* ============ v1.8.0 Festival mode (realistic elements only) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
@@ -1174,55 +1164,93 @@ function appToday(){
   const q=new URLSearchParams(location.search).get("date");
   return (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : todayStr();
 }
-/* ===== v1.7.0 Realistic festival presentation (NO banner) =====
-   Photorealistic images live in public/festival/ (relative paths, so they
-   also work from the APK's file:// assets) and fill the whole app as a
-   fixed background behind a readability scrim + glass content. No banner
-   card, no characters/decorations over words or categories. Festivals
-   without a photo get a rich animated gradient full background. */
+/* ===== v1.8.0 Festival presentation: ELEMENTS ONLY =====
+   No banner, no background image, no scrim. The normal category-theme
+   background stays; realistic transparent elements (public/festival/,
+   relative paths so they work from the APK file:// assets) flow/overlap
+   at the edges, top strip and corners — one layer behind content, one
+   in front — with the centre kept clear so text/categories are never
+   disturbed. Festivals without element art get refined particle flow. */
+const SNOW_CRYSTAL = '<svg viewBox="0 0 24 24" fill="none" stroke="rgba(235,248,255,.95)" '
+  + 'stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10'
+  + 'M12 2l-2.6 3M12 2l2.6 3M12 22l-2.6-3M12 22l2.6-3M3.5 7l3.9.4M3.5 7l1.2 3.7'
+  + 'M20.5 17l-3.9-.4M20.5 17l-1.2-3.7M20.5 7l-3.9.4M20.5 7l-1.2 3.7M3.5 17l3.9-.4M3.5 17l1.2-3.7"/></svg>';
 const FESTIVAL_MEDIA = {
-  christmas:{img:"festival/christmas.webp", alt:"Christmas village with decorated trees, gifts and falling snow",
-    particle:"snow", colors:["#ffffff"], count:26},
-  diwali:{img:"festival/diwali.webp", alt:"Rows of lit diyas with rangoli, marigold flowers and fireworks",
-    particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab"], count:24},
-  navratri:{img:"festival/diwali.webp", alt:"Rows of lit diyas with rangoli, marigold flowers and fireworks",
-    particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab"], count:24},
-  pongal:{img:"festival/pongal.webp", alt:"Pongal pot with sugarcane and kolam at sunrise",
-    particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], count:24},
-  ramzan:{img:"festival/ramzan.webp", alt:"Mosque at dusk with crescent moon, lanterns and dates",
-    particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], count:24},
-  onam:{gradient:"onam", particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], count:24},
-  holi:{gradient:"holi", particle:"confetti", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ffffff"], count:24},
-  newyear:{gradient:"newyear", particle:"glint", colors:["#ffe9a8","#ffffff","#ffb3c1","#a5d8ff"], count:24},
-  tricolour:{gradient:"tricolour", particle:"confetti", colors:["#ff9933","#ffffff","#2fbf71","#74c0fc"], count:24}
+  christmas:{particle:"snow", colors:["#ffffff","#e63946","#2fbf71","#f6c453"], count:30,
+    back:[{img:"festival/branch.webp", cls:"branch-tl"}],
+    front:[{img:"festival/santa.webp", cls:"santa"},{img:"festival/branch.webp", cls:"branch-br"}]},
+  diwali:{particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
+    back:[{img:"festival/diya.webp", cls:"diya-bl"}],
+    front:[{img:"festival/diya.webp", cls:"diya-br"}]},
+  navratri:{particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
+    back:[{img:"festival/diya.webp", cls:"diya-bl"}],
+    front:[{img:"festival/diya.webp", cls:"diya-br"}]},
+  pongal:{particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], count:24,
+    back:[{kolam:"tl"}], front:[{kolam:"br"}]},
+  ramzan:{particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], count:24,
+    back:[{img:"festival/lantern.webp", cls:"lantern-tl"}],
+    front:[{img:"festival/lantern.webp", cls:"lantern-tr"}]},
+  onam:{particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], count:24},
+  holi:{particle:"confetti", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ffffff"], count:26},
+  newyear:{particle:"glint", colors:["#ffe9a8","#ffffff","#ffb3c1","#a5d8ff"], count:28},
+  tricolour:{particle:"confetti", colors:["#ff9933","#ffffff","#2fbf71","#74c0fc"], count:24}
 };
+/* Edge-biased horizontal position: particles hug the left/right edges and
+   only a few cross the centre, so words stay clear. */
+function edgeLeft(){
+  const r=Math.random();
+  if(r<0.42) return Math.random()*16;          /* left edge band */
+  if(r<0.84) return 84+Math.random()*16;       /* right edge band */
+  return 18+Math.random()*64;                  /* sparse centre */
+}
 function spawnFestParticles(container, media, count){
   for(let i=0;i<count;i++){
     const d=document.createElement("span");
-    d.className="fest-particle "+media.particle;
-    const size = media.particle==="confetti" ? 4+Math.random()*4 : 2.5+Math.random()*3.5;
+    const isCrystal = media.particle==="snow" && i%4===0;
+    const isBokeh = media.particle==="snow" && i%4===2;
+    d.className="fest-particle "+(isCrystal?"crystal":isBokeh?"bokeh":media.particle);
+    const size = isCrystal ? 13+Math.random()*11
+      : isBokeh ? 7+Math.random()*9
+      : media.particle==="confetti" ? 4+Math.random()*4 : 2.5+Math.random()*3.5;
     d.style.width=size+"px";
-    d.style.height=(media.particle==="confetti"?size*1.7:size)+"px";
-    d.style.left=(Math.random()*100)+"%";
+    d.style.height=(media.particle==="confetti"&&!isCrystal?size*1.7:size)+"px";
+    d.style.left=edgeLeft().toFixed(1)+"%";
     if(media.particle==="glint") d.style.top=(Math.random()*88)+"%";
-    if(media.particle==="petal"||media.particle==="confetti")
-      d.style.background=media.colors[i%media.colors.length];
-    d.style.setProperty("--op", (0.22+Math.random()*0.25).toFixed(2));
+    if(isCrystal) d.innerHTML=SNOW_CRYSTAL;
+    else if(isBokeh || media.particle==="petal" || media.particle==="confetti"){
+      const c=media.colors[i%media.colors.length];
+      d.style.background=isBokeh
+        ? "radial-gradient(circle,"+c+" 0%,transparent 72%)" : c;
+    }
+    d.style.setProperty("--op", (isCrystal?0.55+Math.random()*0.3
+      : 0.22+Math.random()*0.25).toFixed(2));
     const dur=11+Math.random()*8;
-    d.style.setProperty("--dur", dur.toFixed(1)+"s");
     d.style.animationDuration=dur.toFixed(1)+"s";
     d.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
     container.appendChild(d);
   }
 }
+function spawnFestElements(container, elements){
+  for(const el of elements||[]){
+    if(el.kolam){
+      const d=document.createElement("div");
+      d.className="fest-kolam "+el.kolam;
+      container.appendChild(d);
+    } else if(el.img){
+      const img=document.createElement("img");
+      img.className="fest-el "+el.cls;
+      img.src=el.img; img.alt=""; img.decoding="async";
+      container.appendChild(img);
+    }
+  }
+}
 function renderFestival(){
   const fest = activeFestival(appToday());
-  const chip = $("#festivalChip"), layer = $("#festivalLayer");
-  const bg = $("#festivalBg"), scrim = $("#festivalScrim"),
-        img = $("#festivalImg"), grad = $("#festivalGradient");
-  layer.innerHTML = "";
+  const chip = $("#festivalChip");
+  const back = $("#festivalBack"), front = $("#festivalFront");
+  back.innerHTML = ""; front.innerHTML = "";
   if(!fest){
-    chip.hidden = true; bg.hidden = true; scrim.hidden = true;
+    chip.hidden = true;
     document.body.classList.remove("festival-on");
     return;
   }
@@ -1231,20 +1259,12 @@ function renderFestival(){
   /* Small elegant greeting + countdown chip near the header only. */
   chip.hidden = false;
   chip.textContent = fest.greet+" · "+when;
-  bg.hidden = false; scrim.hidden = false;
   document.body.classList.add("festival-on");
   const media = FESTIVAL_MEDIA[fest.kind] || FESTIVAL_MEDIA.newyear;
-  if(media.img){
-    grad.hidden = true; img.hidden = false;
-    if(img.dataset.src!==media.img){ img.src = media.img; img.dataset.src = media.img; }
-    img.alt = media.alt || "";
-  } else {
-    img.hidden = true; img.removeAttribute("src"); img.dataset.src = "";
-    grad.hidden = false;
-    grad.className = "fest-gradient "+media.gradient;
-  }
-  if(reducedMotion) return; /* static background, no particle flow */
-  spawnFestParticles(layer, media, media.count);
+  spawnFestElements(back, media.back);
+  spawnFestElements(front, media.front);
+  if(reducedMotion) return; /* elements static, no particle flow */
+  spawnFestParticles(front, media, media.count);
 }
 /* Pause / resume ambient animations (remembered on this device) */
 const ANIM_KEY="planora_anim_paused";
