@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.7.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.8.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,25 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.8.0
+- **Festival elements only — no banner, no background image:** the full-screen
+  festival photo and scrim from v1.7.0 are removed, and the old scene images
+  (`christmas.webp`, `diwali.webp`, `pongal.webp`, `ramzan.webp`) are deleted.
+  The normal category-theme background stays exactly as it is. Realistic
+  transparent festival elements in `public/festival/` (`santa.webp`,
+  `branch.webp`, `diya.webp`, `lantern.webp`) flow/overlap only at the
+  edges, top strip and corners — one layer behind the content, one in
+  front, pointer-events none, centre kept clear so text and categories are
+  never disturbed: Santa's sleigh roams slowly across the very top edge with
+  pine-branch corners and detailed snowflake crystals + soft snow + bokeh
+  for Christmas; glowing diyas in the bottom corners with ember flow for
+  Diwali/Navratri; swinging brass lanterns in the top corners with star
+  glints for Ramzan/Bakrid; kolam rings + petal flow for Pongal; refined
+  particle flow only for Onam, Holi, New Year and Independence/Republic
+  Day. Small greeting/countdown chip, Light/Dark/System modes, dynamic
+  category fields, the 7-days-before festival rule, pause-animations and
+  `prefers-reduced-motion` are unchanged.
 
 ## What's new in v1.7.0
 - **No festival banner — full realistic background:** the reserved banner

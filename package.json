@@ -1,6 +1,6 @@
 {
   "name": "planora-reminder-planner",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Planora — premium Reminder + Planner PWA. Birthdays, bills, insurance, trips, buying plans and goals. Data stays on your device.",
   "private": true,
   "engines": { "node": ">=18" },
