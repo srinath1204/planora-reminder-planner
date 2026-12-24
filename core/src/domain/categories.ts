@@ -15,6 +15,9 @@ export const REMINDER_CATEGORIES: readonly Category[] = [
   { id: "health", section: "reminder", label: "Health", iconName: "heart-pulse", emoji: "🏥", color: "#EF4444", description: "Check-ups, medicines, vaccines" },
   { id: "vehicle", section: "reminder", label: "Vehicle", iconName: "car", emoji: "🚗", color: "#8B5CF6", description: "Service, PUC, insurance, RC" },
   { id: "subscription", section: "reminder", label: "Subscriptions", iconName: "repeat", emoji: "🔁", color: "#14B8A6", description: "OTT, apps & memberships" },
+  { id: "elder-care", section: "reminder", label: "Elder Care", iconName: "hand-heart", emoji: "🧓", color: "#E64980", description: "Elder people's doctor visits, BP/sugar checks & care" },
+  { id: "medicine-reminder", section: "reminder", label: "Medicine Reminder", iconName: "alarm-clock", emoji: "💊", color: "#0B7285", description: "Tablet timings — morning, afternoon, night" },
+  { id: "buy-medicine", section: "reminder", label: "Buy Medicine", iconName: "shopping-basket", emoji: "🛒", color: "#D9480F", description: "Pharmacy & medical things to buy / refill" },
   { id: "family", section: "reminder", label: "Family & Friends", iconName: "users", emoji: "❤️", color: "#FB7185", description: "People who matter most" },
 ] as const;
 
