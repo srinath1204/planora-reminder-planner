@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planora — Reminder + Planner</title>
+<meta name="description" content="Planora: premium reminder and planner for birthdays, bills, insurance, trips, buying plans and goals. Your data stays on your device.">
+<meta name="theme-color" content="#14102e">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{
+  --bg:#100c26;--bg2:#1b1440;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.14);--text:#f5f2ff;--muted:#b9b2d9;--gold:#f6c453;--gold2:#ffdf8e;
+  --mint:#4fe3b1;--violet:#8b6cff;--pink:#ff7ab6;--danger:#ff7a7a;--radius:20px;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(139,108,255,.45),transparent 60%),
+    radial-gradient(700px 450px at -10% 25%,rgba(79,227,177,.20),transparent 60%),
+    radial-gradient(600px 400px at 50% 110%,rgba(246,196,83,.18),transparent 60%),
+    linear-gradient(160deg,var(--bg),var(--bg2) 55%,#0c2a33);
+  min-height:100vh;overflow-x:hidden;padding-bottom:96px;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 30px}
+header.top{display:flex;align-items:center;gap:14px;padding:10px 2px 18px}
+.logo{width:58px;height:58px;border-radius:16px;box-shadow:var(--shadow);flex:0 0 auto}
+h1{font-size:clamp(26px,5vw,38px);letter-spacing:.3px;line-height:1.05}
+h1 .gold{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);font-size:14px;margin-top:3px}
+.pinbtn{margin-left:auto}
+button{font:inherit;cursor:pointer;border:0;color:var(--text)}
+.btn{background:linear-gradient(135deg,var(--violet),#5b3df0);padding:11px 18px;border-radius:14px;font-weight:700;box-shadow:0 10px 24px rgba(91,61,240,.4)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#e89b2e);color:#2a1a00;box-shadow:0 10px 24px rgba(246,196,83,.35)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.small{padding:7px 12px;border-radius:10px;font-size:13px}
+.btn:active{transform:scale(.98)}
+nav.tabs{display:flex;gap:8px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:18px;padding:6px;position:sticky;top:10px;z-index:30;backdrop-filter:blur(14px)}
+nav.tabs button{flex:1;padding:12px 6px;border-radius:13px;background:transparent;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+nav.tabs button.on{background:linear-gradient(135deg,rgba(246,196,83,.95),rgba(232,155,46,.95));color:#2a1a00}
+nav.tabs svg{width:19px;height:19px}
+section.view{display:none;margin-top:20px}
+section.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(79,227,177,.16));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.hero h2{font-size:clamp(20px,4vw,28px);margin-bottom:6px}
+.hero p{color:var(--muted);max-width:640px;line-height:1.5}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;backdrop-filter:blur(10px)}
+.stat b{font-size:28px;display:block}
+.stat span{color:var(--muted);font-size:13px}
+h3.sec{margin:22px 2px 12px;font-size:18px;display:flex;align-items:center;gap:9px}
+h3.sec svg{width:20px;height:20px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.card.done{opacity:.55}
+.card .row{display:flex;gap:13px;align-items:flex-start}
+.ic{width:52px;height:52px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.35)}
+.ic svg{width:27px;height:27px}
+.card h4{font-size:16.5px;line-height:1.3;word-break:break-word}
+.meta{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.55;word-break:break-word}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);margin:8px 6px 0 0}
+.chip.hot{background:rgba(255,122,122,.22);color:#ffb3b3}
+.chip.soon{background:rgba(246,196,83,.22);color:var(--gold2)}
+.chip.ok{background:rgba(79,227,177,.2);color:#9ff2d2}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .4s}
+.steps{list-style:none;margin-top:12px;display:grid;gap:8px}
+.steps label{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.22);padding:9px 12px;border-radius:12px;font-size:14px;cursor:pointer;word-break:break-word}
+.steps input{width:18px;height:18px;accent-color:var(--mint);flex:0 0 auto}
+.steps .fin{text-decoration:line-through;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{flex:1;min-width:150px}
+input,select,textarea{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px 13px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{color:#111}
+label.f{display:block;font-size:13px;color:var(--muted);font-weight:700;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;margin-top:6px}
+.cat{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:16px;padding:12px 6px;display:grid;justify-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
+.cat .ic{width:44px;height:44px;border-radius:14px}
+.cat .ic svg{width:23px;height:23px}
+.cat.on{border-color:var(--gold);color:var(--text);background:rgba(246,196,83,.14)}
+.empty{text-align:center;color:var(--muted);padding:34px 16px;border:1.5px dashed var(--line);border-radius:var(--radius);line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(5,3,18,.72);backdrop-filter:blur(6px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:linear-gradient(170deg,#241a55,#151038);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:22px 20px 30px;animation:up .25s ease}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line)}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{font-size:21px}
+.sheet .sub{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
+.sheet .foot{display:flex;gap:10px;margin-top:22px}
+.sheet .foot .btn{flex:1;padding:14px}
+.fab{position:fixed;right:18px;bottom:22px;z-index:40;width:62px;height:62px;border-radius:20px;font-size:30px;font-weight:800;background:linear-gradient(135deg,var(--gold),#e89b2e);color:#2a1a00;box-shadow:0 16px 34px rgba(246,196,83,.45)}
+footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;margin-top:34px;padding:0 8px}
+.lock{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,var(--bg),var(--bg2));display:none;place-items:center;padding:20px}
+.lock.on{display:grid}
+.lock .box{text-align:center;max-width:340px;width:100%}
+.lock img{width:96px;height:96px;border-radius:26px;margin-bottom:16px;box-shadow:var(--shadow)}
+.lock input{text-align:center;font-size:22px;letter-spacing:8px;margin:16px 0}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#241a55;border:1px solid var(--gold);color:var(--text);padding:12px 20px;border-radius:14px;z-index:95;opacity:0;pointer-events:none;transition:.3s;font-weight:700;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <div class="box">
+    <img src="/icon-512.png" alt="Planora icon">
+    <h2>Planora locked</h2>
+    <p class="tag">Enter your PIN to continue.</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
+    <button class="btn gold" id="unlockBtn" style="width:100%;padding:14px">Unlock</button>
+    <p class="tag" style="margin-top:14px">Forgot PIN? Clear this site's browser data to reset — note that also deletes your saved reminders &amp; plans on this device.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="/icon-512.png" alt="Planora app icon">
+    <div>
+      <h1><span class="gold">Planora</span></h1>
+      <div class="tag">Reminder + Planner — never miss a date, plan everything.</div>
+    </div>
+    <button class="btn ghost small pinbtn" id="pinBtn" type="button">PIN lock</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="on" type="button"></button>
+    <button data-view="reminders" type="button"></button>
+    <button data-view="planner" type="button"></button>
+  </nav>
+
+  <section class="view on" id="view-home"></section>
+  <section class="view" id="view-reminders"></section>
+  <section class="view" id="view-planner"></section>
+
+  <footer>
+    Planora v1.0.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
+    Built with clean TypeScript core architecture (see <b>core/</b> in the repository) + a secure dependency-free Node server.
+  </footer>
+</div>
+
+<button class="fab" id="fab" type="button" aria-label="Add new">+</button>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ Planora — Reminder + Planner (single-file app) ============ */
+
+/* ---------- Icons: unique inline SVG per subcategory ---------- */
+const I = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  bell:'<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+  cake:'<path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 17c2 1.6 4-1.6 7 0s5-1.6 7 0"/><path d="M12 9V5"/><circle cx="12" cy="3.4" r="1.4"/>',
+  heart:'<path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3c0 5.7-8.5 11.2-8.5 11.2Z"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.8-4.4 4.2 1 6.1L12 16.9l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8L12 3Z"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 16 2 2 4-4"/>',
+  receipt:'<path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V3Z"/><path d="M9 8h6M9 12h6"/>',
+  shield:'<path d="M12 3 5 5.6v5.2c0 4.6 3 8 7 10.2 4-2.2 7-5.6 7-10.2V5.6L12 3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>',
+  file:'<path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  pill:'<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/>',
+  car:'<path d="M5 16 6.6 9.5A2 2 0 0 1 8.5 8h7a2 2 0 0 1 1.9 1.5L19 16"/><path d="M4 16h16v4h-2.5v-1.5h-11V20H4v-4Z"/><circle cx="7.5" cy="16" r=".6"/><circle cx="16.5" cy="16" r=".6"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v5h-5"/>',
+  brief:'<rect x="3" y="8" width="18" height="12" rx="3"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/>',
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>',
+  users:'<circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M18.5 14.9c1.7.8 2.5 2.4 2.5 5.1"/>',
+  pin:'<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/>',
+  bag:'<path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>',
+  activity:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.8" cy="15" r="1.1"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+  book:'<path d="M5 4a2 2 0 0 1 2-2h13v18H7a2 2 0 0 0-2 2V4Z"/><path d="M5 20a2 2 0 0 1 2-2h13"/>',
+  route:'<circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="5" r="2.6"/><path d="M8.6 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h.4" stroke-dasharray="3.5 3"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4.5c4-2.4 7 2 12 0v8c-5 2-8-2.4-12 0"/>',
+  food:'<path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 12.5V21"/><path d="M17 3c-1.8 1.6-2.5 4-2.5 6.5 0 2 .8 3 2.5 3V21M17 3v18"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-1.8 5.2-5.2 1.8 1.8-5.2 5.2-1.8Z"/>'
+};
+const svg = (name) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || I.spark}</svg>`;
+
+/* ---------- Categories (separate Reminder / Planner, unique icon+colour) ---------- */
+const REMINDER_CATS = [
+  ["birthday","Birthday","cake","linear-gradient(135deg,#ff7ab6,#e83e8c)"],
+  ["anniversary","Anniversary","heart","linear-gradient(135deg,#ff6b6b,#d6336c)"],
+  ["favourite","Favourite Person","star","linear-gradient(135deg,#f6c453,#e89b2e)"],
+  ["important","Important Date","cal","linear-gradient(135deg,#8b6cff,#5b3df0)"],
+  ["bills","Bills & EMI","receipt","linear-gradient(135deg,#4dabf7,#1971c2)"],
+  ["insurance","Insurance","shield","linear-gradient(135deg,#4fe3b1,#0ca678)"],
+  ["documents","Documents Expiry","file","linear-gradient(135deg,#ffa94d,#e8590c)"],
+  ["medicine","Medicine / Health","pill","linear-gradient(135deg,#63e6be,#12b886)"],
+  ["vehicle","Vehicle","car","linear-gradient(135deg,#748ffc,#3b5bdb)"],
+  ["subscription","Subscription","refresh","linear-gradient(135deg,#da77f2,#862e9c)"],
+  ["work","Work","brief","linear-gradient(135deg,#66d9e8,#1098ad)"],
+  ["custom","Custom","spark","linear-gradient(135deg,#b197fc,#7048e8)"]
+].map(([id,label,icon,color]) => ({id,label,icon,color}));
+
+const PLANNER_CATS = [
+  ["trip","Trip with Friends","users","linear-gradient(135deg,#4dabf7,#1864ab)"],
+  ["places","Places to Go","pin","linear-gradient(135deg,#ff8787,#e03131)"],
+  ["buy","Buy This Month","bag","linear-gradient(135deg,#f6c453,#e8590c)"],
+  ["weight","Weight Loss","activity","linear-gradient(135deg,#4fe3b1,#087f5b)"],
+  ["savings","Savings","wallet","linear-gradient(135deg,#ffd43b,#f08c00)"],
+  ["home","Home / Family","home","linear-gradient(135deg,#ffa8a8,#c2255c)"],
+  ["project","Work / Project","target","linear-gradient(135deg,#748ffc,#364fc7)"],
+  ["learning","Learning","book","linear-gradient(135deg,#63e6be,#0b7285)"],
+  ["route","Route / Stops","route","linear-gradient(135deg,#da77f2,#862e9c)"],
+  ["event","Event","flag","linear-gradient(135deg,#ff7ab6,#a61e4d)"],
+  ["food","Food Routine","food","linear-gradient(135deg,#a9e34b,#5c940d)"],
+  ["custom","Custom","compass","linear-gradient(135deg,#b197fc,#5f3dc4)"]
+].map(([id,label,icon,color]) => ({id,label,icon,color}));
+
+const catOf = (list,id) => list.find(c => c.id === id) || list[list.length-1];
+
+/* ---------- Helpers ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, ch =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const todayStr = () => { const d=new Date(); return toStr(d); };
+function toStr(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(dateStr,n){ const d=new Date(dateStr+"T00:00:00"); d.setDate(d.getDate()+n); return toStr(d); }
+function daysUntil(dateStr){
+  const a=new Date(todayStr()+"T00:00:00"), b=new Date(dateStr+"T00:00:00");
+  return Math.round((b-a)/86400000);
+}
+function fmtDate(dateStr){
+  if(!dateStr) return "";
+  return new Date(dateStr+"T00:00:00").toLocaleDateString("en-IN",
+    {weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function countdown(dateStr){
+  const d = daysUntil(dateStr);
+  if(d < 0) return {text: Math.abs(d)+(Math.abs(d)===1?" day":" days")+" overdue", cls:"hot"};
+  if(d === 0) return {text:"Today", cls:"hot"};
+  if(d === 1) return {text:"Tomorrow", cls:"soon"};
+  if(d <= 7) return {text:"in "+d+" days", cls:"soon"};
+  return {text:"in "+d+" days", cls:"ok"};
+}
+const money = (n) => "₹" + Number(n||0).toLocaleString("en-IN");
+let toastTimer;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),2600);
+}
+
+/* ---------- State (device-only persistence) ---------- */
+const STORE_KEY = "planora_v1";
+function seed(){
+  const t = todayStr();
+  return {
+    reminders:[
+      {id:uid(),title:"Amma's birthday (Example)",person:"Amma",category:"birthday",
+       date:addDays(t,12),time:"09:00",advance:3,repeat:"yearly",priority:"high",
+       amount:"",notes:"Buy gift + cake. Delete this example anytime.",done:false},
+      {id:uid(),title:"Electricity bill due (Example)",person:"",category:"bills",
+       date:addDays(t,5),time:"10:00",advance:1,repeat:"monthly",priority:"medium",
+       amount:850,notes:"Pay before due date to avoid fine.",done:false}
+    ],
+    plans:[
+      {id:uid(),title:"Weekend trip with friends (Example)",category:"trip",
+       target:addDays(t,21),budget:8000,status:"planned",current:"",goal:"",unit:"",
+       notes:"Decide place, book stay, split expenses.",
+       steps:[{text:"Decide place & date",done:true},{text:"Book stay",done:false},
+              {text:"Plan route & stops",done:false},{text:"Pack bags",done:false}]},
+      {id:uid(),title:"Weight loss plan (Example)",category:"weight",
+       target:addDays(t,90),budget:"",status:"in-progress",current:82,goal:75,unit:"kg",
+       notes:"30-min walk daily, less rice at night, weigh every Monday.",
+       steps:[{text:"Daily 30-min walk",done:true},{text:"No sugar drinks",done:false},
+              {text:"Monday weigh-in",done:false}]}
+    ]
+  };
+}
+let state;
+try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || seed(); }
+catch { state = seed(); }
+if(!Array.isArray(state.reminders) || !Array.isArray(state.plans)) state = seed();
+function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+save();
+
+let view = "home";
+const filters = { reminders:{q:"",cat:"all"}, planner:{q:"",cat:"all"} };
+
+/* ---------- Card templates (all user data escaped) ---------- */
+function reminderCard(r){
+  const c = catOf(REMINDER_CATS, r.category), cd = countdown(r.date);
+  const adv = Number(r.advance)===0 ? "Remind same day"
+    : "Remind "+r.advance+(Number(r.advance)===1?" day":" days")+" before";
+  return `<article class="card ${r.done?"done":""}">
+    <div class="row">
+      <div class="ic" style="background:${c.color}">${svg(c.icon)}</div>
+      <div style="flex:1;min-width:0">
+        <h4>${esc(r.title)}</h4>
+        <div class="meta">${esc(c.label)}${r.person?" · "+esc(r.person):""}<br>
+        ${esc(fmtDate(r.date))}${r.time?" · "+esc(r.time):""}
+        ${r.amount!==""&&r.amount!=null?" · "+esc(money(r.amount)):""}
+        ${r.repeat&&r.repeat!=="none"?" · repeats "+esc(r.repeat):""}
+        ${r.notes?"<br>"+esc(r.notes):""}</div>
+        <span class="chip ${r.done?"ok":cd.cls}">${r.done?"Done":esc(cd.text)}</span>
+        <span class="chip">${esc(adv)}</span>
+        <span class="chip">${esc(r.priority||"medium")} priority</span>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn small gold" data-act="done-r" data-id="${esc(r.id)}">${r.done?"Reopen":"Mark done"}</button>
+      ${r.done?"":`<button class="btn small ghost" data-act="snooze-r" data-id="${esc(r.id)}">Snooze +1 day</button>`}
+      <button class="btn small ghost" data-act="edit-r" data-id="${esc(r.id)}">Edit</button>
+      <button class="btn small ghost" data-act="del-r" data-id="${esc(r.id)}">Delete</button>
+    </div>
+  </article>`;
+}
+function planProgress(p){
+  // Progress comes from the checklist; current→goal values are shown on the card.
+  if(p.steps && p.steps.length){
+    return Math.round(p.steps.filter(s=>s.done).length/p.steps.length*100);
+  }
+  return p.status==="done"?100:0;
+}
+function planCard(p){
+  const c = catOf(PLANNER_CATS, p.category), pct = planProgress(p);
+  const cd = p.target ? countdown(p.target) : null;
+  const steps = (p.steps||[]).map((s,i)=>`
+    <li><label><input type="checkbox" data-step="${esc(p.id)}:${i}" ${s.done?"checked":""}>
+    <span class="${s.done?"fin":""}">${esc(s.text)}</span></label></li>`).join("");
+  return `<article class="card ${p.status==="done"?"done":""}">
+    <div class="row">
+      <div class="ic" style="background:${c.color}">${svg(c.icon)}</div>
+      <div style="flex:1;min-width:0">
+        <h4>${esc(p.title)}</h4>
+        <div class="meta">${esc(c.label)}${p.target?" · target "+esc(fmtDate(p.target)):""}
+        ${p.budget!==""&&p.budget!=null?" · budget "+esc(money(p.budget)):""}
+        ${(p.current!==""&&p.current!=null&&p.goal!==""&&p.goal!=null)
+          ?"<br>Current "+esc(p.current)+" "+esc(p.unit||"")+" → Goal "+esc(p.goal)+" "+esc(p.unit||""):""}
+        ${p.notes?"<br>"+esc(p.notes):""}</div>
+        <span class="chip ok">${pct}% done</span>
+        ${cd?`<span class="chip ${cd.cls}">${esc(cd.text)}</span>`:""}
+        <span class="chip">${esc(p.status||"planned")}</span>
+      </div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${steps?`<ul class="steps">${steps}</ul>`:""}
+    <div class="acts">
+      <button class="btn small gold" data-act="edit-p" data-id="${esc(p.id)}">Edit / add steps</button>
+      <button class="btn small ghost" data-act="del-p" data-id="${esc(p.id)}">Delete</button>
+    </div>
+  </article>`;
+}
+const emptyBox = (msg) => `<div class="empty">${msg}</div>`;
+
+/* ---------- Views ---------- */
+const sortedReminders = () =>
+  [...state.reminders].sort((a,b)=> (a.done-b.done) || a.date.localeCompare(b.date));
+
+function renderHome(){
+  const t=todayStr(), week=addDays(t,7);
+  const active=sortedReminders().filter(r=>!r.done);
+  const dueToday=active.filter(r=>r.date<=t);
+  const next7=active.filter(r=>r.date>t&&r.date<=week);
+  const activePlans=state.plans.filter(p=>p.status!=="done");
+  const advanceDue=active.filter(r=> addDays(r.date,-Number(r.advance||0))<=t && r.date>=t);
+  $("#view-home").innerHTML = `
+    <div class="hero">
+      <h2>Vanakkam 👋 Your day, planned.</h2>
+      <p>Birthdays, bills and insurance on one side. Trips, buying plans and goals on the other.
+      ${advanceDue.length?`<b style="color:var(--gold2)">${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now.</b>`:"Nothing urgent right now."}</p>
+      <div class="quick">
+        <button class="btn gold" data-act="add-r">+ Add Reminder</button>
+        <button class="btn" data-act="add-p">+ Add Plan</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${dueToday.length}</b><span>Due today / overdue</span></div>
+      <div class="stat"><b>${next7.length}</b><span>Coming in 7 days</span></div>
+      <div class="stat"><b>${activePlans.length}</b><span>Active plans</span></div>
+      <div class="stat"><b>${state.reminders.filter(r=>r.done).length}</b><span>Reminders completed</span></div>
+    </div>
+    <h3 class="sec">${svg("bell")} Today &amp; overdue</h3>
+    ${dueToday.length?`<div class="grid">${dueToday.map(reminderCard).join("")}</div>`
+      :emptyBox("Nothing due today. Enjoy your day 🌙")}
+    <h3 class="sec">${svg("cal")} Next 7 days</h3>
+    ${next7.length?`<div class="grid">${next7.map(reminderCard).join("")}</div>`
+      :emptyBox("No reminders in the next 7 days. Tap + to add a birthday, bill or important date.")}
+    <h3 class="sec">${svg("map")} Active plans</h3>
+    ${activePlans.length?`<div class="grid">${activePlans.slice(0,6).map(planCard).join("")}</div>`
+      :emptyBox("No active plans. Plan a trip, a purchase or your weight-loss goal.")}`;
+}
+
+function toolbar(kind,cats){
+  const f=filters[kind];
+  return `<div class="toolbar">
+    <input type="search" placeholder="Search…" value="${esc(f.q)}" data-search="${kind}" aria-label="Search">
+    <select data-filter="${kind}" aria-label="Category filter">
+      <option value="all" ${f.cat==="all"?"selected":""}>All categories</option>
+      ${cats.map(c=>`<option value="${esc(c.id)}" ${f.cat===c.id?"selected":""}>${esc(c.label)}</option>`).join("")}
+    </select>
+    <button class="btn gold" data-act="${kind==="reminders"?"add-r":"add-p"}">+ Add</button>
+  </div>`;
+}
+function matches(item,f,cats){
+  if(f.cat!=="all"&&item.category!==f.cat) return false;
+  if(!f.q) return true;
+  const hay=(item.title+" "+(item.person||"")+" "+(item.notes||"")+" "+
+    catOf(cats,item.category).label).toLowerCase();
+  return hay.includes(f.q.toLowerCase());
+}
+function renderReminders(){
+  const f=filters.reminders, t=todayStr();
+  const list=sortedReminders().filter(r=>matches(r,f,REMINDER_CATS));
+  const groups=[
+    ["Overdue",list.filter(r=>!r.done&&r.date<t)],
+    ["Today",list.filter(r=>!r.done&&r.date===t)],
+    ["Upcoming",list.filter(r=>!r.done&&r.date>t)],
+    ["Done",list.filter(r=>r.done)]
+  ];
+  $("#view-reminders").innerHTML = toolbar("reminders",REMINDER_CATS) +
+    (list.length? groups.filter(([,g])=>g.length).map(([name,g])=>`
+      <h3 class="sec">${svg("bell")} ${name} (${g.length})</h3>
+      <div class="grid">${g.map(reminderCard).join("")}</div>`).join("")
+    : emptyBox("No reminders found.<br>Add a birthday, anniversary, bill, insurance date or any important date."));
+}
+function renderPlanner(){
+  const f=filters.planner;
+  const list=[...state.plans]
+    .sort((a,b)=>(a.status==="done")-(b.status==="done")||String(a.target||"9999").localeCompare(String(b.target||"9999")))
+    .filter(p=>matches(p,f,PLANNER_CATS));
+  $("#view-planner").innerHTML = toolbar("planner",PLANNER_CATS) +
+    (list.length?`<div class="grid">${list.map(planCard).join("")}</div>`
+    :emptyBox("No plans found.<br>Plan a trip with friends, this month's buying, route stops or day-by-day weight loss."));
+}
+function render(){
+  renderHome(); renderReminders(); renderPlanner();
+  document.querySelectorAll("#tabs button").forEach(b=>
+    b.classList.toggle("on",b.dataset.view===view));
+  document.querySelectorAll("section.view").forEach(s=>
+    s.classList.toggle("on",s.id==="view-"+view));
+}
+
+/* ---------- Forms ---------- */
+function catGrid(cats,selected){
+  return `<div class="catgrid" id="catGrid">${cats.map(c=>`
+    <button type="button" class="cat ${c.id===selected?"on":""}" data-cat="${esc(c.id)}">
+      <span class="ic" style="background:${c.color}">${svg(c.icon)}</span>${esc(c.label)}
+    </button>`).join("")}</div>`;
+}
+function openSheet(html){ $("#sheet").innerHTML=html; $("#modal").classList.add("on"); }
+function closeSheet(){ $("#modal").classList.remove("on"); }
+
+function reminderForm(existing){
+  const r=existing||{title:"",person:"",category:"birthday",date:todayStr(),time:"09:00",
+    advance:1,repeat:"none",priority:"medium",amount:"",notes:""};
+  openSheet(`
+    <h2>${existing?"Edit":"Add"} Reminder</h2>
+    <p class="sub">Birthday, anniversary, bill, insurance — Planora reminds you before the date.</p>
+    <label class="f">Category</label>${catGrid(REMINDER_CATS,r.category)}
+    <label class="f">Title *</label>
+    <input id="f-title" value="${esc(r.title)}" placeholder="e.g. Amma's birthday / EB bill">
+    <label class="f">Person (optional)</label>
+    <input id="f-person" value="${esc(r.person||"")}" placeholder="Favourite person's name">
+    <div class="two">
+      <div><label class="f">Date *</label><input id="f-date" type="date" value="${esc(r.date)}"></div>
+      <div><label class="f">Time</label><input id="f-time" type="time" value="${esc(r.time||"09:00")}"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">Remind me</label>
+        <select id="f-advance">${[[0,"Same day"],[1,"1 day before"],[3,"3 days before"],
+          [7,"7 days before"],[30,"30 days before"]].map(([v,l])=>
+          `<option value="${v}" ${Number(r.advance)===v?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div><label class="f">Repeat</label>
+        <select id="f-repeat">${["none","weekly","monthly","yearly"].map(v=>
+          `<option ${r.repeat===v?"selected":""}>${v}</option>`).join("")}</select></div>
+    </div>
+    <div class="two">
+      <div><label class="f">Priority</label>
+        <select id="f-priority">${["low","medium","high"].map(v=>
+          `<option ${r.priority===v?"selected":""}>${v}</option>`).join("")}</select></div>
+      <div><label class="f">Amount ₹ (bills/insurance)</label>
+        <input id="f-amount" type="number" min="0" value="${esc(r.amount??"")}" placeholder="850"></div>
+    </div>
+    <label class="f">Notes</label>
+    <textarea id="f-notes" rows="2" placeholder="Gift idea, policy number, anything…">${esc(r.notes||"")}</textarea>
+    <div class="foot">
+      <button class="btn ghost" data-act="close">Cancel</button>
+      <button class="btn gold" id="saveR">${existing?"Save changes":"Add reminder"}</button>
+    </div>`);
+  let category=r.category;
+  $("#catGrid").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat]"); if(!b) return;
+    category=b.dataset.cat;
+    document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
+  });
+  $("#saveR").onclick=()=>{
+    const title=$("#f-title").value.trim(), date=$("#f-date").value;
+    if(!title||!date){ toast("Title and date are required"); return; }
+    const data={title,person:$("#f-person").value.trim(),category,date,
+      time:$("#f-time").value,advance:Number($("#f-advance").value),
+      repeat:$("#f-repeat").value,priority:$("#f-priority").value,
+      amount:$("#f-amount").value===""?"":Number($("#f-amount").value),
+      notes:$("#f-notes").value.trim()};
+    if(existing) Object.assign(existing,data);
+    else state.reminders.push({id:uid(),done:false,...data});
+    save(); closeSheet(); render(); toast("Reminder saved 🔔");
+  };
+}
+
+function planForm(existing){
+  const p=existing||{title:"",category:"trip",target:addDays(todayStr(),14),budget:"",
+    status:"planned",current:"",goal:"",unit:"",notes:"",steps:[]};
+  openSheet(`
+    <h2>${existing?"Edit":"Add"} Plan</h2>
+    <p class="sub">Trip, buying, weight loss, savings — break it into steps and track progress.</p>
+    <label class="f">Category</label>${catGrid(PLANNER_CATS,p.category)}
+    <label class="f">Title *</label>
+    <input id="f-title" value="${esc(p.title)}" placeholder="e.g. Pondy trip with friends">
+    <div class="two">
+      <div><label class="f">Target date</label><input id="f-target" type="date" value="${esc(p.target||"")}"></div>
+      <div><label class="f">Budget ₹</label>
+        <input id="f-budget" type="number" min="0" value="${esc(p.budget??"")}" placeholder="8000"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">Status</label>
+        <select id="f-status">${[["planned","Planned"],["in-progress","In progress"],["done","Done"]]
+          .map(([v,l])=>`<option value="${v}" ${p.status===v?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div><label class="f">Unit (kg, ₹, km…)</label>
+        <input id="f-unit" value="${esc(p.unit||"")}" placeholder="kg"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">Current value</label>
+        <input id="f-current" type="number" step="any" value="${esc(p.current??"")}" placeholder="82"></div>
+      <div><label class="f">Goal value</label>
+        <input id="f-goal" type="number" step="any" value="${esc(p.goal??"")}" placeholder="75"></div>
+    </div>
+    <label class="f">Steps (one per line)</label>
+    <textarea id="f-steps" rows="4" placeholder="Decide place&#10;Book stay&#10;Plan route &amp; stops">${esc((p.steps||[]).map(s=>s.text).join("\n"))}</textarea>
+    <label class="f">Notes</label>
+    <textarea id="f-notes" rows="2">${esc(p.notes||"")}</textarea>
+    <div class="foot">
+      <button class="btn ghost" data-act="close">Cancel</button>
+      <button class="btn gold" id="saveP">${existing?"Save changes":"Add plan"}</button>
+    </div>`);
+  let category=p.category;
+  $("#catGrid").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat]"); if(!b) return;
+    category=b.dataset.cat;
+    document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
+  });
+  $("#saveP").onclick=()=>{
+    const title=$("#f-title").value.trim();
+    if(!title){ toast("Title is required"); return; }
+    const oldSteps=existing?existing.steps||[]:[];
+    const steps=$("#f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean)
+      .map(text=>({text,done:!!(oldSteps.find(o=>o.text===text)||{}).done}));
+    const data={title,category,target:$("#f-target").value,
+      budget:$("#f-budget").value===""?"":Number($("#f-budget").value),
+      status:$("#f-status").value,unit:$("#f-unit").value.trim(),
+      current:$("#f-current").value,goal:$("#f-goal").value,
+      notes:$("#f-notes").value.trim(),steps};
+    if(existing) Object.assign(existing,data);
+    else state.plans.push({id:uid(),...data});
+    save(); closeSheet(); render(); toast("Plan saved 🗺️");
+  };
+}
+
+/* ---------- Actions ---------- */
+function nextOccurrence(r){
+  const d=new Date(r.date+"T00:00:00");
+  if(r.repeat==="weekly") d.setDate(d.getDate()+7);
+  else if(r.repeat==="monthly") d.setMonth(d.getMonth()+1);
+  else if(r.repeat==="yearly") d.setFullYear(d.getFullYear()+1);
+  return toStr(d);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const {act,id}=b.dataset;
+  if(act==="add-r") reminderForm(null);
+  else if(act==="add-p") planForm(null);
+  else if(act==="close") closeSheet();
+  else if(act==="edit-r") reminderForm(state.reminders.find(r=>r.id===id));
+  else if(act==="edit-p") planForm(state.plans.find(p=>p.id===id));
+  else if(act==="del-r"){
+    if(confirm("Delete this reminder?")){
+      state.reminders=state.reminders.filter(r=>r.id!==id); save(); render(); toast("Deleted");
+    }
+  } else if(act==="del-p"){
+    if(confirm("Delete this plan?")){
+      state.plans=state.plans.filter(p=>p.id!==id); save(); render(); toast("Deleted");
+    }
+  } else if(act==="snooze-r"){
+    const r=state.reminders.find(r=>r.id===id); r.date=addDays(r.date,1);
+    save(); render(); toast("Snoozed to tomorrow");
+  } else if(act==="done-r"){
+    const r=state.reminders.find(r=>r.id===id);
+    if(!r.done && r.repeat && r.repeat!=="none"){
+      r.date=nextOccurrence(r); toast("Done ✓ Next: "+fmtDate(r.date));
+    } else { r.done=!r.done; toast(r.done?"Done ✓":"Reopened"); }
+    save(); render();
+  }
+});
+document.addEventListener("change",e=>{
+  const step=e.target.closest("[data-step]");
+  if(step){
+    const [pid,idx]=step.dataset.step.split(":");
+    const p=state.plans.find(p=>p.id===pid);
+    if(p&&p.steps[Number(idx)]){
+      p.steps[Number(idx)].done=step.checked;
+      if(p.steps.every(s=>s.done)) p.status="done";
+      else if(p.status==="done") p.status="in-progress";
+      save(); render();
+    }
+    return;
+  }
+  const f=e.target.closest("[data-filter]");
+  if(f){ filters[f.dataset.filter].cat=f.value; render(); }
+});
+document.addEventListener("input",e=>{
+  const s=e.target.closest("[data-search]"); if(!s) return;
+  filters[s.dataset.search].q=s.value;
+  const pos=s.selectionStart;
+  render();
+  const again=document.querySelector(`[data-search="${s.dataset.search}"]`);
+  if(again){ again.focus(); again.setSelectionRange(pos,pos); }
+});
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeSheet(); });
+$("#fab").onclick=()=> view==="planner" ? planForm(null) : reminderForm(null);
+document.querySelectorAll("#tabs button").forEach(b=>{
+  const labels={home:["home","Home"],reminders:["bell","Reminder"],planner:["map","Planner"]};
+  const [icon,label]=labels[b.dataset.view];
+  b.innerHTML=svg(icon)+"<span>"+label+"</span>";
+  b.onclick=()=>{ view=b.dataset.view; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+});
+
+/* ---------- Optional PIN lock (SHA-256 hash only, never the PIN) ---------- */
+const PIN_KEY="planora_pin_hash";
+async function sha256(text){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("planora:"+text));
+  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function refreshPinBtn(){
+  $("#pinBtn").textContent=localStorage.getItem(PIN_KEY)?"PIN on 🔒":"PIN lock";
+}
+$("#pinBtn").onclick=async()=>{
+  if(!window.crypto||!crypto.subtle){ toast("PIN needs HTTPS or localhost"); return; }
+  if(localStorage.getItem(PIN_KEY)){
+    const pin=prompt("Enter current PIN to remove PIN lock:");
+    if(pin===null) return;
+    if(await sha256(pin)!==localStorage.getItem(PIN_KEY)){ toast("Wrong PIN"); return; }
+    localStorage.removeItem(PIN_KEY); refreshPinBtn(); toast("PIN lock removed");
+  } else {
+    const pin=prompt("Set a 4–8 digit PIN for Planora:");
+    if(pin===null) return;
+    if(!/^\d{4,8}$/.test(pin)){ toast("PIN must be 4–8 digits"); return; }
+    localStorage.setItem(PIN_KEY,await sha256(pin));
+    sessionStorage.setItem("planora_unlocked","1");
+    refreshPinBtn(); toast("PIN lock on 🔒");
+  }
+};
+$("#unlockBtn").onclick=async()=>{
+  const pin=$("#pinInput").value;
+  if(await sha256(pin)===localStorage.getItem(PIN_KEY)){
+    sessionStorage.setItem("planora_unlocked","1");
+    $("#lock").classList.remove("on"); toast("Welcome back 🌙");
+  } else toast("Wrong PIN");
+};
+$("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#unlockBtn").click(); });
+if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
+  $("#lock").classList.add("on");
+}
+refreshPinBtn();
+render();
+</script>
+</body>
+</html>
