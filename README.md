@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app. Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.1.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -20,6 +20,27 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## Category themes & festival animations (v1.1.0)
+- **Tap any category** (filter, add/edit category picker, or a card's icon) and the
+  whole app background smoothly changes to that category's themed design — all
+  24 categories have their own gradient, pattern and floating motifs (Birthday
+  party balloons/confetti, Anniversary hearts, Bills ₹ stripes, Trip sunset
+  route, Weight Loss green waves, …). Home / "All categories" returns to the
+  default Planora violet theme. A small chip shows the current theme.
+- **Festival mode:** from 7 days before through the festival day, an animated
+  festival layer runs over the background with a banner chip (e.g. "Christmas
+  in 1 day"): Christmas snowflakes + Santa flying across + twinkling lights,
+  Diwali flickering diyas + sparkles, Pongal sun rays + harvest motifs,
+  Ramzan/Eid crescent moon + stars + swaying lanterns, New Year confetti,
+  Holi colour powder, Onam pookalam rings, Navratri diyas + garlands,
+  Independence/Republic Day tricolour waves. Festivals: Christmas, New Year,
+  Pongal, Republic Day, Independence Day (fixed dates) and Diwali, Ramzan/Eid,
+  Bakrid, Onam, Navratri/Dussehra, Holi (2026–2028 date table in code; lunar
+  dates may shift by a day). Preview any date with `?date=YYYY-MM-DD`.
+- Animations are pure CSS/JS (no external assets), pointer-events none,
+  performance-light, pausable with the "Pause animations" button, and respect
+  `prefers-reduced-motion`.
 
 ## Privacy & security
 - **Your data stays on your device** (browser `localStorage`). The server only
