@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.2.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.3.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,23 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.3.0
+- **Dynamic per-category form fields:** the add/edit form now changes fully
+  with the selected category — heading, title label and example, person/date/
+  time/amount labels, remind-before and repeat defaults, and 2–5 extra fields
+  only that category needs. Medicine Reminder asks Medicine name (e.g.
+  Paracetamol 500mg), Dosage, When (Morning/Afternoon/Night), Before/After
+  food and Tablets left, repeating daily; Birthday asks Whose birthday, gift
+  plan and turning age, repeating yearly; Vehicle asks vehicle type, number,
+  work type (Service/PUC/Insurance/FC) and service centre; Elder Care asks
+  the elder person's name and care type (BP/Sugar/Doctor visit…). All 15
+  Reminder + 12 Planner categories have their own schema (Trip: destination/
+  members/travel; Weight Loss: current/goal kg + daily walk; Savings: saved/
+  target ₹ + monthly save; Route: from/to/stops; …). Irrelevant fields
+  (person, amount, budget, current/goal) are hidden per category, switching
+  category keeps typed title/date, extra values are saved per item and shown
+  as chips on cards, and v1.2 saved items load unchanged.
 
 ## What's new in v1.2.0
 - **New Reminder categories:** Elder Care (elder people's doctor visits, BP/sugar
