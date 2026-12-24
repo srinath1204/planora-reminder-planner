@@ -109,9 +109,55 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
 .lock input{text-align:center;font-size:22px;letter-spacing:8px;margin:16px 0}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:#241a55;border:1px solid var(--gold);color:var(--text);padding:12px 20px;border-radius:14px;z-index:95;opacity:0;pointer-events:none;transition:.3s;font-weight:700;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
+
+/* ===== v1.1.0 Category themes + Festival animations ===== */
+#themeBg{position:fixed;inset:0;z-index:-3;overflow:hidden;transition:opacity .6s ease;pointer-events:none}
+#themeBg.swap{opacity:.25}
+#themeMotifs,#festivalLayer{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#festivalLayer{z-index:-1}
+.motif{position:absolute;opacity:.16;animation:floaty 9s ease-in-out infinite;will-change:transform}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+.themebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 14px}
+.themechip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+  background:rgba(0,0,0,.34);border:1px solid var(--line);font-size:12.5px;font-weight:700;backdrop-filter:blur(8px)}
+.themechip.fest{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 18px rgba(246,196,83,.35)}
+.themebar .spacer{flex:1}
+.particle{position:absolute;top:-40px;will-change:transform,opacity;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) rotate(340deg)}}
+.sparkle{position:absolute;animation:twinkle 2.6s ease-in-out infinite;will-change:opacity,transform}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.sway{position:absolute;top:-6px;transform-origin:top center;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.santa{position:absolute;left:-240px;width:210px;opacity:.95;animation:santaFly 16s linear infinite;will-change:transform}
+@keyframes santaFly{0%{transform:translate(0,0)}25%{transform:translate(32vw,-34px)}50%{transform:translate(58vw,6px)}75%{transform:translate(84vw,-30px)}100%{transform:translate(118vw,0)}}
+.diyarow{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-around;pointer-events:none}
+.diya{width:34px;height:18px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#a8541c,#6e3310);position:relative}
+.diya i{position:absolute;left:50%;top:-17px;width:11px;height:17px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 75%,#fff6c9,#ffc93c 55%,#ff7b1c);box-shadow:0 0 18px 6px rgba(255,170,40,.75);
+  transform-origin:bottom center;animation:flicker .5s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scaleY(.88) rotate(-3deg)}to{transform:scaleY(1.12) rotate(3deg)}}
+.moon{position:absolute;top:5%;right:7%;font-size:92px;color:#ffe9a8;text-shadow:0 0 34px rgba(255,220,130,.9);animation:twinkle 5s ease-in-out infinite}
+.sunrays{position:absolute;top:-160px;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,205,80,.20) 0 9deg,transparent 9deg 20deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);
+  animation:spinSlow 60s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.pookalam{position:absolute;border-radius:50%;opacity:.5;animation:spinSlow 46s linear infinite}
+.tricolour{position:absolute;left:-10%;right:-10%;height:150px;filter:blur(26px);opacity:.5;animation:waveBand 7s ease-in-out infinite}
+@keyframes waveBand{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(2deg)}}
+body.anim-paused .motif,body.anim-paused .particle,body.anim-paused .sparkle,body.anim-paused .sway,
+body.anim-paused .santa,body.anim-paused .diya i,body.anim-paused .moon,body.anim-paused .sunrays,
+body.anim-paused .pookalam,body.anim-paused .tricolour{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .motif,.particle,.sparkle,.sway,.santa,.diya i,.moon,.sunrays,.pookalam,.tricolour{animation:none!important}
+  #themeBg{transition:none}
+}
 </style>
 </head>
 <body>
+<div id="themeBg" aria-hidden="true"></div>
+<div id="themeMotifs" aria-hidden="true"></div>
+<div id="festivalLayer" aria-hidden="true"></div>
 
 <div class="lock" id="lock">
   <div class="box">
@@ -134,6 +180,13 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
     <button class="btn ghost small pinbtn" id="pinBtn" type="button">PIN lock</button>
   </header>
 
+  <div class="themebar">
+    <span class="themechip" id="themeChip">Planora theme</span>
+    <span class="themechip fest" id="festivalChip" hidden></span>
+    <span class="spacer"></span>
+    <button class="btn ghost small" id="animToggle" type="button">Pause animations</button>
+  </div>
+
   <nav class="tabs" id="tabs">
     <button data-view="home" class="on" type="button"></button>
     <button data-view="reminders" type="button"></button>
@@ -145,7 +198,7 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.7;text-align:center;mar
   <section class="view" id="view-planner"></section>
 
   <footer>
-    Planora v1.0.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
+    Planora v1.1.0 · Your reminders &amp; plans are saved only on this device (browser localStorage) — nothing is sent to a server, so they stay private but will not sync to another phone. Clearing browser data deletes them.<br>
     Built with clean TypeScript core architecture (see <b>core/</b> in the repository) + a secure dependency-free Node server.
   </footer>
 </div>
@@ -299,7 +352,7 @@ function reminderCard(r){
     : "Remind "+r.advance+(Number(r.advance)===1?" day":" days")+" before";
   return `<article class="card ${r.done?"done":""}">
     <div class="row">
-      <div class="ic" style="background:${c.color}">${svg(c.icon)}</div>
+      <div class="ic" style="background:${c.color}" data-theme-cat="reminders:${esc(r.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(r.title)}</h4>
         <div class="meta">${esc(c.label)}${r.person?" · "+esc(r.person):""}<br>
@@ -335,7 +388,7 @@ function planCard(p){
     <span class="${s.done?"fin":""}">${esc(s.text)}</span></label></li>`).join("");
   return `<article class="card ${p.status==="done"?"done":""}">
     <div class="row">
-      <div class="ic" style="background:${c.color}">${svg(c.icon)}</div>
+      <div class="ic" style="background:${c.color}" data-theme-cat="planner:${esc(p.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(p.title)}</h4>
         <div class="meta">${esc(c.label)}${p.target?" · target "+esc(fmtDate(p.target)):""}
@@ -447,8 +500,8 @@ function render(){
 }
 
 /* ---------- Forms ---------- */
-function catGrid(cats,selected){
-  return `<div class="catgrid" id="catGrid">${cats.map(c=>`
+function catGrid(cats,selected,kind){
+  return `<div class="catgrid" id="catGrid" data-kind="${kind||""}">${cats.map(c=>`
     <button type="button" class="cat ${c.id===selected?"on":""}" data-cat="${esc(c.id)}">
       <span class="ic" style="background:${c.color}">${svg(c.icon)}</span>${esc(c.label)}
     </button>`).join("")}</div>`;
@@ -462,7 +515,7 @@ function reminderForm(existing){
   openSheet(`
     <h2>${existing?"Edit":"Add"} Reminder</h2>
     <p class="sub">Birthday, anniversary, bill, insurance — Planora reminds you before the date.</p>
-    <label class="f">Category</label>${catGrid(REMINDER_CATS,r.category)}
+    <label class="f">Category</label>${catGrid(REMINDER_CATS,r.category,'reminders')}
     <label class="f">Title *</label>
     <input id="f-title" value="${esc(r.title)}" placeholder="e.g. Amma's birthday / EB bill">
     <label class="f">Person (optional)</label>
@@ -498,6 +551,7 @@ function reminderForm(existing){
     const b=e.target.closest("[data-cat]"); if(!b) return;
     category=b.dataset.cat;
     document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
+    applyTheme($("#catGrid").dataset.kind, category);
   });
   $("#saveR").onclick=()=>{
     const title=$("#f-title").value.trim(), date=$("#f-date").value;
@@ -519,7 +573,7 @@ function planForm(existing){
   openSheet(`
     <h2>${existing?"Edit":"Add"} Plan</h2>
     <p class="sub">Trip, buying, weight loss, savings — break it into steps and track progress.</p>
-    <label class="f">Category</label>${catGrid(PLANNER_CATS,p.category)}
+    <label class="f">Category</label>${catGrid(PLANNER_CATS,p.category,'planner')}
     <label class="f">Title *</label>
     <input id="f-title" value="${esc(p.title)}" placeholder="e.g. Pondy trip with friends">
     <div class="two">
@@ -553,6 +607,7 @@ function planForm(existing){
     const b=e.target.closest("[data-cat]"); if(!b) return;
     category=b.dataset.cat;
     document.querySelectorAll("#catGrid .cat").forEach(x=>x.classList.toggle("on",x===b));
+    applyTheme($("#catGrid").dataset.kind, category);
   });
   $("#saveP").onclick=()=>{
     const title=$("#f-title").value.trim();
@@ -580,6 +635,9 @@ function nextOccurrence(r){
   return toStr(d);
 }
 document.addEventListener("click",e=>{
+  const tc=e.target.closest("[data-theme-cat]");
+  if(tc){ const [kind,cat]=tc.dataset.themeCat.split(":");
+    filters[kind].cat=cat; view=kind; applyTheme(kind,cat); render(); return; }
   const b=e.target.closest("[data-act]"); if(!b) return;
   const {act,id}=b.dataset;
   if(act==="add-r") reminderForm(null);
@@ -620,7 +678,7 @@ document.addEventListener("change",e=>{
     return;
   }
   const f=e.target.closest("[data-filter]");
-  if(f){ filters[f.dataset.filter].cat=f.value; render(); }
+  if(f){ filters[f.dataset.filter].cat=f.value; applyTheme(f.dataset.filter,f.value); render(); }
 });
 document.addEventListener("input",e=>{
   const s=e.target.closest("[data-search]"); if(!s) return;
@@ -636,8 +694,222 @@ document.querySelectorAll("#tabs button").forEach(b=>{
   const labels={home:["home","Home"],reminders:["bell","Reminder"],planner:["map","Planner"]};
   const [icon,label]=labels[b.dataset.view];
   b.innerHTML=svg(icon)+"<span>"+label+"</span>";
-  b.onclick=()=>{ view=b.dataset.view; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  b.onclick=()=>{ view=b.dataset.view; applyTheme(view==="home"?null:view, view==="home"?"all":filters[view].cat); render(); window.scrollTo({top:0,behavior:"smooth"}); };
 });
+
+
+/* ============ v1.1.0 Category themes ============ */
+/* Every category: own gradient + pattern + floating motif symbols.
+   pattern: dots | stripes | rings | grid | waves | rays */
+const THEMES = {
+  "reminders:birthday":   ["Birthday","#3b0f3f","#7b1e63","#ff7ab6","🎈","#ffb3d9","dots"],
+  "reminders:anniversary":["Anniversary","#380f1d","#7a1f3d","#ff8fab","♥","#ffc2d1","rings"],
+  "reminders:favourite":  ["Favourite Person","#33230a","#7a5410","#f6c453","★","#ffe29a","dots"],
+  "reminders:important":  ["Important Date","#1b1440","#3d2a8f","#8b6cff","◆","#c9b8ff","grid"],
+  "reminders:bills":      ["Bills & EMI","#06283d","#0b4f6c","#4dabf7","₹","#a5d8ff","stripes"],
+  "reminders:insurance":  ["Insurance","#04291f","#0a5c46","#4fe3b1","⬢","#99f6d8","grid"],
+  "reminders:documents":  ["Documents Expiry","#331b06","#7a3d0a","#ffa94d","▤","#ffd8a8","stripes"],
+  "reminders:medicine":   ["Medicine / Health","#06302a","#0b6b5c","#63e6be","✚","#b2f2e2","dots"],
+  "reminders:vehicle":    ["Vehicle","#10182e","#26356b","#748ffc","═","#bac8ff","stripes"],
+  "reminders:subscription":["Subscription","#2b0f3d","#5c1e7a","#da77f2","↻","#eebefa","rings"],
+  "reminders:work":       ["Work","#062a33","#0b5a6e","#66d9e8","▦","#b2ecf5","grid"],
+  "reminders:custom":     ["Custom","#221040","#4a2a8f","#b197fc","✦","#d8c9ff","dots"],
+  "planner:trip":         ["Trip with Friends","#082f4d","#7a3d5c","#ffb35c","✈","#ffd8a8","waves"],
+  "planner:places":       ["Places to Go","#380f16","#7a2436","#ff8787","◎","#ffc9c9","rings"],
+  "planner:buy":          ["Buy This Month","#33200a","#8a4d0f","#f6c453","⬣","#ffe29a","dots"],
+  "planner:weight":       ["Weight Loss","#0a2e16","#14663c","#4fe3b1","∿","#a7f3c9","waves"],
+  "planner:savings":      ["Savings","#2e2406","#6e5410","#ffd43b","●","#ffec99","rings"],
+  "planner:home":         ["Home / Family","#33101f","#6e2447","#ffa8a8","⌂","#ffd6e0","dots"],
+  "planner:project":      ["Work / Project","#0d1b3d","#24356e","#748ffc","◎","#bac8ff","grid"],
+  "planner:learning":     ["Learning","#062e33","#0b5c66","#63e6be","≡","#b2f2e2","stripes"],
+  "planner:route":        ["Route / Stops","#2b0f3d","#5c1e7a","#da77f2","⚑","#eebefa","waves"],
+  "planner:event":        ["Event","#380f2a","#7a1e52","#ff7ab6","✿","#ffc2dd","dots"],
+  "planner:food":         ["Food Routine","#2a2e06","#5c660f","#a9e34b","❦","#d8f5a2","waves"],
+  "planner:custom":       ["Custom","#1e1040","#432a7a","#b197fc","✧","#d8c9ff","rays"]
+};
+const DEFAULT_THEME = ["Planora","#100c26","#1b1440","#8b6cff","✦","#c9b8ff","dots"];
+const PATTERNS = {
+  dots:  c=>`radial-gradient(circle, ${c}33 2.2px, transparent 2.8px)`,
+  stripes:c=>`repeating-linear-gradient(115deg, ${c}22 0 3px, transparent 3px 34px)`,
+  rings: c=>`radial-gradient(circle, transparent 26px, ${c}2e 27px, transparent 29px)`,
+  grid:  c=>`linear-gradient(${c}20 1.5px, transparent 1.5px),linear-gradient(90deg, ${c}20 1.5px, transparent 1.5px)`,
+  waves: c=>`radial-gradient(circle at 50% 120%, ${c}38 0 90px, transparent 95px)`,
+  rays:  c=>`repeating-conic-gradient(from 0deg at 85% -10%, ${c}1f 0 7deg, transparent 7deg 18deg)`
+};
+const PATTERN_SIZE = {dots:"46px 46px",stripes:"auto",rings:"110px 110px",
+  grid:"44px 44px",waves:"190px 120px",rays:"auto"};
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let currentThemeKey = "default";
+
+function applyTheme(kind, catId){
+  const key = (!kind || !catId || catId==="all") ? "default" : kind+":"+catId;
+  const [name,c1,c2,glow,motif,motifColor,pattern] = THEMES[key] || DEFAULT_THEME;
+  currentThemeKey = key;
+  const bg = $("#themeBg");
+  bg.classList.add("swap");
+  setTimeout(()=>{
+    bg.style.background =
+      `${PATTERNS[pattern](glow)},`+
+      `radial-gradient(900px 520px at 85% -10%, ${glow}59, transparent 62%),`+
+      `radial-gradient(720px 460px at -10% 28%, ${glow}30, transparent 60%),`+
+      `linear-gradient(160deg, ${c1}, ${c2} 58%, #0a0f24)`;
+    bg.style.backgroundSize = `${PATTERN_SIZE[pattern]},auto,auto,auto`;
+    bg.classList.remove("swap");
+  }, reducedMotion ? 0 : 180);
+  // floating motif layer (decorative, light)
+  const layer = $("#themeMotifs"); layer.innerHTML = "";
+  if(!reducedMotion){
+    for(let i=0;i<14;i++){
+      const m=document.createElement("span"); m.className="motif"; m.textContent=motif;
+      m.style.left=(3+ (i*71)%92)+"%"; m.style.top=(4+(i*37)%88)+"%";
+      m.style.fontSize=(20+(i*13)%34)+"px"; m.style.color=motifColor;
+      m.style.animationDelay=(-i*0.7)+"s"; m.style.animationDuration=(7+(i%5)*1.6)+"s";
+      layer.appendChild(m);
+    }
+  }
+  $("#themeChip").textContent = name + " theme";
+}
+
+/* ============ v1.1.0 Festival mode ============ */
+/* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
+   best-known date table for 2026-2028; actual dates may shift by a day
+   depending on moon sighting / regional calendar. */
+const FESTIVALS_FIXED = [
+  {name:"Christmas", greet:"Merry Christmas", month:12, day:25, kind:"christmas"},
+  {name:"New Year", greet:"Happy New Year", month:1, day:1, kind:"newyear"},
+  {name:"Pongal", greet:"Happy Pongal", month:1, day:14, kind:"pongal"},
+  {name:"Republic Day", greet:"Happy Republic Day", month:1, day:26, kind:"tricolour"},
+  {name:"Independence Day", greet:"Happy Independence Day", month:8, day:15, kind:"tricolour"}
+];
+const FESTIVALS_DATED = [
+  // Diwali (main Lakshmi Puja day)
+  {name:"Diwali", greet:"Happy Diwali", kind:"diwali", dates:{"2026":"2026-11-08","2027":"2027-10-28","2028":"2028-10-17"}},
+  // Ramzan / Eid al-Fitr
+  {name:"Ramzan · Eid", greet:"Eid Mubarak", kind:"ramzan", dates:{"2026":"2026-03-20","2027":"2027-03-10","2028":"2028-02-27"}},
+  // Bakrid / Eid al-Adha
+  {name:"Bakrid · Eid", greet:"Eid Mubarak", kind:"ramzan", dates:{"2026":"2026-05-27","2027":"2027-05-17","2028":"2028-05-05"}},
+  {name:"Onam", greet:"Happy Onam", kind:"onam", dates:{"2026":"2026-08-26","2027":"2027-09-14","2028":"2028-09-02"}},
+  // Dussehra (Navratri ends; garba/diya season shown in the week before)
+  {name:"Navratri · Dussehra", greet:"Happy Dussehra", kind:"navratri", dates:{"2026":"2026-10-20","2027":"2027-10-09","2028":"2028-09-28"}},
+  {name:"Holi", greet:"Happy Holi", kind:"holi", dates:{"2026":"2026-03-04","2027":"2027-03-22","2028":"2028-03-11"}}
+];
+function festivalCandidates(year){
+  const out=[];
+  for(const f of FESTIVALS_FIXED)
+    out.push({...f, date: year+"-"+String(f.month).padStart(2,"0")+"-"+String(f.day).padStart(2,"0")});
+  for(const f of FESTIVALS_DATED)
+    if(f.dates[year]) out.push({name:f.name,greet:f.greet,kind:f.kind,date:f.dates[year]});
+  return out;
+}
+/* Festival is active from 7 days before through the festival day.
+   Pure function of a YYYY-MM-DD string, so it is easy to test. */
+function activeFestival(dateStr){
+  const base=new Date(dateStr+"T00:00:00"), year=base.getFullYear();
+  let best=null;
+  for(const y of [year-1,year,year+1])
+    for(const f of festivalCandidates(y)){
+      const diff=Math.round((new Date(f.date+"T00:00:00")-base)/86400000);
+      if(diff>=0 && diff<=7 && (!best || diff<best.inDays)) best={...f,inDays:diff};
+    }
+  return best;
+}
+function appToday(){
+  // ?date=YYYY-MM-DD override, handy for previewing festival themes.
+  const q=new URLSearchParams(location.search).get("date");
+  return (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : todayStr();
+}
+const SANTA_SVG = `<svg viewBox="0 0 260 90" fill="none" aria-hidden="true">
+  <path d="M150 62 q34 4 44-14 l6-12 14 4-4 12 q14 2 12 12 q-2 12-24 14 l-40 2 q-14 0-12-10 q1-8 4-8Z" fill="#0b1026" opacity=".92"/>
+  <circle cx="216" cy="30" r="7" fill="#0b1026"/><path d="M212 24 l-8-14 M218 24 l4-15 M204 12 l-9-3 M222 11 l8-5" stroke="#0b1026" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M158 60 L96 44 M150 68 L92 58" stroke="#ffd98a" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M38 44 q40-10 62 4 q6 16-6 24 l-44 4 q-16-2-18-16 q-1-12 6-16Z" fill="#c62828"/>
+  <path d="M30 78 q44 10 78-2" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="66" cy="30" r="13" fill="#ffcf9e"/><path d="M52 26 q14-22 30-8 l4 8 q-18-6-34 0Z" fill="#c62828"/>
+  <circle cx="88" cy="16" r="5" fill="#fff"/><path d="M56 38 q10 14 22 2 q-2 16-12 18 q-10-2-10-20Z" fill="#fff"/>
+  <rect x="88" y="34" width="20" height="20" rx="3" fill="#2e9e6b"/><path d="M98 34v20M88 44h20" stroke="#ffd98a" stroke-width="3"/>
+</svg>`;
+function spawnParticles(layer, chars, count, colors, opts={}){
+  for(let i=0;i<count;i++){
+    const p=document.createElement("span");
+    p.className = opts.cls || "particle";
+    p.textContent = chars[i%chars.length];
+    p.style.left = ((i*67)%98)+"%";
+    p.style.fontSize = (opts.min||12)+((i*11)%(opts.range||16))+"px";
+    p.style.color = colors[i%colors.length];
+    p.style.opacity = String(.55+((i*7)%45)/100);
+    p.style.animationDuration = (opts.dur||9)+((i*13)%7)+"s";
+    p.style.animationDelay = (-((i*17)%12))+"s";
+    if(opts.top) p.style.top = ((i*41)%86)+"%";
+    layer.appendChild(p);
+  }
+}
+function diyaRow(layer,n){
+  const row=document.createElement("div"); row.className="diyarow";
+  for(let i=0;i<n;i++){ const d=document.createElement("span"); d.className="diya";
+    d.innerHTML="<i></i>"; d.firstChild.style.animationDelay=(-i*0.13)+"s"; row.appendChild(d); }
+  layer.appendChild(row);
+}
+function renderFestival(){
+  const fest = activeFestival(appToday());
+  const chip = $("#festivalChip"), layer = $("#festivalLayer");
+  layer.innerHTML = "";
+  if(!fest){ chip.hidden = true; return; }
+  chip.hidden = false;
+  chip.textContent = "✦ " + (fest.inDays===0 ? fest.greet+"!" :
+    fest.name+" in "+fest.inDays+(fest.inDays===1?" day":" days"));
+  if(reducedMotion) return;
+  const kind = fest.kind;
+  if(kind==="christmas"){
+    spawnParticles(layer,["❄","❅","✦"],36,["#ffffff","#cfe8ff","#ffe9a8"],{min:11,range:18,dur:8});
+    spawnParticles(layer,["●"],18,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc"],{cls:"sparkle",top:true,min:7,range:6});
+    const santa=document.createElement("div"); santa.className="santa";
+    santa.style.top="9%"; santa.innerHTML=SANTA_SVG; layer.appendChild(santa);
+  } else if(kind==="diwali" || kind==="navratri"){
+    spawnParticles(layer,["✦","✧","●"],34,["#ffd43b","#ff9f43","#ff6b9d","#fff3bf"],{cls:"sparkle",top:true,min:10,range:16});
+    diyaRow(layer,7);
+    if(kind==="navratri")
+      spawnParticles(layer,["●"],16,["#ff9f43","#ffd43b","#ff6b9d"],{cls:"sway",min:12,range:8});
+  } else if(kind==="pongal"){
+    const sun=document.createElement("div"); sun.className="sunrays"; layer.appendChild(sun);
+    spawnParticles(layer,["●","✿","❦"],26,["#ffd43b","#ff9f43","#a9e34b","#fff3bf"],{min:11,range:14,dur:11});
+  } else if(kind==="ramzan"){
+    const moon=document.createElement("div"); moon.className="moon"; moon.textContent="☾";
+    layer.appendChild(moon);
+    spawnParticles(layer,["★","✦"],34,["#ffe9a8","#ffffff","#99f6d8"],{cls:"sparkle",top:true,min:9,range:13});
+    spawnParticles(layer,["⬟"],7,["#f6c453"],{cls:"sway",min:26,range:14});
+  } else if(kind==="newyear"){
+    spawnParticles(layer,["▮","●","✦"],38,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],{min:10,range:12,dur:7});
+    spawnParticles(layer,["✦"],16,["#fff3bf","#ffd43b"],{cls:"sparkle",top:true,min:14,range:18});
+  } else if(kind==="holi"){
+    spawnParticles(layer,["●"],30,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],{min:18,range:34,dur:10});
+  } else if(kind==="onam"){
+    const cols=["#ffd43b","#ff922b","#ff4d8d","#ffffff"];
+    for(let i=0;i<4;i++){ const ring=document.createElement("div"); ring.className="pookalam";
+      const size=190+i*46; ring.style.width=ring.style.height=size+"px";
+      ring.style.right=(-70-i*8)+"px"; ring.style.bottom=(-70-i*8)+"px";
+      ring.style.background=`repeating-conic-gradient(${cols[i]} 0 12deg, transparent 12deg 24deg)`;
+      ring.style.webkitMaskImage="radial-gradient(circle,transparent 56%,#000 58% 72%,transparent 74%)";
+      ring.style.maskImage=ring.style.webkitMaskImage; layer.appendChild(ring); }
+    spawnParticles(layer,["✿","❀"],24,["#ffd43b","#ff9f43","#ffffff"],{min:12,range:14,dur:11});
+  } else if(kind==="tricolour"){
+    [["#ff9933","4%"],["#ffffff","13%"],["#138808","22%"]].forEach(([c,top],i)=>{
+      const band=document.createElement("div"); band.className="tricolour";
+      band.style.background=c; band.style.top=top; band.style.animationDelay=(-i*1.4)+"s";
+      layer.appendChild(band); });
+    spawnParticles(layer,["✦"],18,["#ffffff","#ffd43b"],{cls:"sparkle",top:true,min:10,range:12});
+  }
+}
+/* Pause / resume ambient animations (remembered on this device) */
+const ANIM_KEY="planora_anim_paused";
+function refreshAnimToggle(){
+  const paused = localStorage.getItem(ANIM_KEY)==="1";
+  document.body.classList.toggle("anim-paused", paused);
+  $("#animToggle").textContent = paused ? "Play animations" : "Pause animations";
+}
+$("#animToggle").onclick=()=>{
+  localStorage.setItem(ANIM_KEY, localStorage.getItem(ANIM_KEY)==="1" ? "0" : "1");
+  refreshAnimToggle();
+};
 
 /* ---------- Optional PIN lock (SHA-256 hash only, never the PIN) ---------- */
 const PIN_KEY="planora_pin_hash";
@@ -676,6 +948,9 @@ if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
   $("#lock").classList.add("on");
 }
 refreshPinBtn();
+applyTheme(null,"all");
+renderFestival();
+refreshAnimToggle();
 render();
 </script>
 </body>
