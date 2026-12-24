@@ -1,11 +1,12 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.1.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.2.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
 Birthday · Anniversary · Favourite Person · Important Date · Bills & EMI ·
-Insurance · Documents Expiry · Medicine/Health · Vehicle · Subscription · Work · Custom
+Insurance · Documents Expiry · Medicine/Health · Elder Care · Medicine Reminder ·
+Buy Medicine · Vehicle · Subscription · Work · Custom
 
 - Advance remind: same day / 1 / 3 / 7 / 30 days before
 - Repeat: weekly / monthly / yearly (marking done rolls to the next date)
@@ -21,15 +22,35 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
 
+## What's new in v1.2.0
+- **New Reminder categories:** Elder Care (elder people's doctor visits, BP/sugar
+  checks, care tasks), Medicine Reminder (tablet timings — morning/afternoon/
+  night) and Buy Medicine (pharmacy/medical things to buy & refill). Reminder
+  now has 15 categories, each with its own icon, colour and theme background.
+  Existing saved reminders (including Medicine/Health) keep working unchanged.
+- **Shining category lights:** category tiles and card icons glow brightly on
+  hover, focus, touch and when selected — category-colour glow ring, a light
+  sweep across the tile, a pulsing halo behind the icon, and ambient background
+  lights that intensify in the selected category's colour.
+- **Premium front festival layer:** festival animation now floats in front of
+  the app (above cards, below menus/modals) with pointer-events none, so it
+  never blocks icons, text or taps; particles hug the edges and stay
+  translucent over the centre. Christmas gets multi-depth snow (blurred far
+  flakes, medium flakes, large soft near flakes with sway), fairy-light bokeh
+  and Santa's sleigh with a sparkle trail; Diwali diya halos, Pongal petals,
+  Ramzan lantern halos and the other festivals get layered glow/bokeh too.
+  GPU-friendly transform/opacity animation, pause toggle and
+  `prefers-reduced-motion` respected.
+
 ## Category themes & festival animations (v1.1.0)
 - **Tap any category** (filter, add/edit category picker, or a card's icon) and the
   whole app background smoothly changes to that category's themed design — all
-  24 categories have their own gradient, pattern and floating motifs (Birthday
+  27 categories have their own gradient, pattern and floating motifs (Birthday
   party balloons/confetti, Anniversary hearts, Bills ₹ stripes, Trip sunset
   route, Weight Loss green waves, …). Home / "All categories" returns to the
   default Planora violet theme. A small chip shows the current theme.
 - **Festival mode:** from 7 days before through the festival day, an animated
-  festival layer runs over the background with a banner chip (e.g. "Christmas
+  festival layer floats in front of the app with a banner chip (e.g. "Christmas
   in 1 day"): Christmas snowflakes + Santa flying across + twinkling lights,
   Diwali flickering diyas + sparkles, Pongal sun rays + harvest motifs,
   Ramzan/Eid crescent moon + stars + swaying lanterns, New Year confetti,
