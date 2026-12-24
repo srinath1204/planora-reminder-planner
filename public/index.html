@@ -169,115 +169,71 @@ html[data-mode="light"] body.theme-on #ambientLights{opacity:.55}
 @keyframes ambientDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(34px,22px) scale(1.14)}}
 .motif{position:absolute;border-radius:50%;will-change:transform,opacity;animation:floaty 10s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.12)}}
-/* Premium festival front layer: layered glow/blur/bokeh only, no glyph particles */
-#festivalLayer{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none}
-.aurora{position:absolute;left:-18%;right:-18%;top:-24%;height:56%;filter:blur(38px);opacity:.5;will-change:transform,opacity;animation:auroraDrift 14s ease-in-out infinite}
-html[data-mode="light"] .aurora{opacity:.34}
-@keyframes auroraDrift{0%,100%{transform:translateX(-2%) translateY(0) rotate(-2deg)}50%{transform:translateX(2%) translateY(26px) rotate(2deg)}}
-.bokeh{position:absolute;border-radius:50%;filter:blur(9px);will-change:transform,opacity;animation:bokehFloat 10s ease-in-out infinite}
-@keyframes bokehFloat{0%,100%{transform:translateY(0) scale(1);opacity:.13}50%{transform:translateY(-34px) scale(1.16);opacity:.38}}
-.snow-orb{position:absolute;top:-30px;border-radius:50%;will-change:transform,opacity;background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,.92) 38%,rgba(210,232,255,.28) 72%,transparent 100%);animation:snowDrift linear infinite}
-.snow-orb.far{filter:blur(1.4px)}
-.snow-orb.mid{filter:blur(.5px);box-shadow:0 0 8px rgba(255,255,255,.75)}
-.snow-orb.near{filter:blur(2.4px);box-shadow:0 0 22px rgba(220,240,255,.9)}
-html[data-mode="light"] .snow-orb{background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,.96) 42%,rgba(150,190,245,.42) 76%,transparent 100%);box-shadow:0 0 10px rgba(130,175,240,.55)}
-@keyframes snowDrift{0%{transform:translate3d(0,-5vh,0);opacity:0}9%{opacity:var(--op,.8)}30%{transform:translate3d(2.2vw,28vh,0)}55%{transform:translate3d(-1.7vw,56vh,0)}80%{transform:translate3d(1.8vw,84vh,0);opacity:var(--op,.8)}100%{transform:translate3d(-.8vw,110vh,0);opacity:0}}
-.glint{position:absolute;width:5px;height:5px;border-radius:50%;will-change:transform,opacity;animation:glintTwinkle 3.4s ease-in-out infinite}
-.glint::before,.glint::after{content:"";position:absolute;left:50%;top:50%;border-radius:99px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
-.glint::before{width:22px;height:1.6px;transform:translate(-50%,-50%)}
-.glint::after{width:1.6px;height:22px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent,currentColor,transparent)}
-@keyframes glintTwinkle{0%,100%{opacity:.08;transform:scale(.55) rotate(0deg)}50%{opacity:.95;transform:scale(1.12) rotate(38deg)}}
-.confetti{position:absolute;top:-24px;border-radius:2.5px;will-change:transform,opacity;animation:confettiFall linear infinite}
-@keyframes confettiFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg) rotateY(0deg);opacity:0}10%{opacity:.92}100%{transform:translate3d(3vw,108vh,0) rotate(560deg) rotateY(720deg);opacity:.25}}
-.petal-shape{position:absolute;top:-30px;border-radius:82% 6% 82% 6%;will-change:transform,opacity;animation:petalFall linear infinite;box-shadow:0 0 14px rgba(255,190,90,.34)}
-@keyframes petalFall{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}10%{opacity:.86}50%{transform:translate3d(-2.4vw,52vh,0) rotate(210deg)}100%{transform:translate3d(2vw,108vh,0) rotate(430deg);opacity:.2}}
-.powder{position:absolute;top:-70px;border-radius:50%;filter:blur(13px);will-change:transform,opacity;animation:powderDrift linear infinite}
-@keyframes powderDrift{0%{transform:translate3d(0,-6vh,0) scale(.8);opacity:0}16%{opacity:.42}100%{transform:translate3d(4vw,108vh,0) scale(1.35);opacity:.1}}
-.santa-wrap{position:absolute;left:-210px;width:168px;opacity:.88;will-change:transform;animation:santaFly 24s cubic-bezier(.45,.05,.55,.95) infinite}
-html[data-mode="light"] .santa-wrap{opacity:.52}
-.santa-wrap .santa{animation:santaBob 3.4s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(10,16,48,.4))}
-@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.3deg)}}
-@keyframes santaFly{0%{transform:translate(0,0)}25%{transform:translate(30vw,-30px)}50%{transform:translate(57vw,4px)}75%{transform:translate(83vw,-26px)}100%{transform:translate(116vw,0)}}
-.trail-orb{position:absolute;border-radius:50%;will-change:transform,opacity;background:radial-gradient(circle,#fff3bf 0%,rgba(255,217,138,.75) 42%,transparent 100%);animation:trailFade 2.8s ease-out infinite}
-@keyframes trailFade{0%{transform:translate(0,0) scale(1);opacity:.9}100%{transform:translate(-44px,14px) scale(.25);opacity:0}}
-.lantern-svg{position:absolute;top:-4px;transform-origin:top center;will-change:transform;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(246,196,83,.72))}
-@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-.garland-orb{position:absolute;top:0;border-radius:50%;will-change:transform;transform-origin:top center;animation:sway 5.4s ease-in-out infinite;box-shadow:0 0 16px currentColor}
-.garland-orb::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:64px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.42))}
-.moon-svg{position:absolute;top:4.5%;right:6%;width:92px;will-change:transform,opacity;animation:moonGlow 6s ease-in-out infinite;filter:drop-shadow(0 0 26px rgba(255,220,130,.82))}
-@keyframes moonGlow{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(7px);opacity:1}}
-.diyarow{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around;pointer-events:none}
-.diya{width:38px;height:20px;border-radius:0 0 22px 22px;position:relative;background:linear-gradient(180deg,#b85c20,#6e3310);box-shadow:0 5px 16px rgba(0,0,0,.36)}
-.diya::before{content:"";position:absolute;left:50%;top:-34px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,70,.52) 0%,rgba(255,140,30,.18) 46%,transparent 72%);animation:haloBreath 2.6s ease-in-out infinite}
-@keyframes haloBreath{0%,100%{transform:scale(.9);opacity:.68}50%{transform:scale(1.13);opacity:1}}
-.diya i{position:absolute;left:50%;top:-19px;width:12px;height:19px;margin-left:-6px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:radial-gradient(circle at 50% 78%,#ffffff 0%,#fff3b0 26%,#ffc93c 58%,#ff7b1c 100%);box-shadow:0 0 20px 7px rgba(255,170,40,.78);transform-origin:bottom center;animation:flicker .55s ease-in-out infinite alternate}
-@keyframes flicker{from{transform:scaleY(.9) rotate(-2.6deg)}to{transform:scaleY(1.13) rotate(2.6deg)}}
-.sunrays{position:absolute;top:-170px;left:50%;width:540px;height:540px;margin-left:-270px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,205,80,.17) 0 8deg,transparent 8deg 19deg);-webkit-mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);mask-image:radial-gradient(circle,#000 0 56%,transparent 72%);animation:spinSlow 70s linear infinite}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.pookalam{position:absolute;border-radius:50%;opacity:.42;animation:spinSlow 52s linear infinite}
-.tricolour{position:absolute;left:-10%;right:-10%;height:150px;filter:blur(28px);opacity:.44;animation:waveBand 8s ease-in-out infinite}
-@keyframes waveBand{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(22px) rotate(2deg)}}
-
-/* ===== v1.5.0 FULL rich festival scenes (colourful, lively, readable centre) ===== */
-.scene-wash{position:absolute;inset:0;will-change:opacity;animation:washPulse 9s ease-in-out infinite}
-@keyframes washPulse{0%,100%{opacity:.82}50%{opacity:1}}
-.scene-wash.christmas{background:
- radial-gradient(52% 34% at 0% 0%,rgba(10,94,52,.62),transparent 70%),
- radial-gradient(52% 34% at 100% 0%,rgba(183,18,38,.55),transparent 70%),
- radial-gradient(46% 30% at 0% 100%,rgba(183,18,38,.48),transparent 70%),
- radial-gradient(46% 30% at 100% 100%,rgba(10,94,52,.58),transparent 70%),
- radial-gradient(70% 26% at 50% -6%,rgba(246,196,83,.34),transparent 72%),
- linear-gradient(180deg,rgba(6,60,38,.34),transparent 26%,transparent 74%,rgba(90,10,24,.34))}
-html[data-mode="light"] .scene-wash.christmas{opacity:.62}
-.fairy-string{position:absolute;left:0;right:0;top:0;height:86px;filter:drop-shadow(0 0 7px rgba(255,210,110,.65))}
-.fairy-string svg{width:100%;height:100%;display:block}
-.bulb{animation:bulbTw 1.5s ease-in-out infinite}
-@keyframes bulbTw{0%,100%{opacity:.45}50%{opacity:1}}
-.santa-wrap{left:-470px;width:min(440px,80vw);opacity:.97;animation:santaFly 27s cubic-bezier(.42,.04,.58,.96) infinite}
-html[data-mode="light"] .santa-wrap{opacity:.94}
-.santa-wrap .santa{animation:santaBob 2.7s ease-in-out infinite;filter:drop-shadow(0 12px 20px rgba(20,8,40,.48))}
-.santa-wrap svg{width:100%;height:auto;display:block;overflow:visible}
-.leg-a,.leg-b{transform-box:fill-box;transform-origin:50% 4%}
-.leg-a{animation:gallopA .72s ease-in-out infinite}
-.leg-b{animation:gallopB .72s ease-in-out infinite}
-@keyframes gallopA{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-24deg)}}
-@keyframes gallopB{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(20deg)}}
-.bell-jig{transform-box:fill-box;transform-origin:50% 0;animation:bellJig .72s ease-in-out infinite}
-@keyframes bellJig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-.tw{animation:bulbTw 1.7s ease-in-out infinite}
-.xmas-tree{position:absolute;bottom:-6px;width:158px;filter:drop-shadow(0 12px 22px rgba(0,40,20,.5));transform-origin:50% 100%;animation:treeSway 7s ease-in-out infinite}
-.xmas-tree.left{left:-24px}.xmas-tree.right{right:-24px;width:132px;animation-delay:-3s}
-.xmas-tree svg{width:100%;height:auto;display:block;overflow:visible}
-@keyframes treeSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
-@media(max-width:560px){.xmas-tree{width:112px}.xmas-tree.right{width:96px}.fairy-string{height:62px}}
-.snow-ground{position:absolute;left:-8%;right:-8%;bottom:-52px;height:104px;border-radius:50%;background:radial-gradient(58% 100% at 50% 0%,rgba(255,255,255,.92),rgba(205,232,255,.48) 58%,transparent 76%);filter:blur(3px)}
-html[data-mode="light"] .snow-ground{background:radial-gradient(58% 100% at 50% 0%,rgba(255,255,255,.98),rgba(170,210,250,.55) 58%,transparent 76%)}
-.gift-drop{position:absolute;top:15%;width:44px;will-change:transform,opacity;animation:giftDrop 13s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(20,8,40,.4))}
-.gift-drop svg{width:100%;height:auto;display:block;overflow:visible}
-@keyframes giftDrop{0%{transform:translate3d(0,-4vh,0) rotate(-7deg);opacity:0}10%{opacity:1}34%{transform:translate3d(-24px,24vh,0) rotate(7deg)}62%{transform:translate3d(20px,50vh,0) rotate(-6deg)}88%{opacity:1}100%{transform:translate3d(-10px,78vh,0) rotate(5deg);opacity:0}}
-.hang-deco{position:absolute;top:0;width:52px;transform-origin:top center;animation:sway 6.5s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(20,8,40,.4))}
-.hang-deco svg{width:100%;height:auto;display:block;overflow:visible}
-.scene-corner{position:absolute;bottom:-4px;width:170px;filter:drop-shadow(0 12px 20px rgba(10,8,40,.45));transform-origin:50% 100%;animation:treeSway 8s ease-in-out infinite}
-.scene-corner.left{left:-18px}.scene-corner.right{right:-18px;animation-delay:-4s}
-.scene-corner svg,.scene-bottom svg{width:100%;height:auto;display:block;overflow:visible}
-@media(max-width:560px){.scene-corner{width:122px}}
-.scene-bottom{position:absolute;left:0;right:0;bottom:0;height:92px;opacity:.94}
-.scene-bottom svg{width:100%;height:100%}
-.firework{position:absolute;width:130px;height:130px;will-change:transform,opacity;animation:fwBurst 3.6s ease-out infinite}
-.firework svg{width:100%;height:100%;overflow:visible}
-@keyframes fwBurst{0%{transform:scale(.22);opacity:0}14%{opacity:1}62%{transform:scale(1.06);opacity:.95}100%{transform:scale(1.22);opacity:0}}
-.garland-string{position:absolute;left:0;right:0;top:0;height:96px;filter:drop-shadow(0 6px 10px rgba(60,20,0,.35))}
-.garland-string svg{width:100%;height:100%;display:block}
-.rangoli,.kolam{position:absolute;left:50%;bottom:-118px;width:330px;height:330px;margin-left:-165px;border-radius:50%;opacity:.5;animation:spinSlow 64s linear infinite}
-.kite{position:absolute;width:64px;will-change:transform;animation:kiteFly 11s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(10,8,40,.35))}
-.kite svg,.balloon svg{width:100%;height:auto;display:block;overflow:visible}
-@keyframes kiteFly{0%,100%{transform:translate(0,0) rotate(-7deg)}50%{transform:translate(34px,-42px) rotate(8deg)}}
-.balloon{position:absolute;bottom:-110px;width:56px;will-change:transform,opacity;animation:balloonUp 15s ease-in infinite}
-@keyframes balloonUp{0%{transform:translate3d(0,0,0) rotate(-3deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(26px,-112vh,0) rotate(4deg);opacity:.25}}
-.splash{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;filter:blur(2px);will-change:transform,opacity;animation:splashPulse 6s ease-in-out infinite}
-@keyframes splashPulse{0%,100%{transform:scale(1) rotate(0deg);opacity:.34}50%{transform:scale(1.18) rotate(9deg);opacity:.58}}
-.chakra{position:absolute;top:9%;right:5%;width:96px;opacity:.82;animation:spinSlow 26s linear infinite;filter:drop-shadow(0 0 14px rgba(30,60,180,.55))}
-.chakra svg{width:100%;height:auto;display:block}
+/* ===== v1.6.0 Realistic festival banner (reserved area, never overlaps words) =====
+   Photorealistic scene lives ONLY inside #festivalBanner, a reserved card
+   under the header controls. The ambient layer sits BEHIND all content
+   (.wrap is raised above it) with tiny, ultra-subtle particles only. */
+.wrap{position:relative;z-index:1}
+#festivalLayer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#festivalBanner{position:relative;height:clamp(150px,26vw,210px);border-radius:24px;overflow:hidden;
+  margin:2px 0 16px;border:1px solid var(--line);box-shadow:var(--shadow);isolation:isolate;
+  background:linear-gradient(135deg,#1b1440,#0c2a33)}
+#festivalBanner[hidden]{display:none}
+.fest-media{position:absolute;inset:0;overflow:hidden}
+.fest-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  will-change:transform;animation:festKenBurns 22s ease-in-out infinite alternate}
+@keyframes festKenBurns{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.16) translate(-1.6%,-2.2%)}}
+.fest-gradient{position:absolute;inset:0;background-size:220% 220%;will-change:background-position;
+  animation:festGradientFlow 16s ease-in-out infinite alternate}
+@keyframes festGradientFlow{from{background-position:0% 40%}to{background-position:100% 60%}}
+.fest-gradient.onam{background-image:linear-gradient(120deg,#7a4a00,#c97b12 30%,#2e7d46 62%,#f2c14e 100%)}
+.fest-gradient.holi{background-image:linear-gradient(120deg,#8e1458,#e83e8c 28%,#f6c453 52%,#1e9e8a 78%,#3a6fd8 100%)}
+.fest-gradient.newyear{background-image:linear-gradient(120deg,#12082e,#3b1d7a 34%,#8a5a00 68%,#1b2a6b 100%)}
+.fest-gradient.tricolour{background-image:linear-gradient(180deg,#d96c14 0%,#e88a2e 30%,#e9e4d8 52%,#2e8a4a 82%,#176b38 100%)}
+.fest-fade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(8,6,26,.10) 0%,transparent 34%,transparent 46%,rgba(8,6,26,.62) 100%)}
+html[data-mode="light"] .fest-fade{background:
+  linear-gradient(180deg,rgba(255,255,255,.06) 0%,transparent 34%,transparent 48%,rgba(24,16,56,.55) 100%)}
+.fest-caption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;
+  align-items:flex-end;gap:10px;flex-wrap:wrap;color:#fff}
+.fest-greet{font-size:clamp(19px,4.6vw,27px);font-weight:800;letter-spacing:.2px;line-height:1.12;
+  text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.fest-sub{font-size:13px;font-weight:600;opacity:.94;margin-top:2px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.fest-count{margin-left:auto;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;
+  color:#2a1a00;background:linear-gradient(135deg,var(--gold),#e89b2e);
+  box-shadow:0 8px 20px rgba(0,0,0,.38);white-space:nowrap}
+/* Refined particles: inside the banner, plus an ultra-subtle ambient flow
+   behind the whole app. Tiny + soft so words/categories are never obscured. */
+.fest-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fest-particle{position:absolute;top:-14px;border-radius:50%;pointer-events:none;
+  will-change:transform,opacity;animation:festFall linear infinite}
+.fest-particle.snow{background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,transparent 75%);
+  box-shadow:0 0 6px rgba(255,255,255,.65)}
+.fest-particle.ember{top:auto;bottom:-12px;background:radial-gradient(circle,#fff3bf 0%,#ffb35c 48%,transparent 76%);
+  box-shadow:0 0 8px rgba(255,170,60,.8);animation-name:festRise}
+.fest-particle.petal{border-radius:82% 6% 82% 6%;box-shadow:0 0 8px rgba(255,190,90,.35)}
+.fest-particle.glint{background:radial-gradient(circle,#fff 0%,rgba(255,233,168,.9) 40%,transparent 74%);
+  box-shadow:0 0 9px rgba(255,220,140,.85);animation-name:festTwinkle}
+.fest-particle.confetti{border-radius:2px;animation-name:festConfetti}
+@keyframes festFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:var(--op,.7)}
+  55%{transform:translate3d(1.6vw,54vh,0)}100%{transform:translate3d(-1vw,112vh,0);opacity:0}}
+@keyframes festRise{0%{transform:translate3d(0,4vh,0);opacity:0}14%{opacity:var(--op,.65)}
+  100%{transform:translate3d(2vw,-112vh,0);opacity:0}}
+@keyframes festTwinkle{0%,100%{transform:translateY(0) scale(.6);opacity:.12}
+  50%{transform:translateY(-14px) scale(1.1);opacity:var(--op,.85)}}
+@keyframes festConfetti{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
+  12%{opacity:var(--op,.8)}100%{transform:translate3d(2.4vw,112vh,0) rotate(480deg);opacity:0}}
+/* Inside the short banner, particles travel the banner height only. */
+.fest-particles .fest-particle{animation-duration:var(--dur,9s)}
+.fest-particles .fest-particle.snow,.fest-particles .fest-particle.petal{animation-name:festFallBanner}
+.fest-particles .fest-particle.ember{animation-name:festRiseBanner}
+.fest-particles .fest-particle.confetti{animation-name:festConfettiBanner}
+@keyframes festFallBanner{0%{transform:translate3d(0,-16px,0) rotate(0deg);opacity:0}
+  14%{opacity:var(--op,.85)}100%{transform:translate3d(14px,230px,0) rotate(160deg);opacity:0}}
+@keyframes festRiseBanner{0%{transform:translate3d(0,16px,0);opacity:0}
+  16%{opacity:var(--op,.9)}100%{transform:translate3d(18px,-230px,0);opacity:0}}
+@keyframes festConfettiBanner{0%{transform:translate3d(0,-16px,0) rotate(0deg);opacity:0}
+  14%{opacity:var(--op,.9)}100%{transform:translate3d(20px,230px,0) rotate(420deg);opacity:0}}
 .themebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 14px}
 .themechip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid var(--line);font-size:12.5px;font-weight:700;backdrop-filter:blur(8px)}
 .themechip.fest{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 18px rgba(246,196,83,.35)}
@@ -296,9 +252,9 @@ html[data-mode="light"] .snow-ground{background:radial-gradient(58% 100% at 50% 
 @keyframes haloPulse{0%,100%{box-shadow:0 0 13px 2px var(--catglow,var(--gold))}50%{box-shadow:0 0 26px 7px var(--catglow,var(--gold))}}
 .toolbar select:focus{border-color:var(--ambient);box-shadow:0 0 16px 1px var(--ambient)}
 .empty{background:linear-gradient(150deg,rgba(139,108,255,.12),rgba(79,227,177,.08))}
-body.anim-paused #festivalLayer *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
+body.anim-paused #festivalLayer *,body.anim-paused #festivalBanner *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
-  #festivalLayer *,#themeMotifs *,#ambientLights i{animation:none!important}
+  #festivalLayer *,#festivalBanner *,#themeMotifs *,#ambientLights i{animation:none!important}
   .cat,.cat .ic,.ic.shine{transition:none}
   .cat::before,.ic.shine::before{display:none}
   .cat.on .ic{animation:none!important}
@@ -345,6 +301,23 @@ body.anim-paused #festivalLayer *,body.anim-paused #themeMotifs *,body.anim-paus
     <button class="btn ghost small" id="animToggle" type="button">Pause animations</button>
   </div>
 
+
+  <section id="festivalBanner" hidden aria-label="Festival scene">
+    <div class="fest-media">
+      <img id="festivalImg" alt="" decoding="async">
+      <div class="fest-gradient" id="festivalGradient" hidden></div>
+      <div class="fest-particles" id="festivalParticles" aria-hidden="true"></div>
+      <div class="fest-fade" aria-hidden="true"></div>
+    </div>
+    <div class="fest-caption">
+      <div>
+        <div class="fest-greet" id="festivalGreet"></div>
+        <div class="fest-sub" id="festivalSub"></div>
+      </div>
+      <span class="fest-count" id="festivalCount"></span>
+    </div>
+  </section>
+
   <nav class="tabs" id="tabs">
     <button data-view="home" class="on" type="button"></button>
     <button data-view="reminders" type="button"></button>
@@ -355,7 +328,7 @@ body.anim-paused #festivalLayer *,body.anim-paused #themeMotifs *,body.anim-paus
   <section class="view" id="view-reminders"></section>
   <section class="view" id="view-planner"></section>
 
-  <footer>Planora v1.5.0</footer>
+  <footer>Planora v1.6.0</footer>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Add new">+</button>
@@ -1144,7 +1117,7 @@ function applyTheme(kind, catId){
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.5.0 Festival mode (FULL rich scenes, front layer) ============ */
+/* ============ v1.6.0 Festival mode (realistic banner scene) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
@@ -1192,377 +1165,76 @@ function appToday(){
   const q=new URLSearchParams(location.search).get("date");
   return (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : todayStr();
 }
-/* ===== v1.5.0 Festival scene art: inline SVG/CSS only, no external images,
-   no unicode glyph particles. Santa (red/white/green/gold) + reindeer + gifts. ===== */
-function reindeerSVG(x,y,sc,lead,delay){
-  const nose = lead ? '<circle cx="118" cy="34" r="6.5" fill="#e01e37"/><circle cx="116" cy="32" r="2.2" fill="#ffb3c1"/>' : '<ellipse cx="117" cy="35" rx="6" ry="4.6" fill="#5b3a22"/>';
-  return `<g class="reindeer" transform="translate(${x} ${y}) scale(${sc})">
-    <g stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" fill="none">
-      <path d="M96 22 q-4-20-16-28 M88 8 q-12-4-18 2 M90 14 q-11 1-16 9"/>
-      <path d="M104 20 q2-20 12-29 M110 6 q11-6 18-1 M108 13 q11 0 17 7"/>
-    </g>
-    <path class="leg-b" d="M34 62 q-6 20-14 30 l7 3 q10-12 14-27Z" fill="#7a4a26"/>
-    <path class="leg-a" style="animation-delay:${delay}s" d="M78 64 q8 17 20 25 l5-6 q-13-9-18-24Z" fill="#7a4a26"/>
-    <ellipse cx="56" cy="52" rx="40" ry="21" fill="url(#deerG)"/>
-    <path d="M22 44 q-16-8-20 4 q10 12 24 8Z" fill="#8a5a2b"/>
-    <path d="M84 40 q14-20 30-16 l8 12 q-12 16-30 14Z" fill="url(#deerG)"/>
-    <ellipse cx="108" cy="32" rx="17" ry="11" transform="rotate(18 108 32)" fill="#a9713d"/>
-    <path d="M92 24 q-10-10-18-7 q4 11 14 13Z" fill="#8a5a2b"/>
-    ${nose}
-    <circle cx="102" cy="27" r="3.4" fill="#241408"/><circle cx="103.2" cy="25.8" r="1.2" fill="#fff"/>
-    <path d="M78 34 q8 16 2 34 l-11 2 q4-20 1-34Z" fill="#c1122f"/>
-    <g class="bell-jig"><circle cx="72" cy="66" r="6" fill="url(#goldG)"/><circle cx="72" cy="68" r="1.8" fill="#8a5a14"/></g>
-    <circle cx="82" cy="52" r="4.6" fill="url(#goldG)"/><circle cx="66" cy="40" r="4.2" fill="url(#goldG)"/>
-    <path class="leg-a" style="animation-delay:${delay}s" d="M44 66 q-2 20-10 32 l8 2 q9-14 11-30Z" fill="#96602f"/>
-    <path class="leg-b" d="M88 62 q12 14 26 18 l3-8 q-15-5-23-16Z" fill="#96602f"/>
-  </g>`;
-}
-function giftBoxSVG(x,y,w,c1,c2,rot){
-  return `<g transform="translate(${x} ${y}) rotate(${rot||0})">
-    <rect x="0" y="8" width="${w}" height="${w*0.82}" rx="3" fill="${c1}"/>
-    <rect x="-2" y="0" width="${w+4}" height="11" rx="3" fill="${c1}" filter="brightness(1.14)"/>
-    <rect x="${w/2-3}" y="0" width="6" height="${w*0.82+8}" fill="${c2}"/>
-    <path d="M${w/2} 0 q-13-13-18-4 q-4 8 18 4 M${w/2} 0 q13-13 18-4 q4 8-18 4" fill="none" stroke="${c2}" stroke-width="4" stroke-linecap="round"/>
-  </g>`;
-}
-const SANTA_SVG = `<svg viewBox="0 0 560 200" aria-hidden="true">
-  <defs>
-    <linearGradient id="sleighG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f52"/><stop offset=".55" stop-color="#c1122f"/><stop offset="1" stop-color="#7d0a1e"/></linearGradient>
-    <linearGradient id="suitG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef3348"/><stop offset="1" stop-color="#a30d27"/></linearGradient>
-    <linearGradient id="deerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b57a42"/><stop offset="1" stop-color="#7a4a26"/></linearGradient>
-    <radialGradient id="goldG" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff3bf"/><stop offset=".55" stop-color="#f6c453"/><stop offset="1" stop-color="#c07f12"/></radialGradient>
-    <linearGradient id="sackG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d9e68"/><stop offset="1" stop-color="#0a5e3c"/></linearGradient>
-  </defs>
-  <path d="M238 92 L356 78 M244 108 L366 96 M250 84 L452 66" stroke="#8a5a14" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-  ${reindeerSVG(318,52,.92,false,-.36)}
-  ${reindeerSVG(414,34,1.04,true,0)}
-  <!-- gift sack + gifts piled in sleigh -->
-  <path d="M52 108 q-26-44 12-62 q16-20 34-6 q30 8 24 40 q16 26-8 38 q-40 14-62-10Z" fill="url(#sackG)"/>
-  <path d="M74 44 q12-16 28-8" stroke="#f6c453" stroke-width="6" fill="none" stroke-linecap="round"/>
-  ${giftBoxSVG(58,30,34,"#c1122f","#f6c453",-9)}
-  ${giftBoxSVG(96,22,30,"#f6c453","#0a7a4a",8)}
-  ${giftBoxSVG(30,58,28,"#ffffff","#c1122f",-14)}
-  <!-- Santa: red suit, white trim, beard, hat -->
-  <path d="M150 118 q-8-46 24-62 q34-10 46 24 q8 34-14 46 q-36 12-56-8Z" fill="url(#suitG)"/>
-  <path d="M184 54 q4 38-2 70 l14 2 q6-36 2-72Z" fill="#ffffff"/>
-  <rect x="146" y="102" width="66" height="15" rx="6" fill="#241408"/>
-  <rect x="172" y="103" width="20" height="13" rx="3" fill="none" stroke="url(#goldG)" stroke-width="4"/>
-  <path d="M206 70 q34 4 46 24 l-10 10 q-18-16-40-20Z" fill="url(#suitG)"/>
-  <circle cx="250" cy="100" r="9" fill="#ffffff"/>
-  <path d="M150 128 q-22 16-42 14 l2 14 q30 2 52-14Z" fill="url(#suitG)"/>
-  <path d="M96 142 h26 l4 14 h-38 q0-12 8-14Z" fill="#241408"/>
-  <circle cx="186" cy="38" r="24" fill="#ffd9b8"/>
-  <path d="M164 46 q-4 34 20 44 q26-8 24-42 q-10 12-22 12 q-13 0-22-14Z" fill="#ffffff"/>
-  <path d="M168 58 q8 8 18 8 q10 0 16-8 q-2 14-16 16 q-16-2-18-16Z" fill="#f1f5f9"/>
-  <circle cx="178" cy="36" r="3.2" fill="#241408"/><circle cx="196" cy="36" r="3.2" fill="#241408"/>
-  <circle cx="170" cy="46" r="5" fill="#ff9d9d" opacity=".75"/><circle cx="204" cy="46" r="5" fill="#ff9d9d" opacity=".75"/>
-  <path d="M180 50 q7 6 14 0" stroke="#b3543f" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M160 30 q8-30 40-32 q26 2 34 24 l14 18 q-24-12-44-16 q-26-4-44 6Z" fill="url(#suitG)"/>
-  <rect x="156" y="22" width="58" height="14" rx="7" transform="rotate(-7 185 29)" fill="#ffffff"/>
-  <circle cx="250" cy="42" r="10" fill="#ffffff"/>
-  <!-- sleigh body + gold runner -->
-  <path d="M34 122 q90 22 190 4 q30-6 34-30 l18 4 q-4 44-52 56 q-110 22-184-6 q-20-10-6-28Z" fill="url(#sleighG)"/>
-  <path d="M40 126 q92 20 184 2" stroke="#f6c453" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M66 150 q-6 18 12 22 M196 146 q4 16-8 24" stroke="#8a5a14" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M28 178 q120 16 238-8 q26-6 22-26" stroke="url(#goldG)" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M288 144 q16-2 16-16" stroke="url(#goldG)" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <circle cx="120" cy="140" r="6" fill="url(#goldG)"/><circle cx="176" cy="142" r="6" fill="url(#goldG)"/>
-</svg>`;
-function treeSVG(seed){
-  const cols=["#e01e37","#f6c453","#ffffff","#ff8fab"];
-  let baubles="",lights="";
-  for(let i=0;i<16;i++){ const x=34+((i*37+seed)%92), y=58+((i*29)%104);
-    baubles+=`<circle class="tw" style="animation-delay:${(-i*.23).toFixed(2)}s" cx="${x}" cy="${y}" r="${4+(i%3)}" fill="${cols[i%4]}"/>`; }
-  for(let i=0;i<12;i++){ const x=30+((i*43+seed)%100), y=52+((i*37)%116);
-    lights+=`<circle class="tw" style="animation-delay:${(-i*.31).toFixed(2)}s" cx="${x}" cy="${y}" r="2.6" fill="#ffe9a8"/>`; }
-  return `<svg viewBox="0 0 160 210" aria-hidden="true"><defs>
-    <linearGradient id="treeG${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d9e68"/><stop offset="1" stop-color="#064e33"/></linearGradient></defs>
-    <rect x="72" y="172" width="16" height="24" rx="3" fill="#6b4423"/>
-    <path d="M80 22 L118 86 q-38 12-76 0Z" fill="url(#treeG${seed})"/>
-    <path d="M80 52 L132 128 q-52 14-104 0Z" fill="url(#treeG${seed})" opacity=".94"/>
-    <path d="M80 86 L146 172 q-66 16-132 0Z" fill="url(#treeG${seed})"/>
-    <path d="M44 84 q36 18 72 0 M34 124 q46 20 92 0 M26 162 q54 20 108 0" stroke="#f6c453" stroke-width="3.4" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/>
-    ${baubles}${lights}
-    <path class="tw" d="M80 2 l5.5 13 14 1.6-10.4 9.4 3 13.8L80 32.4 67.9 39.8l3-13.8L60.5 16.6l14-1.6Z" fill="#f6c453"/>
-    ${giftBoxSVG(18,176,30,"#c1122f","#f6c453",-4)}
-    ${giftBoxSVG(112,178,28,"#0a7a4a","#ffffff",5)}
-    ${giftBoxSVG(64,186,26,"#f6c453","#c1122f",0)}
-  </svg>`;
-}
-function fairyStringSVG(){
-  const cols=["#e01e37","#2fbf71","#f6c453","#ffffff"];
-  let bulbs="";
-  for(let i=0;i<28;i++){ const x=18+i*35, y=26+Math.round(22*Math.abs(Math.sin(i*1.12)));
-    bulbs+=`<circle class="bulb" style="animation-delay:${(-i*.17).toFixed(2)}s" cx="${x}" cy="${y+9}" r="6" fill="${cols[i%4]}"/><circle cx="${x-2}" cy="${y+7}" r="1.8" fill="#fff" opacity=".9"/>`; }
-  return `<svg viewBox="0 0 1000 86" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 8 Q125 62 250 14 T500 14 T750 14 T1000 8" stroke="#0a5e3c" stroke-width="4" fill="none"/>
-    <path d="M0 30 Q170 82 340 36 T680 36 T1000 30" stroke="#7d0a1e" stroke-width="3" fill="none" opacity=".8"/>${bulbs}</svg>`;
-}
-function garlandStringSVG(cols){
-  let dots="";
-  for(let i=0;i<34;i++){ const x=14+i*29, y=24+Math.round(26*Math.abs(Math.sin(i*1.05)));
-    dots+=`<circle class="tw" style="animation-delay:${(-i*.13).toFixed(2)}s" cx="${x}" cy="${y}" r="${7+(i%3)*2}" fill="${cols[i%cols.length]}"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff7d6"/>`; }
-  return `<svg viewBox="0 0 1000 96" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 6 Q125 66 250 12 T500 12 T750 12 T1000 6" stroke="#1d7a3a" stroke-width="5" fill="none"/>${dots}</svg>`;
-}
-const CANDY_SVG=`<svg viewBox="0 0 52 110" aria-hidden="true"><path d="M16 104 V34 a14 14 0 0 1 28 0 v8" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round"/><path d="M16 104 V34 a14 14 0 0 1 28 0 v8" fill="none" stroke="#e01e37" stroke-width="15" stroke-dasharray="10 13" stroke-linecap="round"/></svg>`;
-const HOLLY_SVG=`<svg viewBox="0 0 70 80" aria-hidden="true"><path d="M35 8 q20 16 8 34 q20-4 22 14 q-18 10-30-4 q-12 14-30 4 q2-18 22-14 Q15 24 35 8Z" fill="#0a7a4a"/><circle cx="28" cy="52" r="8" fill="#e01e37"/><circle cx="44" cy="56" r="7" fill="#c1122f"/><circle cx="36" cy="64" r="6.5" fill="#f43f52"/><circle cx="25" cy="49" r="2.2" fill="#ffd7de"/></svg>`;
-function ornamentSVG(c1,c2){return `<svg viewBox="0 0 52 104" aria-hidden="true"><path d="M26 0v26" stroke="#f6c453" stroke-width="2.4"/><rect x="19" y="24" width="14" height="9" rx="2" fill="#c07f12"/><circle cx="26" cy="62" r="27" fill="${c1}"/><path d="M4 52 q22 14 44 0 M8 76 q18 12 36 0" stroke="${c2}" stroke-width="5" fill="none"/><circle cx="17" cy="50" r="5" fill="#fff" opacity=".75"/></svg>`;}
-function giftDropSVG(c1,c2){return `<svg viewBox="0 0 60 84" aria-hidden="true"><path d="M6 26 a24 20 0 0 1 48 0 q-12-8-24 0 q-12-8-24 0Z" fill="#e01e37"/><path d="M10 26 L26 52 M50 26 L34 52 M30 20 V52" stroke="#ffffff" stroke-width="2"/><g transform="translate(13 50)"><rect x="0" y="7" width="34" height="27" rx="3" fill="${c1}"/><rect x="-2" y="0" width="38" height="10" rx="3" fill="${c1}"/><rect x="14" y="0" width="6" height="34" fill="${c2}"/></g></svg>`;}
-function fireworkSVG(color){
-  let rays="";
-  for(let i=0;i<14;i++){ const a=i*(Math.PI*2/14), x2=65+Math.cos(a)*56, y2=65+Math.sin(a)*56;
-    rays+=`<line x1="65" y1="65" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4" fill="#fff3bf"/>`; }
-  return `<svg viewBox="0 0 130 130" aria-hidden="true">${rays}<circle cx="65" cy="65" r="6" fill="#ffffff"/></svg>`;
-}
-const MOSQUE_SVG=`<svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 V92 h90 V60 h14 V34 l10-22 10 22 v26 h16 v32 h120 q10-46 62-58 q8-22 28-30 q20 8 28 30 q52 12 62 58 h120 v-32 h16 V34 l10-22 10 22 v26 h14 v32 h90 v28Z" fill="#07332b" opacity=".88"/><g fill="#ffd98a"><rect x="300" y="92" width="16" height="28" rx="8"/><rect x="398" y="92" width="16" height="28" rx="8"/><rect x="586" y="92" width="16" height="28" rx="8"/><rect x="684" y="92" width="16" height="28" rx="8"/></g></svg>`;
-const BOAT_SVG=`<svg viewBox="0 0 220 150" aria-hidden="true"><path d="M18 104 q84 30 168 0 l-18 26 H52Z" fill="#6b4423"/><path d="M186 104 q26-34 12-66 q22 30 8 72Z" fill="#8a5a2b"/><path d="M34 104 q-24-28-14-56 q-20 26-8 62Z" fill="#8a5a2b"/><g fill="#0a7a4a"><ellipse cx="70" cy="52" rx="34" ry="12" transform="rotate(-24 70 52)"/><ellipse cx="118" cy="40" rx="38" ry="12" transform="rotate(14 118 40)"/><ellipse cx="150" cy="66" rx="32" ry="11" transform="rotate(-12 150 66)"/></g><g fill="#ffd43b"><circle cx="66" cy="88" r="9"/><circle cx="104" cy="94" r="9"/><circle cx="142" cy="88" r="9"/></g></svg>`;
-const PONGAL_SVG=`<svg viewBox="0 0 220 190" aria-hidden="true"><g stroke="#1d9e68" stroke-width="9" stroke-linecap="round"><path d="M36 186 V34"/><path d="M58 186 V22"/></g><g fill="#2fbf71"><ellipse cx="30" cy="40" rx="30" ry="10" transform="rotate(-38 30 40)"/><ellipse cx="66" cy="30" rx="32" ry="10" transform="rotate(30 66 30)"/></g><path d="M92 96 h92 q8 54-30 76 h-32 q-38-22-30-76Z" fill="#b85c20"/><path d="M88 96 h100" stroke="#7a3c10" stroke-width="10" stroke-linecap="round"/><ellipse cx="138" cy="88" rx="42" ry="16" fill="#fff7d6"/><circle cx="120" cy="82" r="7" fill="#ffffff"/><circle cx="146" cy="78" r="8" fill="#ffffff"/><path d="M104 132 q34 16 68 0" stroke="#ffd43b" stroke-width="6" fill="none"/><g fill="#ff922b"><circle cx="112" cy="148" r="7"/><circle cx="138" cy="154" r="7"/><circle cx="164" cy="148" r="7"/></g></svg>`;
-const CHAKRA_SVG=(()=>{let spokes="";for(let i=0;i<24;i++){const a=i*Math.PI/12;spokes+=`<line x1="50" y1="50" x2="${(50+Math.cos(a)*42).toFixed(1)}" y2="${(50+Math.sin(a)*42).toFixed(1)}" stroke="#1e3a8a" stroke-width="3"/>`;}
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#1e3a8a" stroke-width="6"/>${spokes}<circle cx="50" cy="50" r="9" fill="#1e3a8a"/></svg>`;})();
-function kiteSVG(c1,c2){return `<svg viewBox="0 0 64 104" aria-hidden="true"><path d="M32 2 L60 34 L32 70 L4 34Z" fill="${c1}"/><path d="M32 2 L60 34 L32 34Z" fill="${c2}"/><path d="M32 70 q-12 16 2 28" stroke="#ffffff" stroke-width="2.4" fill="none"/><g fill="${c2}"><circle cx="27" cy="82" r="4"/><circle cx="34" cy="94" r="4"/></g></svg>`;}
-function balloonSVG(c){return `<svg viewBox="0 0 56 96" aria-hidden="true"><ellipse cx="28" cy="28" rx="24" ry="28" fill="${c}"/><ellipse cx="19" cy="18" rx="7" ry="11" fill="#fff" opacity=".55"/><path d="M24 55 h8 l-4 8Z" fill="${c}"/><path d="M28 63 q-8 14 2 28" stroke="#ffffff" stroke-width="2" fill="none"/></svg>`;}
-function el(cls,html){const d=document.createElement("div");d.className=cls;if(html)d.innerHTML=html;return d;}
-function sceneWash(layer,cls,bg){const w=el("scene-wash "+(cls||""));if(bg)w.style.background=bg;layer.appendChild(w);}
-function addFireworks(layer,colors,n){for(let i=0;i<n;i++){const f=el("firework",fireworkSVG(colors[i%colors.length]));f.style.left=(4+((i*37)%82))+"%";f.style.top=(3+((i*29)%34))+"%";f.style.animationDelay=(-i*0.9)+"s";layer.appendChild(f);}}
-const MOON_SVG = `<svg viewBox="0 0 100 100" aria-hidden="true">
-  <defs><linearGradient id="moonG" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#f2c14e"/>
-  </linearGradient></defs>
-  <path d="M68 8 A42 42 0 1 0 92 66 A34 34 0 1 1 68 8Z" fill="url(#moonG)"/>
-</svg>`;
-const LANTERN_SVG = `<svg viewBox="0 0 44 76" width="34" aria-hidden="true">
-  <path d="M22 0v14" stroke="rgba(255,233,168,.75)" stroke-width="1.6"/>
-  <path d="M14 14h16l3 7H11Z" fill="#8a5a14"/>
-  <path d="M11 21h22l-3 30a8 8 0 0 1-8 7 8 8 0 0 1-8-7Z" fill="rgba(246,196,83,.30)" stroke="#f6c453" stroke-width="1.8"/>
-  <ellipse cx="22" cy="37" rx="6.5" ry="10" fill="#ffe9a8" opacity=".92"/>
-  <path d="M17 58h10l-2 8h-6Z" fill="#8a5a14"/>
-</svg>`;
-function edgeLeft(i){
-  const r=(i*67)%100;
-  if(r<34) return (r%16)+"%";
-  if(r<68) return (84+(r%15))+"%";
-  return (14+((i*37)%72))+"%";
-}
-function auroraWash(layer, colors){
-  const a=document.createElement("div"); a.className="aurora";
-  a.style.background=
-    `radial-gradient(46% 90% at 22% 20%, ${colors[0]}66, transparent 70%),`+
-    `radial-gradient(42% 90% at 62% 8%, ${colors[1]}55, transparent 70%),`+
-    `radial-gradient(40% 90% at 88% 24%, ${colors[2]}4d, transparent 70%)`;
-  layer.appendChild(a);
-}
-function spawnBokeh(layer, colors, count){
+/* ===== v1.6.0 Realistic festival presentation =====
+   Photorealistic banner images live in public/festival/ (relative paths,
+   so they also work from the APK's file:// assets). The scene is confined
+   to the reserved #festivalBanner card — no characters or decorations are
+   ever drawn over the title, controls, words or categories. Festivals
+   without a photo get an elegant animated gradient inside the banner. */
+const FESTIVAL_MEDIA = {
+  christmas:{img:"festival/christmas.webp", alt:"Christmas village with decorated trees, gifts and falling snow",
+    particle:"snow", colors:["#ffffff"], bannerCount:34, ambientCount:26},
+  diwali:{img:"festival/diwali.webp", alt:"Rows of lit diyas with rangoli, marigold flowers and fireworks",
+    particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab"], bannerCount:26, ambientCount:18},
+  navratri:{img:"festival/diwali.webp", alt:"Rows of lit diyas with rangoli, marigold flowers and fireworks",
+    particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab"], bannerCount:26, ambientCount:18},
+  pongal:{img:"festival/pongal.webp", alt:"Pongal pot with sugarcane and kolam at sunrise",
+    particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], bannerCount:22, ambientCount:14},
+  ramzan:{img:"festival/ramzan.webp", alt:"Mosque at dusk with crescent moon, lanterns and dates",
+    particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], bannerCount:24, ambientCount:16},
+  onam:{gradient:"onam", particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], bannerCount:26, ambientCount:0},
+  holi:{gradient:"holi", particle:"confetti", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ffffff"], bannerCount:30, ambientCount:0},
+  newyear:{gradient:"newyear", particle:"glint", colors:["#ffe9a8","#ffffff","#ffb3c1","#a5d8ff"], bannerCount:30, ambientCount:0},
+  tricolour:{gradient:"tricolour", particle:"confetti", colors:["#ff9933","#ffffff","#2fbf71","#74c0fc"], bannerCount:26, ambientCount:0}
+};
+function spawnFestParticles(container, media, count, subtle){
   for(let i=0;i<count;i++){
-    const b=document.createElement("span"); b.className="bokeh";
-    const size=30+((i*29)%76);
-    b.style.width=b.style.height=size+"px";
-    b.style.left=edgeLeft(i+3); b.style.top=((i*43)%88)+"%";
-    b.style.background=`radial-gradient(circle, ${colors[i%colors.length]}b8 0%, transparent 68%)`;
-    b.style.animationDelay=(-i*0.9)+"s"; b.style.animationDuration=(9+(i%5)*1.9)+"s";
-    layer.appendChild(b);
+    const d=document.createElement("span");
+    d.className="fest-particle "+media.particle;
+    const size = media.particle==="confetti" ? 4+Math.random()*4 : 2.5+Math.random()*(subtle?3.5:5);
+    d.style.width=size+"px";
+    d.style.height=(media.particle==="confetti"?size*1.7:size)+"px";
+    d.style.left=(Math.random()*100)+"%";
+    if(media.particle==="glint") d.style.top=(Math.random()*88)+"%";
+    if(media.particle==="petal"||media.particle==="confetti")
+      d.style.background=media.colors[i%media.colors.length];
+    d.style.setProperty("--op", subtle ? (0.22+Math.random()*0.25).toFixed(2)
+                                       : (0.55+Math.random()*0.4).toFixed(2));
+    const dur=(subtle?11:7)+Math.random()*8;
+    d.style.setProperty("--dur", dur.toFixed(1)+"s");
+    d.style.animationDuration=dur.toFixed(1)+"s";
+    d.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
+    container.appendChild(d);
   }
-}
-function spawnSnow(layer){
-  const depths=[
-    {cls:"snow-orb far",count:46,min:2,range:4,dur:15,op:.58,uniform:true},
-    {cls:"snow-orb mid",count:38,min:4,range:6,dur:11,op:.92,uniform:true},
-    {cls:"snow-orb near",count:15,min:9,range:10,dur:8,op:.8,uniform:false}
-  ];
-  for(const d of depths) for(let i=0;i<d.count;i++){
-    const p=document.createElement("span"); p.className=d.cls;
-    const size=d.min+((i*7)%d.range);
-    p.style.width=p.style.height=size+"px";
-    p.style.left=(d.uniform ? ((i*47+13)%100) : parseFloat(edgeLeft(i+5)))+"%";
-    p.style.setProperty("--op", String(d.op-((i*5)%22)/100));
-    p.style.animationDuration=(d.dur+((i*11)%7))+"s";
-    p.style.animationDelay=(-((i*19)%16))+"s";
-    layer.appendChild(p);
-  }
-}
-function spawnGlints(layer, colors, count){
-  for(let i=0;i<count;i++){
-    const g=document.createElement("span"); g.className="glint";
-    const c=colors[i%colors.length];
-    g.style.left=edgeLeft(i+9); g.style.top=((i*41)%86)+"%";
-    g.style.color=c; g.style.background=c;
-    g.style.boxShadow=`0 0 12px 2px ${c}`;
-    g.style.animationDelay=(-i*0.55)+"s"; g.style.animationDuration=(3+((i*7)%24)/10)+"s";
-    layer.appendChild(g);
-  }
-}
-function spawnConfetti(layer, colors, count){
-  for(let i=0;i<count;i++){
-    const p=document.createElement("span"); p.className="confetti";
-    p.style.width=(5+((i*3)%5))+"px"; p.style.height=(8+((i*5)%7))+"px";
-    p.style.left=edgeLeft(i+2); p.style.background=colors[i%colors.length];
-    p.style.animationDuration=(7+((i*11)%6))+"s";
-    p.style.animationDelay=(-((i*13)%10))+"s";
-    layer.appendChild(p);
-  }
-}
-function spawnPetals(layer, colors, count){
-  for(let i=0;i<count;i++){
-    const p=document.createElement("span"); p.className="petal-shape";
-    const size=11+((i*7)%13);
-    p.style.width=size+"px"; p.style.height=(size*0.72)+"px";
-    p.style.left=edgeLeft(i+4);
-    p.style.background=`linear-gradient(135deg, ${colors[i%colors.length]}, ${colors[(i+1)%colors.length]})`;
-    p.style.animationDuration=(11+((i*11)%7))+"s";
-    p.style.animationDelay=(-((i*17)%12))+"s";
-    layer.appendChild(p);
-  }
-}
-function spawnPowder(layer, colors, count){
-  for(let i=0;i<count;i++){
-    const p=document.createElement("span"); p.className="powder";
-    const size=44+((i*23)%70);
-    p.style.width=p.style.height=size+"px";
-    p.style.left=edgeLeft(i+6);
-    p.style.background=`radial-gradient(circle, ${colors[i%colors.length]}99 0%, transparent 68%)`;
-    p.style.animationDuration=(10+((i*11)%7))+"s";
-    p.style.animationDelay=(-((i*15)%11))+"s";
-    layer.appendChild(p);
-  }
-}
-function spawnGarland(layer, colors, count){
-  for(let i=0;i<count;i++){
-    const p=document.createElement("span"); p.className="garland-orb";
-    const size=13+((i*5)%9), c=colors[i%colors.length];
-    p.style.width=p.style.height=size+"px";
-    p.style.left=(4+((i*89)%92))+"%"; p.style.top=(52+((i*29)%30))+"px";
-    p.style.color=c;
-    p.style.background=`radial-gradient(circle at 38% 32%, #ffffffcc, ${c} 58%, ${c}88)`;
-    p.style.animationDelay=(-i*0.6)+"s";
-    layer.appendChild(p);
-  }
-}
-function lanternRow(layer, count){
-  for(let i=0;i<count;i++){
-    const l=document.createElement("div"); l.className="lantern-svg";
-    l.style.left=(6+((i*83)%86))+"%"; l.style.animationDelay=(-i*0.8)+"s";
-    l.innerHTML=LANTERN_SVG; layer.appendChild(l);
-  }
-}
-function diyaRow(layer,n){
-  const row=document.createElement("div"); row.className="diyarow";
-  for(let i=0;i<n;i++){ const d=document.createElement("span"); d.className="diya";
-    d.innerHTML="<i></i>"; d.firstChild.style.animationDelay=(-i*0.13)+"s"; row.appendChild(d); }
-  layer.appendChild(row);
 }
 function renderFestival(){
   const fest = activeFestival(appToday());
   const chip = $("#festivalChip"), layer = $("#festivalLayer");
-  layer.innerHTML = "";
-  if(!fest){ chip.hidden = true; return; }
+  const banner = $("#festivalBanner"), img = $("#festivalImg"),
+        grad = $("#festivalGradient"), parts = $("#festivalParticles");
+  layer.innerHTML = ""; parts.innerHTML = "";
+  if(!fest){ chip.hidden = true; banner.hidden = true; return; }
+  const when = fest.inDays===0 ? "Today" :
+    "In "+fest.inDays+(fest.inDays===1?" day":" days");
   chip.hidden = false;
-  chip.textContent = fest.inDays===0 ? fest.greet+"!" :
-    fest.name+" in "+fest.inDays+(fest.inDays===1?" day":" days");
-  if(reducedMotion) return;
-  const kind = fest.kind;
-  if(kind==="christmas"){
-    sceneWash(layer,"christmas");
-    auroraWash(layer,["#2fbf71","#f6c453","#e01e37"]);
-    layer.appendChild(el("fairy-string",fairyStringSVG()));
-    spawnSnow(layer);
-    spawnBokeh(layer,["#ffd98a","#ff6b7a","#2fbf71","#ffffff"],12);
-    spawnGlints(layer,["#ffe9a8","#ffffff","#ffb3c1"],16);
-    const ground=el("snow-ground"); layer.appendChild(ground);
-    const tl=el("xmas-tree left",treeSVG(7)); layer.appendChild(tl);
-    const tr=el("xmas-tree right",treeSVG(29)); layer.appendChild(tr);
-    [["6%",CANDY_SVG],["88%",ornamentSVG("#c1122f","#f6c453")],["16%",HOLLY_SVG],["78%",ornamentSVG("#0a7a4a","#ffffff")]].forEach(([left,svg],i)=>{
-      const h=el("hang-deco",svg); h.style.left=left; h.style.animationDelay=(-i*1.3)+"s"; layer.appendChild(h); });
-    [["18%","#c1122f","#f6c453",0],["72%","#0a7a4a","#ffffff",-6.5]].forEach(([left,c1,c2,delay])=>{
-      const g=el("gift-drop",giftDropSVG(c1,c2)); g.style.left=left; g.style.animationDelay=delay+"s"; layer.appendChild(g); });
-    const santa=el("santa-wrap",'<div class="santa">'+SANTA_SVG+"</div>");
-    santa.style.top="7%";
-    for(let i=0;i<9;i++){
-      const t=document.createElement("span"); t.className="trail-orb";
-      const size=5+((i*3)%7);
-      t.style.width=t.style.height=size+"px";
-      t.style.left=(-16-i*17)+"px"; t.style.top=(52+((i*13)%30))+"px";
-      t.style.animationDelay=(-i*0.38)+"s";
-      santa.appendChild(t);
-    }
-    layer.appendChild(santa);
-  } else if(kind==="diwali" || kind==="navratri"){
-    sceneWash(layer,"","radial-gradient(50% 32% at 0% 0%,rgba(255,140,30,.5),transparent 70%),radial-gradient(50% 32% at 100% 0%,rgba(220,40,90,.42),transparent 70%),linear-gradient(180deg,rgba(90,30,0,.3),transparent 28%,transparent 72%,rgba(120,40,0,.4))");
-    auroraWash(layer,["#ffb35c","#ff8fab","#ffd98a"]);
-    layer.appendChild(el("garland-string",garlandStringSVG(["#ff922b","#ffd43b","#ff6b9d","#ffffff"])));
-    const rang=el("rangoli"); rang.style.background="repeating-conic-gradient(#ff922b 0 14deg,#ffd43b 14deg 28deg,#e01e5a 28deg 42deg,#2fbf71 42deg 56deg)";
-    rang.style.webkitMaskImage="radial-gradient(circle,transparent 30%,#000 32% 62%,transparent 64%)"; rang.style.maskImage=rang.style.webkitMaskImage;
-    layer.appendChild(rang);
-    spawnBokeh(layer,["#ffb35c","#ffd98a","#ff8fab"],12);
-    spawnGlints(layer,["#ffd43b","#ff9f43","#fff3bf"],22);
-    addFireworks(layer,["#ffd43b","#ff6b9d","#ff922b"],3);
-    lanternRow(layer,5);
-    diyaRow(layer,9);
-  } else if(kind==="pongal"){
-    sceneWash(layer,"","radial-gradient(56% 36% at 50% -4%,rgba(255,190,60,.55),transparent 72%),radial-gradient(44% 30% at 0% 100%,rgba(45,160,70,.45),transparent 70%),radial-gradient(44% 30% at 100% 100%,rgba(255,140,30,.42),transparent 70%)");
-    const sun=el("sunrays"); layer.appendChild(sun);
-    auroraWash(layer,["#ffd98a","#ffb35c","#a9e34b"]);
-    const kol=el("kolam"); kol.style.background="repeating-conic-gradient(#ffffff 0 10deg,transparent 10deg 20deg,#ffd43b 20deg 30deg,transparent 30deg 40deg)";
-    kol.style.webkitMaskImage="radial-gradient(circle,transparent 34%,#000 36% 60%,transparent 62%)"; kol.style.maskImage=kol.style.webkitMaskImage;
-    layer.appendChild(kol);
-    layer.appendChild(el("scene-corner left",PONGAL_SVG));
-    spawnBokeh(layer,["#ffd98a","#ffb35c","#d8f5a2"],10);
-    spawnPetals(layer,["#ffd43b","#ff9f43","#fff3bf","#a9e34b"],26);
-    spawnGlints(layer,["#fff3bf","#ffd43b"],12);
-  } else if(kind==="ramzan"){
-    sceneWash(layer,"","radial-gradient(50% 34% at 100% 0%,rgba(20,160,120,.5),transparent 70%),radial-gradient(46% 30% at 0% 100%,rgba(246,196,83,.36),transparent 70%),linear-gradient(180deg,rgba(4,50,44,.36),transparent 30%,transparent 74%,rgba(4,40,36,.42))");
-    auroraWash(layer,["#99f6d8","#f6c453","#74c0fc"]);
-    const moon=el("moon-svg",MOON_SVG); layer.appendChild(moon);
-    spawnBokeh(layer,["#ffe9a8","#99f6d8","#f6c453"],11);
-    spawnGlints(layer,["#ffe9a8","#ffffff","#99f6d8"],26);
-    lanternRow(layer,7);
-    layer.appendChild(el("scene-bottom",MOSQUE_SVG));
-  } else if(kind==="newyear"){
-    sceneWash(layer,"","radial-gradient(52% 34% at 0% 0%,rgba(246,196,83,.5),transparent 70%),radial-gradient(52% 34% at 100% 0%,rgba(190,60,220,.42),transparent 70%),linear-gradient(180deg,rgba(40,16,80,.3),transparent 30%,transparent 76%,rgba(90,50,0,.36))");
-    auroraWash(layer,["#ffd98a","#ff9d9d","#a5d8ff"]);
-    addFireworks(layer,["#ffd43b","#ff6b9d","#74c0fc","#69db7c"],5);
-    spawnBokeh(layer,["#ffd98a","#ff9d9d","#a5d8ff","#eebefa"],12);
-    spawnConfetti(layer,["#ff6b6b","#ffd43b","#4fe3b1","#74c0fc","#da77f2"],42);
-    spawnGlints(layer,["#fff3bf","#ffd43b","#ffffff"],18);
-    ["#e01e37","#f6c453","#2fbf71"].forEach((c,i)=>{const b=el("balloon",balloonSVG(c));b.style.left=(10+i*38)+"%";b.style.animationDelay=(-i*5)+"s";layer.appendChild(b);});
-  } else if(kind==="holi"){
-    sceneWash(layer,"","radial-gradient(48% 34% at 0% 0%,rgba(255,45,120,.5),transparent 70%),radial-gradient(48% 34% at 100% 0%,rgba(30,170,255,.46),transparent 70%),radial-gradient(48% 32% at 0% 100%,rgba(255,200,30,.46),transparent 70%),radial-gradient(48% 32% at 100% 100%,rgba(60,220,110,.44),transparent 70%)");
-    auroraWash(layer,["#ff8fab","#ffd43b","#74c0fc"]);
-    ["#ff2d78","#ffd43b","#1eaaFF","#3cdc6e","#b197fc","#ff922b"].forEach((c,i)=>{
-      const sp=el("splash"); const size=90+((i*37)%90);
-      sp.style.width=sp.style.height=size+"px"; sp.style.left=edgeLeft(i+2); sp.style.top=((i*31)%80)+"%";
-      sp.style.background=`radial-gradient(circle, ${c}cc 0%, ${c}55 52%, transparent 74%)`;
-      sp.style.animationDelay=(-i*0.8)+"s"; layer.appendChild(sp); });
-    spawnPowder(layer,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#b197fc","#ff922b"],24);
-    spawnConfetti(layer,["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ff922b"],26);
-    spawnBokeh(layer,["#ff8fab","#ffd43b","#74c0fc","#b197fc"],10);
-  } else if(kind==="onam"){
-    sceneWash(layer,"","radial-gradient(50% 32% at 0% 100%,rgba(255,170,30,.46),transparent 70%),radial-gradient(50% 32% at 100% 100%,rgba(45,170,80,.42),transparent 70%),linear-gradient(180deg,rgba(120,80,0,.24),transparent 30%)");
-    const cols=["#ffd43b","#ff922b","#ff4d8d","#ffffff"];
-    for(let i=0;i<4;i++){ const ring=el("pookalam");
-      const size=200+i*52; ring.style.width=ring.style.height=size+"px";
-      ring.style.right=(-76-i*8)+"px"; ring.style.bottom=(-76-i*8)+"px";
-      ring.style.background=`repeating-conic-gradient(${cols[i]} 0 12deg, transparent 12deg 24deg)`;
-      ring.style.webkitMaskImage="radial-gradient(circle,transparent 56%,#000 58% 72%,transparent 74%)";
-      ring.style.maskImage=ring.style.webkitMaskImage; layer.appendChild(ring); }
-    auroraWash(layer,["#ffd98a","#ffffff","#ffb35c"]);
-    layer.appendChild(el("garland-string",garlandStringSVG(["#ffd43b","#ff922b","#ffffff","#ff8fab"])));
-    layer.appendChild(el("scene-corner left",BOAT_SVG));
-    spawnBokeh(layer,["#ffd98a","#ffffff","#ffb35c"],10);
-    spawnPetals(layer,["#ffd43b","#ff9f43","#ffffff","#ff8fab"],26);
-  } else if(kind==="tricolour"){
-    sceneWash(layer,"","linear-gradient(180deg,rgba(255,140,40,.4),transparent 26%,transparent 62%,rgba(20,150,60,.42))");
-    [["#ff9933","3%"],["#ffffff","12%"],["#138808","21%"]].forEach(([c,top],i)=>{
-      const band=el("tricolour"); band.style.background=c; band.style.top=top;
-      band.style.animationDelay=(-i*1.4)+"s"; layer.appendChild(band); });
-    layer.appendChild(el("chakra",CHAKRA_SVG));
-    [["8%","#ff9933","#138808"],["72%","#138808","#ff9933"],["46%","#f6c453","#e01e37"]].forEach(([left,c1,c2],i)=>{
-      const k=el("kite",kiteSVG(c1,c2)); k.style.left=left; k.style.top=(12+i*7)+"%";
-      k.style.animationDelay=(-i*3.4)+"s"; layer.appendChild(k); });
-    ["#ff9933","#ffffff","#138808"].forEach((c,i)=>{const b=el("balloon",balloonSVG(c));b.style.left=(16+i*32)+"%";b.style.animationDelay=(-i*5.2)+"s";layer.appendChild(b);});
-    spawnConfetti(layer,["#ff9933","#ffffff","#2fbf71","#74c0fc"],30);
-    spawnBokeh(layer,["#ffb35c","#ffffff","#69db7c"],10);
-    spawnGlints(layer,["#ffffff","#ffd43b"],16);
+  chip.textContent = fest.inDays===0 ? fest.greet+"!" : fest.name+" in "+fest.inDays+(fest.inDays===1?" day":" days");
+  banner.hidden = false;
+  $("#festivalGreet").textContent = fest.greet;
+  $("#festivalSub").textContent = fest.name;
+  $("#festivalCount").textContent = when;
+  const media = FESTIVAL_MEDIA[fest.kind] || FESTIVAL_MEDIA.newyear;
+  if(media.img){
+    grad.hidden = true; img.hidden = false;
+    if(img.dataset.src!==media.img){ img.src = media.img; img.dataset.src = media.img; }
+    img.alt = media.alt || "";
+  } else {
+    img.hidden = true; img.removeAttribute("src"); img.dataset.src = "";
+    grad.hidden = false;
+    grad.className = "fest-gradient "+media.gradient;
   }
+  if(reducedMotion) return; /* static banner, no particle flow */
+  spawnFestParticles(parts, media, media.bannerCount, false);
+  if(media.ambientCount) spawnFestParticles(layer, media, media.ambientCount, true);
 }
 /* Pause / resume ambient animations (remembered on this device) */
 const ANIM_KEY="planora_anim_paused";
