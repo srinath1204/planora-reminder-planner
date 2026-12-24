@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: planora-reminder-planner
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
