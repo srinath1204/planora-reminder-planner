@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.3.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.4.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,25 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.4.0
+- **Light / Dark / System modes:** prominent segmented control in the header.
+  Light is a premium light-glass theme (category backgrounds adapt to lighter
+  gradients), Dark keeps the premium dark look, System follows the phone's
+  dark/light setting live. Choice remembered on device; default System.
+- **No example items:** new installs start empty with a guided empty state;
+  upgrading removes the original seeded examples, keeping items you added.
+- **Clean footer:** long device-storage/TypeScript footer text removed —
+  just "Planora v1.4.0".
+- **Premium festival animation, redesigned:** no unicode glyph particles.
+  Christmas is soft multi-depth glowing snow orbs with gentle sway, warm
+  fairy-light bokeh, an aurora light wash and a small elegant Santa sleigh
+  silhouette with a fading sparkle trail; Diwali/Navratri diya flames with
+  breathing halos, Ramzan crescent + hanging lanterns, Pongal petals and
+  sun shimmer, New Year confetti, Holi colour-powder clouds, Onam petals —
+  layered glow/blur/bokeh in a front layer that never blocks taps or hides
+  content. Festival rule: animation starts 7 days before, runs through the
+  festival day, and removes itself the day after.
 
 ## What's new in v1.3.0
 - **Dynamic per-category form fields:** the add/edit form now changes fully
