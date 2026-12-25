@@ -193,14 +193,14 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
 /* Pine branch corners, cropped by the screen edge */
 .fest-el.branch-tl{width:clamp(150px,30vw,215px);top:-38px;left:-46px;
   animation:branchSway 7s ease-in-out infinite alternate;transform-origin:0 0}
-.fest-el.branch-br{width:clamp(150px,30vw,215px);bottom:-42px;right:-48px;
+.fest-el.branch-tr{width:clamp(150px,30vw,215px);top:-38px;right:-46px;
   animation:branchSwayR 8s ease-in-out infinite alternate;transform-origin:100% 100%}
 @keyframes branchSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg) translateY(4px)}}
 @keyframes branchSwayR{from{transform:scaleX(-1) rotate(-1.4deg)}to{transform:scaleX(-1) rotate(1.7deg) translateY(-4px)}}
-/* Diwali / Navratri: diyas glowing in the bottom corners */
-.fest-el.diya-bl{width:clamp(160px,32vw,230px);bottom:-52px;left:-54px;
+/* Diwali / Navratri: diyas glowing in the top header corners (header only) */
+.fest-el.diya-tl{width:clamp(150px,30vw,215px);top:-52px;left:-54px;
   animation:diyaGlow 3.6s ease-in-out infinite alternate}
-.fest-el.diya-br{width:clamp(160px,32vw,230px);bottom:-52px;right:-54px;
+.fest-el.diya-tr{width:clamp(150px,30vw,215px);top:-52px;right:-54px;
   animation:diyaGlowR 4.2s ease-in-out infinite alternate}
 @keyframes diyaGlow{from{filter:drop-shadow(0 8px 20px rgba(0,0,0,.45)) brightness(.96)}
   to{filter:drop-shadow(0 8px 30px rgba(255,170,60,.55)) brightness(1.09)}}
@@ -222,7 +222,7 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
   -webkit-mask:radial-gradient(circle,#000 62%,transparent 72%);
           mask:radial-gradient(circle,#000 62%,transparent 72%);
   animation:kolamSpin 60s linear infinite}
-.fest-kolam.tl{top:-95px;left:-95px}.fest-kolam.br{bottom:-95px;right:-95px;animation-direction:reverse}
+.fest-kolam.tl{top:-95px;left:-95px}.fest-kolam.tr{top:-95px;right:-95px;animation-direction:reverse}
 @keyframes kolamSpin{to{transform:rotate(360deg)}}
 /* Subtle realistic particle flow at the edges/front. Tiny and soft,
    pointer-events none, centre clear, words/categories never obscured. */
@@ -230,8 +230,8 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
   will-change:transform,opacity;animation:festFall linear infinite}
 .fest-particle.snow{background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.85) 45%,transparent 75%);
   box-shadow:0 0 6px rgba(255,255,255,.65)}
-.fest-particle.ember{top:auto;bottom:-12px;background:radial-gradient(circle,#fff3bf 0%,#ffb35c 48%,transparent 76%);
-  box-shadow:0 0 8px rgba(255,170,60,.8);animation-name:festRise}
+.fest-particle.ember{top:-12px;background:radial-gradient(circle,#fff3bf 0%,#ffb35c 48%,transparent 76%);
+  box-shadow:0 0 8px rgba(255,170,60,.8)}
 .fest-particle.petal{border-radius:82% 6% 82% 6%;box-shadow:0 0 8px rgba(255,190,90,.35)}
 .fest-particle.glint{background:radial-gradient(circle,#fff 0%,rgba(255,233,168,.9) 40%,transparent 74%);
   box-shadow:0 0 9px rgba(255,220,140,.85);animation-name:festTwinkle}
@@ -240,14 +240,14 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
 .fest-particle.crystal svg{width:100%;height:100%;display:block;
   filter:drop-shadow(0 0 4px rgba(190,225,255,.9))}
 .fest-particle.bokeh{filter:blur(1.5px)}
-@keyframes festFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:var(--op,.7)}
-  55%{transform:translate3d(1.6vw,54vh,0)}100%{transform:translate3d(-1vw,112vh,0);opacity:0}}
+@keyframes festFall{0%{transform:translate3d(0,-4vh,0);opacity:0}18%{opacity:var(--op,.7)}
+  70%{transform:translate3d(1.6vw,20vh,0);opacity:var(--op,.7)}100%{transform:translate3d(-1vw,30vh,0);opacity:0}}
 @keyframes festRise{0%{transform:translate3d(0,4vh,0);opacity:0}14%{opacity:var(--op,.65)}
   100%{transform:translate3d(2vw,-112vh,0);opacity:0}}
 @keyframes festTwinkle{0%,100%{transform:translateY(0) scale(.6);opacity:.12}
   50%{transform:translateY(-14px) scale(1.1);opacity:var(--op,.85)}}
 @keyframes festConfetti{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
-  12%{opacity:var(--op,.8)}100%{transform:translate3d(2.4vw,112vh,0) rotate(480deg);opacity:0}}
+  18%{opacity:var(--op,.8)}100%{transform:translate3d(2.4vw,30vh,0) rotate(480deg);opacity:0}}
 
 /* ===== v2.1.0 Festival realistic ELEMENTS ONLY (approved preview) =====
    NO background image, NO banner. Plain premium gradient app
@@ -258,12 +258,12 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
 body.festival-on{background:
   radial-gradient(820px 460px at 88% -12%,rgba(139,108,255,.34),transparent 62%),
   radial-gradient(640px 420px at -12% 30%,rgba(79,227,177,.13),transparent 62%),
-  radial-gradient(560px 380px at 50% 112%,rgba(246,196,83,.14),transparent 62%),
+  radial-gradient(560px 380px at 50% -18%,rgba(246,196,83,.14),transparent 62%),
   linear-gradient(165deg,#0d1233,#171344 55%,#0b2436)}
 html[data-mode="light"] body.festival-on{background:
   radial-gradient(820px 460px at 88% -12%,rgba(139,108,255,.20),transparent 62%),
   radial-gradient(640px 420px at -12% 30%,rgba(79,227,177,.16),transparent 62%),
-  radial-gradient(560px 380px at 50% 112%,rgba(246,196,83,.20),transparent 62%),
+  radial-gradient(560px 380px at 50% -18%,rgba(246,196,83,.20),transparent 62%),
   linear-gradient(165deg,#f7f3ff,#eaf3ff 55%,#e6f7f1)}
 /* Category tint stays translucent so the plain gradient shows through */
 body.festival-on #themeBg{opacity:.30}
@@ -306,17 +306,17 @@ html[data-mode="light"] body.festival-on .themechip,html[data-mode="light"] body
 .fest-marigold.tl{top:-52px;left:-58px;transform-origin:0 0}
 .fest-marigold.tr{top:-52px;right:-58px;transform-origin:100% 0;animation-name:marigoldSwayR}
 @keyframes marigoldSwayR{from{transform:scaleX(-1) rotate(-1.5deg)}to{transform:scaleX(-1) rotate(1.7deg) translateY(4px)}}
-/* Pongal kolam along the bottom edge + sugarcane side glow */
-.fest-kolam.bottom{width:340px;height:340px;left:50%;bottom:-252px;top:auto;right:auto;
+/* Pongal kolam arc along the top header edge + sugarcane side glow */
+.fest-kolam.top{width:340px;height:340px;left:50%;top:-252px;right:auto;
   transform:translateX(-50%) scaleY(.5);opacity:.55;animation:kolamBottom 70s linear infinite}
 @keyframes kolamBottom{from{transform:translateX(-50%) scaleY(.5) rotate(0deg)}
   to{transform:translateX(-50%) scaleY(.5) rotate(360deg)}}
-.fest-cane{top:12%;width:34px;height:64%;border-radius:18px;opacity:.5;filter:blur(.4px);
+.fest-cane{top:0;width:34px;height:34%;border-radius:18px;opacity:.5;filter:blur(.4px);
   background:repeating-linear-gradient(180deg,rgba(169,227,75,.55) 0 46px,rgba(255,243,191,.5) 46px 52px,rgba(105,180,60,.5) 52px 98px);
   box-shadow:0 0 26px rgba(169,227,75,.4);animation:festGlowPulse 6s ease-in-out infinite alternate}
 .fest-cane.left{left:-16px}.fest-cane.right{right:-16px;animation-delay:-3s}
-/* Onam pookalam: concentric flower rings on the bottom edge + lamp glow */
-.fest-pookalam{width:380px;height:380px;border-radius:50%;left:50%;bottom:-292px;
+/* Onam pookalam: concentric flower rings on the top header edge + lamp glow */
+.fest-pookalam{width:380px;height:380px;border-radius:50%;left:50%;top:-292px;
   transform:translateX(-50%) scaleY(.52);opacity:.85;
   background:repeating-radial-gradient(circle,
     #ffd43b 0 14px,#ff922b 14px 28px,#ffffff 28px 40px,#ff8fab 40px 54px,
@@ -330,20 +330,20 @@ html[data-mode="light"] body.festival-on .themechip,html[data-mode="light"] body
 .fest-lampglow{width:150px;height:150px;border-radius:50%;filter:blur(10px);
   background:radial-gradient(circle,rgba(255,236,180,.95) 0%,rgba(255,180,80,.55) 36%,transparent 70%);
   animation:festGlowPulse 3.2s ease-in-out infinite alternate}
-.fest-lampglow.bl{bottom:-46px;left:-40px}.fest-lampglow.br{bottom:-46px;right:-40px;animation-delay:-1.6s}
-/* Diya flame glow overlay near bottom corners */
+.fest-lampglow.tl{top:-46px;left:-40px}.fest-lampglow.tr{top:-46px;right:-40px;animation-delay:-1.6s}
+/* Diya flame glow overlay near top header corners */
 .fest-flameglow{width:120px;height:120px;border-radius:50%;filter:blur(8px);
   background:radial-gradient(circle,rgba(255,248,220,.95) 0%,rgba(255,170,60,.6) 38%,transparent 70%);
   animation:flameGlowFlicker 1.6s ease-in-out infinite alternate}
-.fest-flameglow.bl{bottom:6px;left:14px}.fest-flameglow.br{bottom:6px;right:14px;animation-delay:-.8s}
+.fest-flameglow.tl{top:6px;left:14px}.fest-flameglow.tr{top:6px;right:14px;animation-delay:-.8s}
 @keyframes flameGlowFlicker{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
 /* Holi colour-powder clouds drifting at the edges */
 .fest-colourcloud{width:300px;height:300px;border-radius:50%;filter:blur(34px);opacity:.55;
   animation:colourDrift 13s ease-in-out infinite alternate}
 .fest-colourcloud.pink{top:-110px;left:-110px;background:radial-gradient(circle,rgba(255,77,141,.85),transparent 68%)}
 .fest-colourcloud.blue{top:16%;right:-140px;background:radial-gradient(circle,rgba(62,198,255,.8),transparent 68%);animation-delay:-4s}
-.fest-colourcloud.yellow{bottom:-130px;left:22%;background:radial-gradient(circle,rgba(255,212,59,.8),transparent 68%);animation-delay:-8s}
-.fest-colourcloud.green{bottom:10%;left:-150px;background:radial-gradient(circle,rgba(105,219,124,.75),transparent 68%);animation-delay:-2s}
+.fest-colourcloud.yellow{top:-130px;left:22%;background:radial-gradient(circle,rgba(255,212,59,.8),transparent 68%);animation-delay:-8s}
+.fest-colourcloud.green{top:6%;left:-150px;background:radial-gradient(circle,rgba(105,219,124,.75),transparent 68%);animation-delay:-2s}
 @keyframes colourDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,20px) scale(1.14)}}
 /* Independence / Republic Day: silk tricolour flag waving, top corner */
 .fest-flag{top:-8px;right:-26px;width:clamp(150px,32vw,215px);height:clamp(100px,21vw,143px);
@@ -359,7 +359,7 @@ html[data-mode="light"] body.festival-on .themechip,html[data-mode="light"] body
 @keyframes flagWave{from{transform:rotate(-2.2deg) skewY(-1.6deg)}to{transform:rotate(1.6deg) skewY(2.2deg)}}
 @keyframes flagSheen{from{background-position:110% 0}to{background-position:-30% 0}}
 /* Moving scene elements: fairy-light twinkle, window-glow pulse,
-   firework sparkle bursts, sun glow, crescent glow — edges/sky/bottom,
+   firework sparkle bursts, sun glow, crescent glow — header/top only,
    pointer-events none, centre text clear. */
 .fest-twinkle{position:absolute;border-radius:50%;pointer-events:none;will-change:opacity,transform;
   animation:festTwinkleLight ease-in-out infinite}
@@ -710,8 +710,8 @@ html[data-mode="light"] .cal-nav{background:#fffdf8}
 /* subtle festival: small, soft, corners only */
 .fest-el{opacity:.5;filter:drop-shadow(0 6px 14px rgba(90,60,20,.25))}
 .fest-el.santa{width:clamp(105px,21vw,140px);top:-18px}
-.fest-el.branch-tl,.fest-el.branch-br{width:clamp(92px,19vw,128px)}
-.fest-el.diya-bl,.fest-el.diya-br{width:clamp(98px,20vw,138px)}
+.fest-el.branch-tl,.fest-el.branch-tr{width:clamp(92px,19vw,128px)}
+.fest-el.diya-tl,.fest-el.diya-tr{width:clamp(98px,20vw,138px)}
 .fest-el.lantern-tl,.fest-el.lantern-tr{width:clamp(64px,13vw,92px)}
 #festivalBack,#festivalFront{opacity:.55}
 .hang-compact{opacity:.85}
@@ -1059,7 +1059,7 @@ html[data-mode="dark"] .chip.ok{background:rgba(63,191,154,.25);color:#7fe3c3}
 @media(prefers-reduced-motion:reduce){.life-pills button,.real-tile{transition:none}}
 
 
-/* ===== v5.0.0 Auto Capture + privacy shield + festival intro ===== */
+/* ===== v5.1.0 Auto Capture + stronger privacy shield + header-only festival intro ===== */
 .auto-card{margin-top:12px;background:linear-gradient(150deg,rgba(205,240,226,.65),rgba(255,243,214,.65),rgba(230,222,252,.55));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
 html[data-mode="dark"] .auto-card{background:linear-gradient(150deg,rgba(63,191,154,.16),rgba(233,180,76,.12),rgba(154,126,222,.16))}
 .auto-card h4{font-family:Georgia,serif;font-weight:600;font-size:17px;margin-bottom:6px}
@@ -1073,17 +1073,24 @@ html[data-mode="dark"] .auto-item{background:rgba(255,255,255,.07);color:var(--t
 .auto-paste{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;resize:vertical}
 .conf{height:6px;border-radius:99px;background:rgba(140,115,80,.18);overflow:hidden;margin:6px 0}
 .conf i{display:block;height:100%;background:linear-gradient(90deg,#3fbf9a,#e9b44c);border-radius:99px}
-#privacyShield{position:fixed;inset:0;z-index:85;display:none;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,rgba(250,246,239,.97),rgba(230,222,252,.97));backdrop-filter:blur(18px);color:#5a4632}
-html[data-mode="dark"] #privacyShield{background:linear-gradient(160deg,rgba(35,32,29,.97),rgba(43,36,54,.97));color:#f3ead9}
+#privacyShield{position:fixed;inset:0;z-index:85;display:none;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,#faf6ef,#e6defc);backdrop-filter:blur(22px);color:#5a4632}
+html[data-mode="dark"] #privacyShield{background:linear-gradient(160deg,#23201d,#2b2436);color:#f3ead9}
+/* Stronger web shield: no text/image selection or long-press callout
+   outside form fields (inputs stay fully usable for entry/paste). */
+body{-webkit-touch-callout:none}
+.wrap,.bottomnav,.lock{-webkit-user-select:none;user-select:none}
+.wrap input,.wrap textarea,.wrap select,.lock input{-webkit-user-select:text;user-select:text}
+.wrap img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+.wrap button img,.wrap a img{pointer-events:none}
+@media print{.wrap,.bottomnav,.modal,.toast{display:none!important}
+  #privacyShield{display:grid!important;position:fixed}}
 #privacyShield.on{display:grid}
 #privacyShield .shield-ic{font-size:52px}#privacyShield h2{font-family:Georgia,serif;font-weight:600;margin:8px 0}
 #festivalIntro{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;transition:opacity 1s ease}
 #festivalIntro.on{opacity:1}#festivalIntro.fading{opacity:0}
-.intro-head,.intro-foot{position:absolute;left:0;right:0;height:118px;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;padding:4px 10px}
-.intro-head{top:0;background:linear-gradient(180deg,rgba(255,243,214,.55),transparent)}
-.intro-foot{bottom:0;align-items:flex-end;background:linear-gradient(0deg,rgba(255,243,214,.55),transparent)}
-html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,90,.55),transparent)}
-html[data-mode="dark"] .intro-foot{background:linear-gradient(0deg,rgba(60,45,90,.55),transparent)}
+.intro-head{position:absolute;left:0;right:0;top:0;height:132px;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;padding:4px 10px}
+.intro-head{background:linear-gradient(180deg,rgba(255,243,214,.60),transparent)}
+html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,90,.60),transparent)}
 .intro-emoji{font-size:clamp(30px,8vw,54px);line-height:1;filter:drop-shadow(0 6px 10px rgba(90,60,20,.28));animation:introBob 2.8s ease-in-out infinite alternate}
 .intro-emoji.big{font-size:clamp(44px,12vw,76px)}
 .intro-img{height:clamp(64px,17vw,104px);width:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(90,60,20,.30))}
@@ -1092,13 +1099,13 @@ html[data-mode="dark"] .intro-foot{background:linear-gradient(0deg,rgba(60,45,90
 .intro-flag{width:clamp(86px,24vw,140px);height:clamp(54px,15vw,88px);border-radius:8px;overflow:hidden;box-shadow:0 10px 22px rgba(90,60,20,.28);animation:introWave 2.6s ease-in-out infinite alternate}
 .intro-flag i{display:block;height:33.4%}.intro-flag .saffron{background:#ff9933}.intro-flag .white{background:#fff;display:grid;place-items:center;color:#2a4d9b;font-size:20px}.intro-flag .green{background:#2f9e5f}
 .intro-band{position:absolute;left:0;right:0;height:10px}
-.intro-head .intro-band{bottom:0}.intro-foot .intro-band{top:0}
-.intro-greet{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(255,253,248,.86);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-family:Georgia,serif;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
+.intro-head .intro-band{bottom:0}
+.intro-greet{position:absolute;top:136px;left:50%;transform:translateX(-50%);background:rgba(255,253,248,.86);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-family:Georgia,serif;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
 html[data-mode="dark"] .intro-greet{background:rgba(35,32,29,.86);color:#f3ead9}
-#introSkip{position:absolute;top:168px;right:14px;pointer-events:auto;background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:800;box-shadow:var(--shadow)}
-.intro-progress{position:absolute;top:162px;left:14px;width:110px;height:6px;border-radius:99px;background:rgba(140,115,80,.25);overflow:hidden}
+#introSkip{position:absolute;top:182px;right:14px;pointer-events:auto;background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:800;box-shadow:var(--shadow)}
+.intro-progress{position:absolute;top:176px;left:14px;width:110px;height:6px;border-radius:99px;background:rgba(140,115,80,.25);overflow:hidden}
 .intro-progress i{display:block;height:100%;background:linear-gradient(90deg,#f2765c,#e9b44c,#3fbf9a);transition:width 1s linear}
-.intro-count{position:absolute;top:174px;left:14px;font-size:11px;font-weight:700;color:var(--muted)}
+.intro-count{position:absolute;top:188px;left:14px;font-size:11px;font-weight:700;color:var(--muted)}
 @keyframes introBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
 @keyframes introRoam{from{transform:translateX(-14vw) translateY(2px)}to{transform:translateX(46vw) translateY(-8px)}}
 @keyframes introSwing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -1123,7 +1130,6 @@ body.anim-paused #festivalIntro *{animation-play-state:paused!important}
   <div class="intro-progress"><i id="introBar" style="width:100%"></i></div>
   <div class="intro-count" id="introCount"></div>
   <button type="button" id="introSkip">Skip ✕</button>
-  <div class="intro-foot" id="introFoot"></div>
 </div>
 
 
@@ -1177,23 +1183,23 @@ body.anim-paused #festivalIntro *{animation-play-state:paused!important}
 
         <div class="set-row"><div><b>Auto Capture</b><small id="autoStatus">Notifications → Money, Health &amp; reminders, on-device</small></div>
           <button class="btn ghost small" id="autoToggle" type="button">Auto-add off</button></div>
-        <div class="set-row"><div><b>Privacy shield</b><small>Blur cover when you leave the app. Android app also blocks screenshots.</small></div>
+        <div class="set-row"><div><b>Privacy shield</b><small>Blur cover when you leave, print or press Print Screen. Android app blocks screenshots &amp; recording; web/iPhone cannot.</small></div>
           <button class="btn ghost small" id="shieldToggle" type="button">Shield on</button></div>
         <div class="set-row"><div><b>Auto-lock PIN</b><small>Lock again after idle time (PIN must be set)</small></div>
           <select id="autoLockSel" aria-label="Auto-lock after idle">
             <option value="0">Off</option><option value="1">1 min</option>
             <option value="5">5 min</option><option value="15">15 min</option></select></div>
-        <div class="set-row"><div><b>Festival theme</b><small>Elaborate header + footer for 1 minute on open, then fades</small></div>
+        <div class="set-row"><div><b>Festival theme</b><small>Elaborate header only for 1 minute on open, then fades — no footer theme</small></div>
           <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v5.0.0</span></div>
+          <span class="themechip">Planora v5.1.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.0.0</footer>
+  <footer>Planora v5.1.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2109,7 +2115,7 @@ function lifeAction(act, id){
 
 
 
-/* ===== v5.0.0 Auto Capture centre + privacy + festival intro =====
+/* ===== v5.1.0 Auto Capture centre + privacy + festival intro =====
    Reduce manual entry: notification / health details are captured
    automatically where the platform allows it, important reminders and
    plans stay manual. Everything is parsed and stored ON THIS DEVICE.
@@ -2258,7 +2264,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.0.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.1.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -2359,13 +2365,28 @@ function refreshAutoProfile(){
   const sh=$("#shieldToggle"); if(sh) sh.textContent="Shield "+(autoState.shield?"on":"off");
   const sel=$("#autoLockSel"); if(sel) sel.value=String(autoState.autoLockMin||0);
 }
-/* Privacy: shield cover on hide/blur + optional auto-lock PIN timer.
-   Web pages cannot block screenshots; the Android wrapper sets
-   FLAG_SECURE via PlanoraNative.setSecureScreen(true). */
-let lastActive=Date.now(), shieldTimer=null;
+/* Privacy: shield cover on hide/blur/PrintScreen/print + optional
+   auto-lock PIN timer. Honest limit: web pages and iPhone cannot
+   block screenshots or screen recording — only the Android APK can
+   (FLAG_SECURE via PlanoraNative.setSecureScreen(true)). On web the
+   shield blurs/covers the app the moment focus leaves, Print Screen
+   is pressed, or printing starts, and copy/right-click/long-press
+   selection outside form fields is disabled. */
+let lastActive=Date.now(), shieldTimer=null, shieldFlashTimer=null;
 function showShield(){ if(autoState.shield) $("#privacyShield").classList.add("on"); }
 function hideShield(){ clearTimeout(shieldTimer);
   shieldTimer=setTimeout(()=>$("#privacyShield").classList.remove("on"),450); }
+function flashShield(msg){
+  if(!autoState.shield) return;
+  showShield(); clearTimeout(shieldFlashTimer);
+  shieldFlashTimer=setTimeout(()=>{
+    if(!document.hidden && document.hasFocus()) hideShield(); },1800);
+  if(msg) toast(msg);
+}
+function inFormField(e){
+  const t=e.target;
+  return !!(t && t.closest && t.closest("input,textarea,select,[contenteditable]"));
+}
 function maybeAutoLock(){
   const mins=Number(autoState.autoLockMin)||0;
   if(mins>0 && localStorage.getItem(PIN_KEY) &&
@@ -2391,13 +2412,42 @@ function initPrivacy(){
   });
   window.addEventListener("blur",showShield);
   window.addEventListener("focus",()=>{ lastActive=Date.now(); hideShield(); });
+  window.addEventListener("pagehide",showShield);
+  window.addEventListener("beforeprint",showShield);
+  window.addEventListener("afterprint",hideShield);
+  /* Print Screen / print shortcut: cover immediately. The key itself
+     cannot be cancelled by a web page, so this hides what follows
+     and warns honestly; the Android APK blocks the capture itself. */
+  document.addEventListener("keydown",e=>{
+    if(e.key==="PrintScreen" || ((e.ctrlKey||e.metaKey) && /^[pP]$/.test(e.key))){
+      if(e.key!=="PrintScreen") e.preventDefault();
+      flashShield(nativeBridge()
+        ? "Screenshot blocked in the Android app 🔒"
+        : "Web/iPhone cannot block screenshots — Android app can 🔒");
+    }
+  });
+  document.addEventListener("keyup",e=>{
+    if(e.key==="PrintScreen") flashShield();
+  });
+  /* No right-click / long-press menu or copy outside form fields;
+     inputs, textareas and selects stay fully usable. */
+  document.addEventListener("contextmenu",e=>{
+    if(autoState.shield && !inFormField(e)) e.preventDefault(); });
+  ["copy","cut"].forEach(ev=>document.addEventListener(ev,e=>{
+    if(autoState.shield && !inFormField(e)) e.preventDefault(); }));
+  document.addEventListener("dragstart",e=>{
+    if(autoState.shield && e.target && e.target.tagName==="IMG") e.preventDefault(); });
   ["pointerdown","keydown","touchstart"].forEach(ev=>
     document.addEventListener(ev,()=>{ lastActive=Date.now(); },{passive:true}));
   setInterval(maybeAutoLock,30000);
 }
-/* Festival intro: elaborate header + footer for the first 60 seconds
-   after open / login, then fades to the subtle corner elements.
-   Re-opening or logging in again shows it again. Skip anytime. */
+/* Festival intro: elaborate HEADER ONLY for the first 60 seconds
+   after open / login, then fades to the subtle header elements.
+   No footer festival theme at all (user correction, v5.1.0):
+   key elements that used to sit in the footer (Christmas tree /
+   snowman, Diwali diyas, Pongal cow/pot, Onam boat, tricolour band)
+   now live in the header scene. Re-opening or logging in again
+   shows it again. Skip anytime. */
 let introTimer=null, introTick=null, introShown=false;
 const INTRO_SECONDS=60;
 function introScene(kind){
@@ -2405,24 +2455,15 @@ function introScene(kind){
   const band=(c)=>`<div class="intro-band" style="background:${c}"></div>`;
   const tri=`<div class="intro-flag"><i class="saffron"></i><i class="white">☸</i><i class="green"></i></div>`;
   const scenes={
-    christmas:{head:`<img class="intro-img intro-santa" src="festival/santa.webp" alt="">${E("❄️")}<img class="intro-img intro-swing" src="festival/branch.webp" alt="">`,
-      foot:`${E("🎄","big")}${E("🎁")}${E("⛄","big")}${E("🦌")}${E("🎄")}`},
-    diwali:{head:`${E("🏵️")}${E("🎆","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🎇","big")}${E("🏵️")}`,
-      foot:`<img class="intro-img" src="festival/diya.webp" alt="">${E("🌼")}${E("🪔","big")}${E("🧨")}<img class="intro-img" src="festival/diya.webp" alt="">`},
-    navratri:{head:`${E("🏵️")}${E("💃","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🎆")}${E("🏵️")}`,
-      foot:`${E("🪔","big")}${E("🌼")}${E("🥁","big")}${E("🌺")}${E("🪔")}`},
-    pongal:{head:`${E("🌾","big")}${E("☀️","big")}${E("🎋","big")}${E("🌾")}`,
-      foot:`${E("🐄","big")}${E("🍯","big")}${E("🎋")}${E("🍚","big")}${E("🌼")}`},
-    onam:{head:`${E("🍌","big")}${E("🌼","big")}${E("🪔","big")}${E("🌺")}`,
-      foot:`${E("🌼","big")}${E("🛶","big")}${E("🏵️","big")}${E("🍃")}${E("🌼")}`},
-    ramzan:{head:`<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">${E("🌙","big")}${E("⭐")}<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">`,
-      foot:`${E("🕌","big")}${E("🌙")}${E("🍇")}${E("⭐","big")}${E("🕌")}`},
-    holi:{head:`${E("🎨","big")}${E("🩷","big")}${E("💛","big")}${E("🩵","big")}`,
-      foot:`${E("🌈","big")}${E("🎨")}${E("🪣","big")}${E("🌸")}${E("🎨","big")}`},
-    newyear:{head:`${E("🎆","big")}${E("🎇","big")}${E("🥳","big")}${E("🎆")}`,
-      foot:`${E("🎉","big")}${E("🕛","big")}${E("🎊","big")}${E("✨")}${E("🎉")}`},
-    tricolour:{head:`${tri}${E("🏵️")}${E("🎆")}`,
-      foot:`${band("linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,#2f9e5f 66%)")}${E("🌼")}${E("🕊️","big")}${E("🇮🇳","big")}${E("🌼")}`}
+    christmas:`<img class="intro-img intro-santa" src="festival/santa.webp" alt="">${E("🎄","big")}${E("❄️")}${E("⛄","big")}${E("🎁")}<img class="intro-img intro-swing" src="festival/branch.webp" alt="">`,
+    diwali:`<img class="intro-img" src="festival/diya.webp" alt="">${E("🏵️")}${E("🎆","big")}${E("🪔","big")}${E("🎇","big")}${E("🧨")}<img class="intro-img" src="festival/diya.webp" alt="">`,
+    navratri:`${E("🏵️")}${E("💃","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🪔","big")}${E("🥁","big")}${E("🌺")}${E("🏵️")}`,
+    pongal:`${E("🐄","big")}${E("🌾","big")}${E("☀️","big")}${E("🍯","big")}${E("🎋","big")}${E("🍚","big")}${E("🌼")}`,
+    onam:`${E("🌼","big")}${E("🍌","big")}${E("🪔","big")}${E("🛶","big")}${E("🏵️","big")}${E("🍃")}${E("🌼")}`,
+    ramzan:`<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">${E("🕌","big")}${E("🌙","big")}${E("⭐")}${E("🍇")}<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">`,
+    holi:`${E("🎨","big")}${E("🩷","big")}${E("🌈","big")}${E("💛","big")}${E("🪣","big")}${E("🩵","big")}${E("🌸")}`,
+    newyear:`${E("🎆","big")}${E("🎉","big")}${E("🥳","big")}${E("🕛","big")}${E("🎇","big")}${E("🎊","big")}${E("✨")}`,
+    tricolour:`${tri}${E("🏵️")}${E("🕊️","big")}${E("🇮🇳","big")}${E("🌼")}${band("linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,#2f9e5f 66%)")}`
   };
   return scenes[kind]||scenes.newyear;
 }
@@ -2438,9 +2479,7 @@ function startFestivalIntro(force){
   if(!fest){ if(force) toast("No festival theme right now — it comes 7 days before each festival 🌙"); return; }
   if(introShown && !force) return;
   introShown=true;
-  const scene=introScene(fest.kind);
-  $("#introHead").innerHTML=scene.head;
-  $("#introFoot").innerHTML=scene.foot;
+  $("#introHead").innerHTML=introScene(fest.kind); /* header only */
   $("#introGreet").textContent=(FEST_ICON[fest.kind]||"✨")+" "+fest.greet+
     (fest.inDays===0?" · Today":" · in "+fest.inDays+(fest.inDays===1?" day":" days"));
   const el=$("#festivalIntro");
@@ -3392,31 +3431,31 @@ const FESTIVAL_MEDIA = {
      snowflake crystals + snowfall + fairy bokeh flow at the edges. */
   christmas:{scene:"fairy", particle:"snow", colors:["#ffffff","#e63946","#2fbf71","#f6c453"], count:30,
     back:[{img:"festival/branch.webp", cls:"branch-tl"}],
-    front:[{img:"festival/santa.webp", cls:"santa"},{img:"festival/branch.webp", cls:"branch-br"}]},
-  /* Diya corners with flickering flame glow, marigold corners,
+    front:[{img:"festival/santa.webp", cls:"santa"},{img:"festival/branch.webp", cls:"branch-tr"}]},
+  /* Diya header corners with flickering flame glow, marigold corners,
      rising embers and firework sparkles. */
   diwali:{scene:"fireworks", particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
-    back:[{deco:"fest-marigold tl"},{deco:"fest-marigold tr"},{img:"festival/diya.webp", cls:"diya-bl"}],
-    front:[{img:"festival/diya.webp", cls:"diya-br"},
-           {deco:"fest-flameglow bl"},{deco:"fest-flameglow br"}]},
+    back:[{deco:"fest-marigold tl"},{deco:"fest-marigold tr"},{img:"festival/diya.webp", cls:"diya-tl"}],
+    front:[{img:"festival/diya.webp", cls:"diya-tr"},
+           {deco:"fest-flameglow tl"},{deco:"fest-flameglow tr"}]},
   navratri:{scene:"fireworks", particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
-    back:[{deco:"fest-marigold tl"},{deco:"fest-marigold tr"},{img:"festival/diya.webp", cls:"diya-bl"}],
-    front:[{img:"festival/diya.webp", cls:"diya-br"},
-           {deco:"fest-flameglow bl"},{deco:"fest-flameglow br"}]},
-  /* Kolam along the bottom edge, sugarcane side glow, sun glow,
+    back:[{deco:"fest-marigold tl"},{deco:"fest-marigold tr"},{img:"festival/diya.webp", cls:"diya-tl"}],
+    front:[{img:"festival/diya.webp", cls:"diya-tr"},
+           {deco:"fest-flameglow tl"},{deco:"fest-flameglow tr"}]},
+  /* Kolam along the top header edge, sugarcane side glow, sun glow,
      petal drift. */
   pongal:{scene:"sun", particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], count:24,
     back:[{kolam:"tl"},{deco:"fest-cane left"},{deco:"fest-cane right"}],
-    front:[{kolam:"bottom"},{deco:"fest-marigold tl"}]},
+    front:[{kolam:"top"},{deco:"fest-marigold tl"}]},
   /* Lanterns swing from the top corners, crescent + star twinkle. */
   ramzan:{scene:"crescent", particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], count:24,
     back:[{img:"festival/lantern.webp", cls:"lantern-tl"}],
     front:[{img:"festival/lantern.webp", cls:"lantern-tr"}]},
-  /* Pookalam flower rings on the bottom edge, lamp glow corners,
+  /* Pookalam flower rings on the top header edge, lamp glow corners,
      petal drift. */
   onam:{scene:"fairy", particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], count:24,
     back:[{deco:"fest-marigold tl"}],
-    front:[{deco:"fest-pookalam"},{deco:"fest-lampglow bl"},{deco:"fest-lampglow br"}]},
+    front:[{deco:"fest-pookalam"},{deco:"fest-lampglow tl"},{deco:"fest-lampglow tr"}]},
   /* Colour-powder clouds at the edges + colour petal flow. */
   holi:{scene:"fairy", particle:"petal", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ff922b"], count:28,
     back:[{deco:"fest-colourcloud pink"},{deco:"fest-colourcloud blue"}],
@@ -3450,7 +3489,7 @@ function spawnFestParticles(container, media, count){
     d.style.width=size+"px";
     d.style.height=(media.particle==="confetti"&&!isCrystal?size*1.7:size)+"px";
     d.style.left=edgeLeft().toFixed(1)+"%";
-    if(media.particle==="glint") d.style.top=(Math.random()*88)+"%";
+    if(media.particle==="glint") d.style.top=(Math.random()*26)+"%"; /* header zone only */
     if(isCrystal) d.innerHTML=SNOW_CRYSTAL;
     else if(isBokeh || media.particle==="petal" || media.particle==="confetti"){
       const c=media.colors[i%media.colors.length];
@@ -3485,8 +3524,8 @@ function spawnFestElements(container, elements){
 }
 
 /* Moving scene extras at the edges: twinkling fairy lights along the
-   top, warm glow pulses along the bottom edge, firework
-   sparkle bursts, sun glow, crescent glow. Edges/sky/bottom only. */
+   top, warm glow pulses along the top header edge, firework
+   sparkle bursts, sun glow, crescent glow. Header/top only. */
 function spawnSceneExtras(back, front, media){
   const sky = media.scene;
   if(sky==="fairy" || sky==="fireworks" || sky==="crescent"){
@@ -3527,14 +3566,14 @@ function spawnSceneExtras(back, front, media){
   }
   if(sky==="sun"){ const s=document.createElement("div"); s.className="fest-sun"; back.appendChild(s); }
   if(sky==="crescent"){ const c=document.createElement("div"); c.className="fest-crescent"; back.appendChild(c); }
-  /* Warm glow pulses along the bottom edge */
+  /* Warm glow pulses along the top header edge (header only) */
   for(let i=0;i<7;i++){
     const g=document.createElement("span");
     g.className="fest-glowpulse";
     const s=54+Math.random()*70;
     g.style.width=s+"px"; g.style.height=(s*0.62)+"px";
     g.style.left=(4+Math.random()*88).toFixed(1)+"%";
-    g.style.bottom=(Math.random()*9).toFixed(1)+"%";
+    g.style.top=(Math.random()*9).toFixed(1)+"%";
     g.style.background="radial-gradient(ellipse,rgba(255,196,96,.75) 0%,transparent 70%)";
     g.style.animationDuration=(2.8+Math.random()*2.8).toFixed(1)+"s";
     g.style.animationDelay=(-Math.random()*3).toFixed(1)+"s";
