@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planora — Reminder + Planner</title>
 <meta name="description" content="Planora: premium reminder and planner for birthdays, bills, insurance, trips, buying plans and goals. Your data stays on your device.">
-<meta name="theme-color" id="themeColor" content="#14102e">
+<meta name="theme-color" id="themeColor" content="#faf6ef">
 <script>
 (function(){try{
-  var pref=localStorage.getItem("planora_mode")||"system";
+  var pref=localStorage.getItem("planora_mode")||"light";
   var dark=pref==="dark"||(pref!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.mode=dark?"dark":"light";
   document.documentElement.dataset.modePref=pref;
-}catch(e){document.documentElement.dataset.mode="dark";document.documentElement.dataset.modePref="system";}})();
+}catch(e){document.documentElement.dataset.mode="light";document.documentElement.dataset.modePref="light";}})();
 </script>
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-512.png">
@@ -627,6 +627,169 @@ html[data-mode="light"] .set-row{border-bottom-color:rgba(52,38,110,.10)}
 .add-choices .btn{padding:17px;font-size:16px;border-radius:17px}
 @media(prefers-reduced-motion:reduce){.greet-name .wave{animation:none}}
 
+/* ===== v3.0.0 Elegant realistic premium (approved preview) =====
+   Soft warm cream (Light default) / soft charcoal (Dark), muted sage,
+   terracotta and brown accents, serif greeting, realistic category
+   icon tiles in soft colours, lots of space, soft shadows. No
+   background image, no banner, no over lighting/colouring; festival
+   elements are subtle, small, corner-only. */
+:root{--bg:#23201d;--bg2:#2b2723;--card:#2e2a26;--card2:#36312c;
+  --line:rgba(240,230,215,.13);--text:#f3ede3;--muted:#b8ab98;
+  --gold:#c98a4b;--gold2:#e0aa6e;--mint:#8fae94;--violet:#a08bb5;
+  --pink:#d99aab;--danger:#e08a7a;--radius:22px;
+  --shadow:0 10px 30px rgba(60,45,25,.14);--accent:#a9714b;--sage:#7d927f}
+html[data-mode="light"]{--bg:#faf6ef;--bg2:#f4eee2;--card:#fffdf8;--card2:#ffffff;
+  --line:rgba(110,85,55,.14);--text:#3d3226;--muted:#8a7a66;--gold:#b07a45;
+  --gold2:#96622f;--shadow:0 10px 30px rgba(120,90,50,.12)}
+body{background:linear-gradient(175deg,var(--bg),var(--bg2));color:var(--text)}
+html[data-mode="light"] body{background:linear-gradient(175deg,#fbf7ef,#f5efe1)}
+#themeBg,#themeMotifs,#ambientLights{display:none!important}
+.wrap{max-width:600px;padding:16px 20px 30px}
+header.top.preview-head{padding:6px 0 2px}
+.preview-head .logo{width:40px;height:40px;border-radius:12px;box-shadow:var(--shadow)}
+.wordmark{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:600;color:var(--text)}
+.wordmark .o{color:var(--accent)}
+.wordtag{color:var(--muted)}
+.bellbtn{background:var(--card);border:1px solid var(--line);color:var(--text);box-shadow:var(--shadow);backdrop-filter:none}
+.bellbadge{background:#c96f4a;border-color:var(--bg)}
+.avatarbtn{background:linear-gradient(135deg,#c9a37e,#a9714b);border:2px solid rgba(255,255,255,.7);box-shadow:var(--shadow)}
+.btn{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(169,113,75,.30);border-radius:14px}
+.btn.gold{background:linear-gradient(135deg,#c98a4b,#a9714b);color:#fff;box-shadow:0 8px 20px rgba(169,113,75,.30)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--text)}
+.card,.stat,.stat3,.focus-card,.profile-card,.cal-grid{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:none;border-radius:22px}
+html[data-mode="light"] .card,html[data-mode="light"] .stat3,html[data-mode="light"] .focus-card,
+html[data-mode="light"] .profile-card,html[data-mode="light"] .cal-grid{background:#fffdf8}
+input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px}
+html[data-mode="light"] input,html[data-mode="light"] select,html[data-mode="light"] textarea{background:#fffdf8;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(125,146,127,.18)}
+.sheet{background:var(--bg);border:1px solid var(--line)}
+html[data-mode="light"] .sheet{background:#fbf7ef}
+.modal{background:rgba(50,38,24,.45)}
+.toast{background:var(--card);border:1px solid var(--line);color:var(--text);box-shadow:var(--shadow)}
+html[data-mode="light"] .toast{background:#fffdf8}
+.lock{background:linear-gradient(170deg,var(--bg),var(--bg2))}
+html[data-mode="light"] .lock{background:linear-gradient(170deg,#fbf7ef,#f3ecdc)}
+.chip{background:rgba(169,113,75,.12);color:var(--muted)}
+.chip.hot{background:rgba(201,111,74,.16);color:#c05a33}
+.chip.soon{background:rgba(201,138,75,.16);color:#96622f}
+.chip.ok{background:rgba(125,146,127,.18);color:#5c7a60}
+html[data-mode="dark"] .chip.hot{color:#e8a184}html[data-mode="dark"] .chip.soon{color:#e0aa6e}
+html[data-mode="dark"] .chip.ok{color:#a9c4ac}
+.bar{background:rgba(140,115,80,.16)}
+.bar i{background:linear-gradient(90deg,var(--sage),#a9c4ac)}
+.steps label{background:rgba(140,115,80,.08)}
+.steps input{accent-color:var(--sage)}
+.empty{background:var(--card);border:1.5px dashed var(--line)}
+.ic{overflow:hidden;background:var(--card2);box-shadow:var(--shadow)}
+.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.cat{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+html[data-mode="light"] .cat{background:#fffdf8}
+.cat.on{border-color:var(--accent);color:var(--text);background:rgba(169,113,75,.10)}
+.cat:hover,.cat:focus-visible,.cat:active,.cat.on{box-shadow:var(--shadow);transform:translateY(-1px)}
+.cat::before,.ic.shine::before{display:none}
+.cat:hover .ic,.cat.on .ic{transform:none;box-shadow:var(--shadow);animation:none}
+.ic.shine:hover,.ic.shine:focus-visible{transform:none;box-shadow:var(--shadow)}
+.modeseg{background:var(--card);border:1px solid var(--line)}
+html[data-mode="light"] .modeseg{background:#fffdf8}
+.modeseg button.on{background:var(--accent);color:#fff;box-shadow:none}
+.themechip{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.themechip.fest{border-color:var(--line);color:var(--gold2);box-shadow:none}
+.kindseg{background:var(--card);border:1px solid var(--line)}
+html[data-mode="light"] .kindseg{background:#fffdf8}
+.kindseg button.on{background:var(--accent);color:#fff}
+.bottomnav{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);box-shadow:0 14px 36px rgba(90,65,35,.20)}
+html[data-mode="light"] .bottomnav{background:rgba(255,253,248,.94)}
+.bottomnav button.on{background:rgba(169,113,75,.14);color:var(--accent);box-shadow:none}
+.bottomnav .centre{background:linear-gradient(135deg,#c98a4b,#a9714b);box-shadow:0 12px 26px rgba(169,113,75,.38);border:3px solid var(--bg)}
+.cal-nav{background:var(--card);border:1px solid var(--line);color:var(--text)}
+html[data-mode="light"] .cal-nav{background:#fffdf8}
+.cal-day.today{outline-color:var(--accent)}
+.cal-day.sel{background:var(--accent);color:#fff}
+.profile-ava{background:linear-gradient(135deg,#c9a37e,#a9714b)}
+.set-row{border-bottom-color:var(--line)}
+/* subtle festival: small, soft, corners only */
+.fest-el{opacity:.5;filter:drop-shadow(0 6px 14px rgba(90,60,20,.25))}
+.fest-el.santa{width:clamp(105px,21vw,140px);top:-18px}
+.fest-el.branch-tl,.fest-el.branch-br{width:clamp(92px,19vw,128px)}
+.fest-el.diya-bl,.fest-el.diya-br{width:clamp(98px,20vw,138px)}
+.fest-el.lantern-tl,.fest-el.lantern-tr{width:clamp(64px,13vw,92px)}
+#festivalBack,#festivalFront{opacity:.55}
+.hang-compact{opacity:.85}
+.hang-compact .hang-light .orb{width:22px;height:22px}
+.hang-light.lit .orb{box-shadow:0 0 12px 3px var(--glowsoft),inset -4px -5px 9px rgba(0,0,0,.22),inset 3px 4px 7px rgba(255,255,255,.5)}
+/* home: calm elegant */
+.home-date{font-size:12px;letter-spacing:2.2px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-top:14px}
+.greet-serif{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(38px,10vw,52px);line-height:1.12;color:var(--text);margin:8px 0 6px}
+.greet-serif .nm{border-bottom:3px solid rgba(201,138,75,.55);padding-bottom:2px}
+.calm-line{color:var(--muted);font-size:15px;margin-bottom:6px}
+.greet-note{color:var(--muted)} .greet-note b{color:var(--gold2)}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 10px;box-shadow:var(--shadow);margin:16px 0}
+html[data-mode="light"] .weekstrip{background:#fffdf8}
+.weekday{background:none;color:var(--muted);display:grid;justify-items:center;gap:5px;padding:7px 0;border-radius:14px;font-size:12px;font-weight:600}
+.weekday b{font-size:16px;color:var(--text);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:600}
+.weekday.sel b{background:#8a6a4f;color:#fff}
+.weekday .wdot{width:5px;height:5px;border-radius:50%;background:var(--sage);opacity:0}
+.weekday.has .wdot{opacity:1}
+.quickadd{display:flex;gap:9px;margin:16px 0 4px}
+.quickadd input{flex:1;padding:14px 16px;border-radius:16px;box-shadow:var(--shadow)}
+.quickadd .btn{flex:0 0 auto;padding:0 20px;border-radius:16px}
+.quick-hint{color:var(--muted);font-size:12px;margin:7px 3px 0}
+.calm-row{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:16px 0 4px}
+@media(max-width:480px){.calm-row{grid-template-columns:1fr}}
+.calm-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+html[data-mode="light"] .calm-card{background:#fffdf8}
+.calm-card.water{background:linear-gradient(160deg,#e8f1f6,#dfeaf2);color:#3d4c55}
+html[data-mode="dark"] .calm-card.water{background:linear-gradient(160deg,#2c353b,#26303a);color:#dbe7ee}
+.calm-card h4{font-family:Georgia,serif;font-weight:600;font-size:17px;margin-bottom:12px}
+.moods{display:flex;justify-content:space-between;gap:4px}
+.mood{background:none;display:grid;justify-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:600}
+.mood .face{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(140,115,80,.10);border:2px solid transparent;transition:.15s}
+.mood.on{color:var(--text)} .mood.on .face{border-color:var(--accent);background:rgba(201,138,75,.16);transform:scale(1.07)}
+.water-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.water-add{background:rgba(255,255,255,.75);color:#4a6a80;border-radius:99px;padding:5px 13px;font-weight:800;font-size:12.5px}
+html[data-mode="dark"] .water-add{background:rgba(255,255,255,.14);color:#cfe0ea}
+.water-amt{font-size:13px;opacity:.85;margin:-6px 0 10px}
+.glasses{display:flex;gap:5px;flex-wrap:wrap}
+.glass{background:none;font-size:17px;opacity:.28;filter:grayscale(.7);padding:1px;transition:.15s}
+.glass.full{opacity:1;filter:none;transform:scale(1.08)}
+.sec-head h3{font-family:Georgia,serif;font-weight:600;font-size:21px}
+.sec-head button{color:var(--accent)}
+html[data-mode="light"] .sec-head button{color:var(--accent)}
+.real-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:430px){.real-grid{gap:9px}}
+.real-tile{border:1px solid var(--line);border-radius:20px;padding:0 0 10px;overflow:hidden;display:grid;justify-items:center;gap:2px;text-align:center;color:var(--text);box-shadow:var(--shadow);transition:transform .15s}
+.real-tile:active{transform:scale(.97)}
+.real-tile img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block}
+.real-tile b{font-size:12.5px;margin-top:7px;padding:0 3px;line-height:1.25}
+.real-tile span{font-size:10.5px;color:var(--muted)}
+.allcat{background:var(--card);border:1px solid var(--line);color:var(--text);padding:0 0 9px;overflow:hidden}
+html[data-mode="light"] .allcat{background:#fffdf8}
+.allcat img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block;margin-bottom:7px}
+.allcat small{color:var(--muted)}
+.receipt{background:var(--card);border:1px solid var(--line);border-radius:8px 8px 22px 22px;padding:8px 18px 14px;box-shadow:var(--shadow);position:relative}
+html[data-mode="light"] .receipt{background:#fffdf8}
+.receipt::before{content:"";position:absolute;top:-1px;left:14px;right:14px;border-top:2px dashed rgba(140,115,80,.35)}
+.focus-row{border-bottom:1px dashed rgba(140,115,80,.22)}
+html[data-mode="light"] .focus-row{border-bottom-color:rgba(140,115,80,.22)}
+.focus-check{border-color:rgba(140,115,80,.45);border-radius:50%}
+html[data-mode="light"] .focus-check{border-color:rgba(140,115,80,.45)}
+.focus-check:checked{background:var(--sage);border-color:transparent}
+.pill.high{background:rgba(201,111,74,.16);color:#c05a33}
+.pill.medium{background:rgba(201,138,75,.16);color:#96622f}
+.pill.personal{background:rgba(125,146,127,.18);color:#5c7a60}
+.receipt-foot{text-align:center;color:var(--muted);font-size:12.5px;padding:12px 0 2px}
+.habit-card{display:flex;gap:14px;align-items:center}
+.habit-plant{font-size:42px;flex:0 0 auto;width:72px;height:72px;display:grid;place-items:center;background:rgba(125,146,127,.13);border-radius:20px}
+.habit-main{flex:1;min-width:0}
+.habit-main h4{margin-bottom:4px}
+.habit-main p{color:var(--muted);font-size:12.5px;margin-bottom:10px}
+.habit-chips{display:flex;gap:7px;flex-wrap:wrap}
+.habit-chip{background:var(--card2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:700}
+.habit-chip.on{background:rgba(125,146,127,.20);color:#5c7a60;border-color:rgba(125,146,127,.45)}
+html[data-mode="dark"] .habit-chip.on{color:#a9c4ac}
+footer{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.real-tile,.mood .face,.glass{transition:none}}
+
 </style>
 </head>
 <body>
@@ -685,12 +848,12 @@ html[data-mode="light"] .set-row{border-bottom-color:rgba(52,38,110,.10)}
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v2.2.0</span></div>
+          <span class="themechip">Planora v3.0.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v2.2.0</footer>
+  <footer>Planora v3.0.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -781,6 +944,35 @@ const PLANNER_CATS = [
 
 const catOf = (list,id) => list.find(c => c.id === id) || list[list.length-1];
 
+/* v3.0.0 realistic category icons (relative paths, APK-safe) */
+const CAT_ICON = {
+  "reminders:birthday":"birthday","reminders:anniversary":"anniversary",
+  "reminders:favourite":"favourite","reminders:important":"important",
+  "reminders:bills":"bills","reminders:insurance":"insurance",
+  "reminders:documents":"documents","reminders:medicine":"medicine",
+  "reminders:elder-care":"elder","reminders:medicine-reminder":"medicine",
+  "reminders:buy-medicine":"buy","reminders:vehicle":"vehicle",
+  "reminders:subscription":"subscription","reminders:work":"work",
+  "reminders:custom":"custom",
+  "planner:trip":"trip","planner:places":"route","planner:buy":"buy",
+  "planner:weight":"weight","planner:savings":"savings","planner:home":"home",
+  "planner:project":"work","planner:learning":"learning","planner:route":"route",
+  "planner:event":"event","planner:food":"food","planner:custom":"custom"
+};
+const CAT_TILE_BG = {
+  birthday:"#f9e3e8",anniversary:"#f9e0e4",favourite:"#f7ecd2",important:"#e7e2f2",
+  bills:"#f6e7cf",insurance:"#dcefe9",documents:"#f3e9dc",medicine:"#e6e2f4",
+  "elder-care":"#f9e4dc","medicine-reminder":"#ddeef0","buy-medicine":"#f6e8d8",
+  vehicle:"#dfe6ee",subscription:"#eee1f2",work:"#e0e4f2",custom:"#ece7dd",
+  trip:"#dfeaf4",places:"#f6e3dc",buy:"#f7ecd2",weight:"#e0efe4",savings:"#f7ecd0",
+  home:"#f3e6da",project:"#e0e4f2",learning:"#e9e0ee",route:"#e6e2f2",
+  event:"#f9e3ea",food:"#e6efd9"
+};
+const catIconSrc = (kind,c) => "icons/" + (CAT_ICON[kind+":"+c.id] || "custom") + ".webp";
+const catImg = (kind,c) =>
+  `<img src="${catIconSrc(kind,c)}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+
+
 /* ---------- Helpers ---------- */
 const $ = (s, el=document) => el.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, ch =>
@@ -855,7 +1047,7 @@ function reminderCard(r){
     : "Remind "+r.advance+(Number(r.advance)===1?" day":" days")+" before";
   return `<article class="card ${r.done?"done":""}">
     <div class="row">
-      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="reminders:${esc(r.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
+      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="reminders:${esc(r.category)}" title="Tap for ${esc(c.label)} theme">${catImg("reminders",c)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(r.title)}</h4>
         <div class="meta">${esc(c.label)}${r.person?" · "+esc(r.person):""}<br>
@@ -891,7 +1083,7 @@ function planCard(p){
     <span class="${s.done?"fin":""}">${esc(s.text)}</span></label></li>`).join("");
   return `<article class="card ${p.status==="done"?"done":""}">
     <div class="row">
-      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="planner:${esc(p.category)}" title="Tap for ${esc(c.label)} theme">${svg(c.icon)}</div>
+      <div class="ic shine" tabindex="0" role="button" aria-label="${esc(c.label)} theme" style="background:${c.color};--catglow:${c.glow}" data-theme-cat="planner:${esc(p.category)}" title="Tap for ${esc(c.label)} theme">${catImg("planner",c)}</div>
       <div style="flex:1;min-width:0">
         <h4>${esc(p.title)}</h4>
         <div class="meta">${esc(c.label)}${p.target?" · target "+esc(fmtDate(p.target)):""}
@@ -1007,45 +1199,170 @@ function focusRow(kind,item,t){
     ${focusPill(kind,item,t)}
   </div>`;
 }
+
+/* ===== v3.0.0 calm home: week, mood, water, habits, plain-words add ===== */
+let homeSelDay = todayStr();
+const dayStore = {
+  get(prefix, fallback){
+    try { const v = JSON.parse(localStorage.getItem(prefix + todayStr()));
+      return v == null ? fallback : v; } catch { return fallback; }
+  },
+  set(prefix, value){
+    try { localStorage.setItem(prefix + todayStr(), JSON.stringify(value)); } catch {}
+  }
+};
+const MOODS = [["calm","😌","Calm"],["good","🙂","Good"],["okay","😐","Okay"],
+  ["low","🙁","Low"],["tired","😴","Tired"]];
+const HABITS = [["walk","🚶 Walk 30 min"],["learn","📖 Learn"],["calm","🌿 Calm mind"]];
+function habitStreak(){
+  let streak = 0;
+  for(let i=0;i<60;i++){
+    const ds = addDays(todayStr(), -i);
+    let done = [];
+    try { done = JSON.parse(localStorage.getItem("planora_habits_" + ds)) || []; } catch {}
+    if(done.length) streak++;
+    else if(i > 0) break;
+  }
+  return streak;
+}
+/* Plain-words parser: "Pay bill tomorrow 6pm", "Birthday Amma Jan 5".
+   Basic date / time / category keywords; fallback is today. */
+function parsePlainWords(text, baseStr){
+  const base = baseStr || todayStr();
+  const raw = String(text || "").trim();
+  const low = " " + raw.toLowerCase() + " ";
+  let date = base, time = "", category = "custom", title = raw;
+  const cut = (re) => { title = title.replace(re, " "); };
+  const MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  let m = low.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/);
+  if(!m){
+    const m2 = low.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/);
+    if(m2) m = [m2[0], m2[2], m2[1]];
+  }
+  if(m){
+    const now = new Date(base + "T00:00:00");
+    let d = new Date(now.getFullYear(), MONTHS[m[1]], Number(m[2]));
+    if(toStr(d) < base) d = new Date(now.getFullYear()+1, MONTHS[m[1]], Number(m[2]));
+    date = toStr(d);
+    cut(new RegExp(m[0].trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
+  } else if(/\btomorrow\b/.test(low)){ date = addDays(base,1); cut(/\btomorrow\b/i); }
+  else if(/\bnext week\b/.test(low)){ date = addDays(base,7); cut(/\bnext week\b/i); }
+  else if(/\btoday\b/.test(low)){ cut(/\btoday\b/i); }
+  else {
+    const DAYS = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+    for(let i=0;i<7;i++){
+      if(new RegExp("\\b" + DAYS[i] + "\\b").test(low)){
+        const cur = new Date(base + "T00:00:00").getDay();
+        let diff = (i - cur + 7) % 7; if(diff === 0) diff = 7;
+        date = addDays(base, diff);
+        cut(new RegExp("\\b" + DAYS[i] + "\\b", "i"));
+        break;
+      }
+    }
+  }
+  m = low.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if(m){
+    let h = Number(m[1]) % 12; if(m[3] === "pm") h += 12;
+    time = String(h).padStart(2,"0") + ":" + (m[2] || "00");
+    cut(new RegExp(m[0].trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"));
+  } else if((m = low.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/))){
+    time = String(Number(m[1])).padStart(2,"0") + ":" + m[2];
+    cut(new RegExp(m[0].trim(), "i"));
+  } else if(/\bmorning\b/.test(low)){ time = "09:00"; cut(/\bmorning\b/i); }
+  else if(/\bevening\b/.test(low)){ time = "18:00"; cut(/\bevening\b/i); }
+  else if(/\b(to)?night\b/.test(low)){ time = "20:00"; cut(/\b(to)?night\b/i); }
+  const CAT_WORDS = [
+    ["birthday", /\bbirthday\b/], ["anniversary", /\banniversary\b/],
+    ["bills", /\b(bill|emi|rent|electricity|recharge)\b/],
+    ["insurance", /\binsurance\b/],
+    ["medicine-reminder", /\b(medicine|tablet|pill)\b/],
+    ["vehicle", /\b(car|bike|vehicle|service|petrol)\b/],
+    ["work", /\b(meeting|office|work|call|interview)\b/],
+    ["subscription", /\bsubscription\b/],
+    ["documents", /\b(passport|licence|license|document|aadhaar|pan)\b/],
+    ["elder-care", /\b(amma|appa|elder|doctor|hospital)\b/]
+  ];
+  for(const [cat, re] of CAT_WORDS){ if(re.test(low)){ category = cat; break; } }
+  title = title.replace(/\s+/g, " ").trim().replace(/^[-–—,]+|[-–—,]+$/g, "").trim();
+  if(!title) title = raw;
+  title = title.charAt(0).toUpperCase() + title.slice(1);
+  return { title, date, time, category };
+}
+function quickAddPlain(){
+  const input = $("#quickAdd");
+  if(!input) return;
+  const text = input.value.trim();
+  if(!text){ toast("Type something first, e.g. Pay bill tomorrow 6pm"); return; }
+  const p = parsePlainWords(text);
+  state.reminders.push({ id:uid(), done:false, title:p.title, person:"",
+    category:p.category, date:p.date, time:p.time, advance:1, repeat:"none",
+    priority:"medium", amount:"", notes:"", details:{} });
+  save(); render();
+  const c = catOf(REMINDER_CATS, p.category);
+  toast("Added · " + c.label + " · " + fmtDate(p.date) + (p.time ? " · " + p.time : ""));
+}
+
 function homeCatTile(kind,c,small){
   const list = kind==="reminders" ? state.reminders : state.plans;
   const n = list.filter(x=>x.category===c.id).length;
-  if(small) return `<button type="button" class="allcat" data-home-cat="${kind}:${esc(c.id)}">
-    <span class="ic" style="background:${c.color}">${svg(c.icon)}</span>${esc(c.label)}
+  if(small) return `<button type="button" class="allcat" data-home-cat="${kind}:${esc(c.id)}"
+    style="background:${CAT_TILE_BG[c.id]||"#ece7dd"}">${catImg(kind,c)}${esc(c.label)}
     <small>${n} item${n===1?"":"s"}</small></button>`;
   return n;
 }
 function renderHome(){
-  const t=todayStr(), week=addDays(t,7);
+  const t=todayStr();
+  if(!homeSelDay) homeSelDay = t;
   const active=sortedReminders().filter(r=>!r.done);
   const dueToday=active.filter(r=>r.date<=t);
   const advanceDue=active.filter(r=> addDays(r.date,-Number(r.advance||0))<=t && r.date>=t);
   const fest = activeFestival(appToday());
-  const completed = completedCount();
-  const upcoming = [
-    ...active.filter(r=>r.date>t).map(r=>({date:r.date,title:r.title})),
-    ...state.plans.filter(p=>p.status!=="done"&&p.target&&p.target>t)
-      .map(p=>({date:p.target,title:p.title}))
-  ].sort((a,b)=>a.date.localeCompare(b.date));
-  const comingCount = upcoming.filter(u=>u.date<=week).length;
-  const duePct = (dueToday.length+completed)
-    ? Math.round(completed/(dueToday.length+completed)*100) : 0;
   const badge = $("#bellBadge");
   if(badge){ badge.hidden = dueToday.length===0; badge.textContent = dueToday.length; }
 
-  const tiles = [
-    ["reminders","birthday","Birthday","cake","pink","items"],
-    ["reminders","bills","Bills","wallet","gold","items"],
-    ["planner","trip","Trip","plane","blue","items"],
-    ["planner","weight","Weight","heart","green","logs"]
-  ].map(([kind,id,label,icon,cls,unit])=>{
-    const n=(kind==="reminders"?state.reminders:state.plans)
-      .filter(x=>x.category===id).length;
-    return `<button type="button" class="tile ${cls}" data-home-cat="${kind}:${id}"
-      aria-label="${label}, ${n} ${unit}">${svg(icon)}<b>${label}</b>
-      <span>${n} ${unit}</span></button>`;
+  /* week strip: Sunday..Saturday of this week, selectable */
+  const dow = new Date(t+"T00:00:00").getDay();
+  const weekStart = addDays(t,-dow);
+  const weekStrip = [0,1,2,3,4,5,6].map(i=>{
+    const ds = addDays(weekStart,i), d = new Date(ds+"T00:00:00");
+    const has = state.reminders.some(r=>r.date===ds) || state.plans.some(p=>p.target===ds);
+    return `<button type="button" class="weekday ${ds===homeSelDay?"sel":""} ${has?"has":""}"
+      data-act="week-day" data-id="${ds}" aria-label="${esc(fullDateLabel(ds))}">
+      <span>${"SMTWTFS"[i]}</span><b>${d.getDate()}</b><span class="wdot"></span></button>`;
   }).join("");
 
+  /* mood + water (persisted per day, device only) */
+  const mood = dayStore.get("planora_mood_", "");
+  const moodHtml = MOODS.map(([id,face,label])=>
+    `<button type="button" class="mood ${mood===id?"on":""}" data-act="mood" data-id="${id}"
+      aria-pressed="${mood===id}"><span class="face">${face}</span>${label}</button>`).join("");
+  const glasses = Math.max(0, Math.min(10, Number(dayStore.get("planora_water_", 0)) || 0));
+  const waterHtml = [1,2,3,4,5,6,7,8,9,10].map(i=>
+    `<button type="button" class="glass ${i<=glasses?"full":""}" data-act="water-glass" data-id="${i}"
+      aria-label="Set water to ${i} glasses">💧</button>`).join("");
+
+  /* habits mini card: plant grows with today's completed habits */
+  const habitsDone = dayStore.get("planora_habits_", []);
+  const plant = ["🌱","🌿","🪴","🌳"][Math.min(3, habitsDone.length)];
+  const streak = habitStreak();
+  const habitHtml = HABITS.map(([id,label])=>
+    `<button type="button" class="habit-chip ${habitsDone.includes(id)?"on":""}"
+      data-act="habit" data-id="${id}" aria-pressed="${habitsDone.includes(id)}">${label}</button>`).join("");
+
+  /* realistic category tiles: first 8, See all expands all 27 */
+  const homeTiles = [
+    ["reminders","birthday"],["reminders","bills"],["planner","trip"],["planner","weight"],
+    ["reminders","medicine"],["reminders","insurance"],["planner","savings"],["reminders","vehicle"],
+    ["reminders","work"],["planner","learning"],["reminders","elder-care"],["planner","home"]
+  ].map(([kind,id])=>{
+    const c = catOf(kind==="reminders"?REMINDER_CATS:PLANNER_CATS, id);
+    const n = (kind==="reminders"?state.reminders:state.plans).filter(x=>x.category===id).length;
+    const label = id==="trip" ? "Travel" : id==="weight" ? "Health" :
+      id==="vehicle" ? "Car" : id==="elder-care" ? "Family" : c.label.replace(" / Health","");
+    return `<button type="button" class="real-tile" data-home-cat="${kind}:${id}"
+      style="background:${CAT_TILE_BG[id]||"#ece7dd"}" aria-label="${esc(c.label)}, ${n} items">
+      ${catImg(kind,c)}<b>${esc(label)}</b><span>${n} item${n===1?"":"s"}</span></button>`;
+  }).join("");
   const allCats = homeAllCats ? `<div class="allcats">
       <h4>REMINDER CATEGORIES</h4><div class="allcat-grid">
       ${REMINDER_CATS.map(c=>homeCatTile("reminders",c,true)).join("")}</div>
@@ -1053,50 +1370,58 @@ function renderHome(){
       ${PLANNER_CATS.map(c=>homeCatTile("planner",c,true)).join("")}</div>
     </div>` : "";
 
+  /* receipt list for the selected day (today by default) */
+  const sel = homeSelDay;
   const focusItems = [
-    ...dueToday.map(r=>({kind:"reminders",item:r,sort:r.date})),
-    ...state.plans.filter(p=>p.status!=="done"&&p.target&&p.target<=t)
-      .map(p=>({kind:"planner",item:p,sort:p.target})),
-    ...state.reminders.filter(r=>r.done&&r.date===t)
-      .map(r=>({kind:"reminders",item:r,sort:"9999"})),
-    ...state.plans.filter(p=>p.status==="done"&&p.target===t)
-      .map(p=>({kind:"planner",item:p,sort:"9999"}))
-  ].sort((a,b)=>a.sort.localeCompare(b.sort)).slice(0,6);
+    ...sortedReminders().filter(r=>r.date===sel || (!r.done && sel===t && r.date<t))
+      .map(r=>({kind:"reminders",item:r,sort:(r.done?"9":"0")+r.date})),
+    ...state.plans.filter(p=>p.target===sel || (p.status!=="done" && sel===t && p.target && p.target<t))
+      .map(p=>({kind:"planner",item:p,sort:(p.status==="done"?"9":"0")+(p.target||"")}))
+  ].sort((a,b)=>a.sort.localeCompare(b.sort)).slice(0,8);
+  const remaining = focusItems.filter(f=>
+    f.kind==="reminders" ? !f.item.done : f.item.status!=="done").length;
+  const selLabel = sel===t ? "Today's Plan" :
+    new Date(sel+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long"}) + "'s Plan";
 
   $("#view-home").innerHTML = `
-    <div class="greet-block">
-      <div class="greet-small">${greetingWord()}</div>
-      <h2 class="greet-name">Srinath <span class="wave" aria-hidden="true">👋</span></h2>
-      <span class="date-pill">${svg("cal")}${esc(fullDateLabel(appToday()))}
-        ${fest?`<span aria-hidden="true">${FEST_ICON[fest.kind]||"✨"}</span>`:""}
-        <span class="chev" aria-hidden="true">›</span></span>
-      ${fest?`<div class="greet-note"><b>${esc(fest.greet)}</b> · ${fest.inDays===0?"Today":"in "+fest.inDays+(fest.inDays===1?" day":" days")}${advanceDue.length?` · <b>${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now</b>`:""}</div>`
-        : advanceDue.length?`<div class="greet-note"><b>${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now.</b></div>`:""}
-    </div>
+    <div class="home-date">${esc(fullDateLabel(appToday()))}${fest?` · ${esc(fest.greet)}`:""}</div>
+    <h2 class="greet-serif">${greetingWord()}<br><span class="nm">Srinath</span></h2>
+    <p class="calm-line">Here's your calm plan for today.</p>
+    ${advanceDue.length?`<div class="greet-note"><b>${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now.</b></div>`:""}
     ${fest?`<div class="hang-compact">${hangingLightsHtml(fest)}</div>`:""}
-    <div class="stats3">
-      <div class="stat3"><div class="shead"><span class="sic blue">${svg("cal")}</span>Due today</div>
-        <div class="big">${dueToday.length}</div><div class="sub">tasks</div>
-        <div class="bar blue"><i style="width:${duePct}%"></i></div>
-        <div class="foot"><span>${dueToday.length} left</span><span>›</span></div></div>
-      <div class="stat3"><div class="shead"><span class="sic green">${svg("check")}</span>Completed</div>
-        <div class="big">${completed}</div><div class="sub">tasks done</div>
-        <div class="bar green"><i style="width:${completed?100:0}%"></i></div>
-        <div class="foot"><span>${completed?"Great job!":"Start today"}</span><span>›</span></div></div>
-      <div class="stat3"><div class="shead"><span class="sic violet">${svg("cal")}</span>Coming up</div>
-        <div class="big">${comingCount}</div><div class="sub">up next</div>
-        <div class="dots" aria-hidden="true"><i style="background:#f472b6"></i><i style="background:#60a5fa"></i><i style="background:#a78bfa"></i></div>
-        <div class="foot"><span class="nextname">${upcoming.length?"Next: "+esc(upcoming[0].title):"Nothing scheduled"}</span><span>›</span></div></div>
+    <div class="weekstrip" role="group" aria-label="This week">${weekStrip}</div>
+    <div class="quickadd">
+      <input id="quickAdd" type="text" placeholder="Type in plain words… Pay bill tomorrow 6pm"
+        aria-label="Quick add in plain words" autocomplete="off">
+      <button type="button" class="btn" data-act="quick-add">Add</button>
+    </div>
+    <p class="quick-hint">Plain words work: “Birthday Amma Jan 5”, “Medicine tonight”, “Meeting friday 10am”.</p>
+    <div class="calm-row">
+      <div class="calm-card"><h4>How are you feeling?</h4><div class="moods">${moodHtml}</div></div>
+      <div class="calm-card water">
+        <div class="water-head"><h4>Water</h4>
+          <button type="button" class="water-add" data-act="water-add">+ Add</button></div>
+        <div class="water-amt">${(glasses*0.25).toFixed(glasses%2?2:1).replace(/0$/,"")} L of 2.5 L · ${glasses} of 10 glasses</div>
+        <div class="glasses">${waterHtml}</div>
+      </div>
+    </div>
+    <div class="calm-card habit-card" style="margin-top:12px">
+      <div class="habit-plant" aria-hidden="true">${plant}</div>
+      <div class="habit-main"><h4>Habits grow</h4>
+        <p>${habitsDone.length} of ${HABITS.length} today${streak?` · ${streak}-day streak`:""} — small steps, every day.</p>
+        <div class="habit-chips">${habitHtml}</div>
+      </div>
     </div>
     <div class="sec-head"><h3>Categories</h3>
       <button type="button" data-act="see-all-cats">${homeAllCats?"Show less":"See all"} <span aria-hidden="true">→</span></button></div>
-    <div class="tiles4">${tiles}</div>
+    <div class="real-grid">${homeTiles}</div>
     ${allCats}
-    <div class="sec-head"><h3>Today's Focus</h3>
-      <button type="button" data-act="view-all">View all <span aria-hidden="true">→</span></button></div>
-    <div class="focus-card">${focusItems.length
+    <div class="sec-head"><h3>${esc(selLabel)}</h3>
+      <button type="button" data-act="view-all">${focusItems.length} task${focusItems.length===1?"":"s"} <span aria-hidden="true">→</span></button></div>
+    <div class="receipt">${focusItems.length
       ? focusItems.map(f=>focusRow(f.kind,f.item,t)).join("")
-      : `<div class="focus-empty">Nothing due today 🌙<br>Tap the <b>+</b> button to add a reminder or plan.</div>`}
+      : `<div class="focus-empty">Nothing planned ${sel===t?"today": "this day"} 🌙<br>Type above in plain words, or tap <b>+</b>.</div>`}
+      <div class="receipt-foot">🌿 Have a mindful day · ${remaining} of ${focusItems.length} remaining</div>
     </div>`;
 }
 
@@ -1363,7 +1688,7 @@ function detailChips(kind,item){
 function catGrid(cats,selected,kind){
   return `<div class="catgrid" id="catGrid" data-kind="${kind||""}">${cats.map(c=>`
     <button type="button" class="cat ${c.id===selected?"on":""}" data-cat="${esc(c.id)}" style="--catglow:${c.glow}">
-      <span class="ic" style="background:${c.color}">${svg(c.icon)}</span>${esc(c.label)}
+      <span class="ic" style="background:${CAT_TILE_BG[c.id]||"#ece7dd"}">${catImg(kind||"reminders",c)}</span>${esc(c.label)}
     </button>`).join("")}</div>`;
 }
 function openSheet(html){ $("#sheet").innerHTML=html; $("#modal").classList.add("on"); }
@@ -1591,6 +1916,20 @@ document.addEventListener("click",e=>{
   if(act==="add-r") reminderForm(null);
   else if(act==="add-p") planForm(null);
   else if(act==="see-all-cats"){ homeAllCats=!homeAllCats; renderHome(); }
+  else if(act==="week-day"){ homeSelDay=id; renderHome(); }
+  else if(act==="mood"){ dayStore.set("planora_mood_", id); renderHome();
+    toast("Mood saved 🌿"); }
+  else if(act==="water-add"){
+    const g=Math.min(10,(Number(dayStore.get("planora_water_",0))||0)+1);
+    dayStore.set("planora_water_", g); renderHome();
+    toast(g>=10 ? "Water goal complete 💧" : "Water · "+g+" of 10 glasses"); }
+  else if(act==="water-glass"){ dayStore.set("planora_water_", Number(id)); renderHome(); }
+  else if(act==="habit"){
+    const done=dayStore.get("planora_habits_",[]);
+    const next=done.includes(id) ? done.filter(x=>x!==id) : [...done,id];
+    dayStore.set("planora_habits_", next); renderHome();
+    if(next.length>done.length) toast("Habit done 🌱 "+next.length+" of "+HABITS.length); }
+  else if(act==="quick-add") quickAddPlain();
   else if(act==="view-all") goView("reminders");
   else if(act==="switch-kind") goView(id);
   else if(act==="cal-day"){ calSelected=id; renderCalendar(); }
@@ -1623,6 +1962,9 @@ document.addEventListener("click",e=>{
   }
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && e.target && e.target.id==="quickAdd"){
+    e.preventDefault(); quickAddPlain(); return;
+  }
   const tc=e.target.closest&&e.target.closest("[data-theme-cat]");
   if(tc&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tc.click(); }
 });
@@ -2072,14 +2414,14 @@ const MODE_ICONS={
 const systemDarkMq = window.matchMedia("(prefers-color-scheme: dark)");
 function modePref(){
   const v=localStorage.getItem(MODE_KEY);
-  return (v==="light"||v==="dark"||v==="system") ? v : "system";
+  return (v==="light"||v==="dark"||v==="system") ? v : "light";
 }
 function applyMode(){
   const pref=modePref();
   const dark = pref==="dark" || (pref==="system" && systemDarkMq.matches);
   document.documentElement.dataset.mode = dark ? "dark" : "light";
   document.documentElement.dataset.modePref = pref;
-  const tc=$("#themeColor"); if(tc) tc.setAttribute("content", dark ? "#14102e" : "#f4f1ff");
+  const tc=$("#themeColor"); if(tc) tc.setAttribute("content", dark ? "#23201d" : "#faf6ef");
   document.querySelectorAll("#modeSeg button").forEach(b=>{
     const on=b.dataset.modePref===pref;
     b.classList.toggle("on",on);
