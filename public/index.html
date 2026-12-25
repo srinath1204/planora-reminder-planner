@@ -248,6 +248,161 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
   50%{transform:translateY(-14px) scale(1.1);opacity:var(--op,.85)}}
 @keyframes festConfetti{0%{transform:translate3d(0,-4vh,0) rotate(0deg);opacity:0}
   12%{opacity:var(--op,.8)}100%{transform:translate3d(2.4vw,112vh,0) rotate(480deg);opacity:0}}
+
+/* ===== v1.9.0 HD realistic festival VILLAGE themes, moving elements =====
+   Village photo fixed behind everything (houses at bottom), slow Ken Burns
+   drift, scrim stronger top/middle and lighter at bottom so the village
+   shows; glass surfaces keep every word/category readable. No banner box,
+   no toy/cartoon art; animated elements flow over the scene at edges. */
+#festivalVillage{position:fixed;inset:-4%;z-index:-5;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s ease}
+#festivalVillage.on{opacity:1}
+#festivalVillage img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block;
+  animation:villageDrift 42s ease-in-out infinite alternate;will-change:transform}
+#festivalVillage.gradient{inset:0;background-size:220% 220%;animation:villageGlow 18s ease-in-out infinite alternate}
+@keyframes villageDrift{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.11) translate(-1.2%,-1.6%)}}
+@keyframes villageGlow{0%{background-position:0% 20%}50%{background-position:70% 60%}100%{background-position:100% 10%}}
+#festivalScrim{position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:0;transition:opacity 1s ease;
+  background:linear-gradient(180deg,rgba(10,7,32,.72) 0%,rgba(10,7,32,.58) 34%,rgba(10,7,32,.42) 62%,rgba(10,7,32,.16) 100%)}
+#festivalScrim.on{opacity:1}
+html[data-mode="light"] #festivalScrim{background:linear-gradient(180deg,rgba(246,243,255,.82) 0%,rgba(246,243,255,.68) 34%,rgba(246,243,255,.46) 64%,rgba(246,243,255,.18) 100%)}
+/* Category tint becomes translucent over the village so both show */
+body.festival-on #themeBg{opacity:.32}
+html[data-mode="light"] body.festival-on #themeBg{opacity:.24}
+body.festival-on #ambientLights{opacity:.5}
+html[data-mode="light"] body.festival-on #ambientLights{opacity:.3}
+/* Glass readability over the scene, both modes */
+body.festival-on .card,body.festival-on .stat,body.festival-on .hero,
+body.festival-on nav.tabs,body.festival-on .cat,body.festival-on .empty{
+  background:rgba(17,12,44,.78);backdrop-filter:blur(16px) saturate(1.25);
+  border-color:rgba(255,255,255,.22);box-shadow:0 16px 38px rgba(0,0,0,.42)}
+body.festival-on .hero{background:linear-gradient(135deg,rgba(38,24,92,.82),rgba(10,52,48,.74))}
+body.festival-on .cat.on{background:rgba(92,62,10,.82)}
+body.festival-on input,body.festival-on select,body.festival-on textarea{background:rgba(10,7,32,.72)}
+body.festival-on header.top h1,body.festival-on h3.sec,body.festival-on footer,
+body.festival-on .tag{text-shadow:0 2px 14px rgba(0,0,0,.75),0 1px 3px rgba(0,0,0,.8)}
+body.festival-on .themechip,body.festival-on .modeseg{background:rgba(10,7,32,.66);backdrop-filter:blur(12px)}
+html[data-mode="light"] body.festival-on .card,html[data-mode="light"] body.festival-on .stat,
+html[data-mode="light"] body.festival-on .hero,html[data-mode="light"] body.festival-on nav.tabs,
+html[data-mode="light"] body.festival-on .cat,html[data-mode="light"] body.festival-on .empty{
+  background:rgba(255,255,255,.88);border-color:rgba(52,38,110,.2);
+  box-shadow:0 16px 38px rgba(52,38,110,.24)}
+html[data-mode="light"] body.festival-on .hero{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(233,255,246,.86))}
+html[data-mode="light"] body.festival-on .cat.on{background:rgba(255,240,205,.92)}
+html[data-mode="light"] body.festival-on input,html[data-mode="light"] body.festival-on select,
+html[data-mode="light"] body.festival-on textarea{background:rgba(255,255,255,.94)}
+html[data-mode="light"] body.festival-on header.top h1,html[data-mode="light"] body.festival-on h3.sec,
+html[data-mode="light"] body.festival-on footer,html[data-mode="light"] body.festival-on .tag{
+  text-shadow:0 1px 10px rgba(255,255,255,.9),0 1px 3px rgba(255,255,255,.95)}
+html[data-mode="light"] body.festival-on .themechip,html[data-mode="light"] body.festival-on .modeseg{background:rgba(255,255,255,.86)}
+/* Moving scene elements: fairy-light twinkle, window-glow pulse,
+   firework sparkle bursts, sun glow, crescent glow — edges/sky/bottom,
+   pointer-events none, centre text clear. */
+.fest-twinkle{position:absolute;border-radius:50%;pointer-events:none;will-change:opacity,transform;
+  animation:festTwinkleLight ease-in-out infinite}
+@keyframes festTwinkleLight{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+.fest-glowpulse{position:absolute;border-radius:50%;pointer-events:none;filter:blur(18px);
+  will-change:opacity,transform;animation:festGlowPulse ease-in-out infinite alternate}
+@keyframes festGlowPulse{from{opacity:.35;transform:scale(.92)}to{opacity:.85;transform:scale(1.12)}}
+.fest-burst{position:absolute;pointer-events:none;will-change:transform,opacity;
+  animation:festBurst ease-out infinite}
+.fest-burst i{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;
+  background:var(--bc,#ffd98a);box-shadow:0 0 7px var(--bc,#ffd98a)}
+@keyframes festBurst{0%{transform:scale(.15);opacity:0}18%{opacity:1}55%{opacity:.75}
+  100%{transform:scale(1.5);opacity:0}}
+.fest-sun{position:absolute;top:-90px;right:-70px;width:280px;height:280px;border-radius:50%;
+  pointer-events:none;filter:blur(6px);
+  background:radial-gradient(circle,rgba(255,236,170,.95) 0%,rgba(255,190,80,.55) 34%,rgba(255,150,60,.18) 58%,transparent 72%);
+  animation:festGlowPulse 5s ease-in-out infinite alternate}
+.fest-crescent{position:absolute;top:26px;right:7%;width:64px;height:64px;border-radius:50%;
+  pointer-events:none;box-shadow:16px 6px 0 0 rgba(255,238,190,.95);
+  filter:drop-shadow(0 0 16px rgba(255,225,150,.75));transform:rotate(-18deg);
+  animation:festGlowPulse 6s ease-in-out infinite alternate}
+body.anim-paused #festivalVillage img,body.anim-paused #festivalVillage.gradient{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  #festivalVillage img,#festivalVillage.gradient{animation:none!important}
+}
+
+/* ===== v2.0.0 Cozy tiny festival village home (reel style) =====
+   Only while a festival is active: greeting hero over the village sky,
+   a row of 7 hanging themed lights (ornaments / diyas / lanterns /
+   sun-petal lights) that light up with completed reminders + plans and
+   can be tapped to toggle with a sparkle, cozy glass stat cards, and
+   the village houses glowing along the bottom. No banner box, no toy
+   art, text/categories never covered. */
+.hero.fest-hero{position:relative;overflow:hidden;padding:0 22px 22px;
+  background:linear-gradient(180deg,rgba(14,10,44,.42),rgba(14,10,44,.62) 58%,rgba(20,12,40,.78));
+  backdrop-filter:blur(10px) saturate(1.3);border-color:rgba(255,255,255,.26)}
+html[data-mode="light"] .hero.fest-hero{
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,.74) 58%,rgba(255,250,238,.88))}
+.hero.fest-hero h2{font-size:clamp(24px,5.4vw,34px);line-height:1.15;margin-bottom:4px;
+  text-shadow:0 2px 16px rgba(0,0,0,.65)}
+html[data-mode="light"] .hero.fest-hero h2{text-shadow:0 1px 12px rgba(255,255,255,.95)}
+.hero.fest-hero .fest-date{color:var(--gold2);font-weight:700;font-size:14px;letter-spacing:.2px}
+html[data-mode="light"] .hero.fest-hero .fest-date{color:#8a5200}
+.hero.fest-hero p{margin-top:8px}
+.fest-chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 14px;
+  border-radius:999px;border:1px solid var(--gold);color:var(--gold2);font-weight:800;font-size:13px;
+  background:rgba(10,7,32,.55);box-shadow:0 0 20px rgba(246,196,83,.4);backdrop-filter:blur(8px)}
+html[data-mode="light"] .fest-chip{background:rgba(255,248,228,.9);color:#8a5200}
+/* Hanging lights row */
+.hang-lights{display:flex;justify-content:space-between;align-items:flex-start;
+  margin:0 -6px 2px;padding:0 2px;min-height:118px}
+.hang-light{position:relative;background:transparent;border:0;cursor:pointer;flex:1;
+  display:flex;flex-direction:column;align-items:center;padding:0 1px 4px;
+  transform-origin:50% 0;animation:hangSway ease-in-out infinite alternate;
+  -webkit-tap-highlight-color:transparent}
+.hang-light:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:14px}
+.hang-light .string{display:block;width:1.5px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.65))}
+html[data-mode="light"] .hang-light .string{background:linear-gradient(180deg,rgba(52,38,110,.08),rgba(52,38,110,.5))}
+.hang-light .cap{width:12px;height:8px;border-radius:3px 3px 1px 1px;margin-top:-1px;
+  background:linear-gradient(180deg,#ffe9a8,#c98a1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.hang-light .orb{position:relative;width:clamp(34px,8.6vw,46px);height:clamp(34px,8.6vw,46px);
+  border-radius:50%;margin-top:-1px;transition:filter .45s ease,opacity .45s ease,transform .45s ease;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0%,var(--c) 42%,rgba(0,0,0,.42) 105%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 4px 6px 10px rgba(255,255,255,.35)}
+.hang-light .orb::after{content:"";position:absolute;left:16%;top:10%;width:34%;height:22%;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),transparent 72%);
+  transform:rotate(-24deg)}
+/* Themed shapes: diya flame, lantern body, sun/petal disc */
+.hang-lights[data-kind="diwali"] .orb,.hang-lights[data-kind="navratri"] .orb{
+  border-radius:50% 50% 46% 46%/62% 62% 38% 38%}
+.hang-lights[data-kind="ramzan"] .orb{border-radius:38% 38% 42% 42%/30% 30% 46% 46%}
+.hang-lights[data-kind="pongal"] .orb,.hang-lights[data-kind="onam"] .orb{
+  border-radius:82% 8% 82% 8%}
+.hang-light .flame{position:absolute;left:50%;top:16%;width:34%;height:52%;pointer-events:none;
+  transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;opacity:0;
+  background:radial-gradient(circle at 50% 78%,#fff8dc 0%,#ffd98a 42%,rgba(255,140,40,.0) 78%);
+  transition:opacity .45s ease}
+.hang-lights[data-kind="diwali"] .flame,.hang-lights[data-kind="navratri"] .flame,
+.hang-lights[data-kind="ramzan"] .flame,.hang-lights[data-kind="pongal"] .flame{display:block}
+.hang-light:not(.lit) .orb{filter:grayscale(.55) brightness(.62);opacity:.5}
+.hang-light.lit .orb{filter:brightness(1.22) saturate(1.25);opacity:1;transform:scale(1.05);
+  box-shadow:0 0 26px 7px var(--glow),0 0 54px 16px var(--glowsoft),
+    inset -6px -8px 14px rgba(0,0,0,.28),inset 4px 6px 10px rgba(255,255,255,.5)}
+.hang-light.lit .flame{opacity:1;animation:flameFlicker 1.15s ease-in-out infinite alternate}
+@keyframes hangSway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+@keyframes flameFlicker{from{transform:translateX(-52%) scale(.92)}to{transform:translateX(-48%) scale(1.08)}}
+.hang-light .spark{position:absolute;left:50%;top:58%;width:5px;height:5px;border-radius:50%;
+  pointer-events:none;background:radial-gradient(circle,#fff 0%,var(--c) 60%,transparent 78%);
+  box-shadow:0 0 9px var(--glow);animation:sparkFly .85s ease-out forwards}
+@keyframes sparkFly{0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+.lights-hint{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:var(--muted);font-size:12.5px;font-weight:700;margin:2px 2px 0}
+.lights-hint .lit-count{color:var(--gold2)}
+html[data-mode="light"] .lights-hint .lit-count{color:#8a5200}
+/* Cozy glass stat cards in festival mode */
+body.festival-on .stat{border-radius:22px;text-align:left;position:relative;overflow:hidden}
+body.festival-on .stat::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(220px 90px at 18% -20%,rgba(255,214,140,.34),transparent 65%)}
+body.festival-on .stat b{font-size:31px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+html[data-mode="light"] body.festival-on .stat b{text-shadow:none}
+body.anim-paused .hang-light,body.anim-paused .hang-light .flame{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .hang-light,.hang-light .flame,.hang-light .spark{animation:none!important}
+  .hang-light .orb{transition:none}
+}
+
 .themebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 14px}
 .themechip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.34);border:1px solid var(--line);font-size:12.5px;font-weight:700;backdrop-filter:blur(8px)}
 .themechip.fest{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 18px rgba(246,196,83,.35)}
@@ -266,7 +421,7 @@ html[data-mode="light"] .fest-el{filter:drop-shadow(0 8px 18px rgba(70,40,0,.35)
 @keyframes haloPulse{0%,100%{box-shadow:0 0 13px 2px var(--catglow,var(--gold))}50%{box-shadow:0 0 26px 7px var(--catglow,var(--gold))}}
 .toolbar select:focus{border-color:var(--ambient);box-shadow:0 0 16px 1px var(--ambient)}
 .empty{background:linear-gradient(150deg,rgba(139,108,255,.12),rgba(79,227,177,.08))}
-body.anim-paused #festivalBack *,body.anim-paused #festivalFront *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
+body.anim-paused #festivalBack *,body.anim-paused #festivalFront *,body.anim-paused #festivalVillage *,body.anim-paused #themeMotifs *,body.anim-paused #ambientLights i{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   #festivalBack *,#festivalFront *,#themeMotifs *,#ambientLights i{animation:none!important}
   .cat,.cat .ic,.ic.shine{transition:none}
@@ -277,6 +432,8 @@ body.anim-paused #festivalBack *,body.anim-paused #festivalFront *,body.anim-pau
 </style>
 </head>
 <body>
+<div id="festivalVillage" aria-hidden="true"></div>
+<div id="festivalScrim" aria-hidden="true"></div>
 <div id="themeBg" aria-hidden="true"></div>
 <div id="themeMotifs" aria-hidden="true"></div>
 <div id="ambientLights" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -327,7 +484,7 @@ body.anim-paused #festivalBack *,body.anim-paused #festivalFront *,body.anim-pau
   <section class="view" id="view-reminders"></section>
   <section class="view" id="view-planner"></section>
 
-  <footer>Planora v1.8.0</footer>
+  <footer>Planora v2.0.0</footer>
 </div>
 
 <button class="fab" id="fab" type="button" aria-label="Add new">+</button>
@@ -543,6 +700,93 @@ const emptyBox = (msg) => `<div class="empty">${msg}</div>`;
 const sortedReminders = () =>
   [...state.reminders].sort((a,b)=> (a.done-b.done) || a.date.localeCompare(b.date));
 
+
+/* ===== v2.0.0 Cozy tiny festival village home =====
+   Reel style: time greeting + full date over the village sky, a row of
+   7 hanging themed lights that light up with completed reminders +
+   plans (tap to toggle, remembered on this device), cozy glass cards,
+   village houses glowing at the bottom. Normal home when no festival. */
+const LIGHT_THEMES = {
+  christmas:{hint:"Tap an ornament to light it", noun:"ornaments",
+    colors:["#e63946","#f6c453","#2fbf71","#e63946","#ffd98a","#2fbf71","#ff7ab6"]},
+  diwali:{hint:"Tap a diya to light it", noun:"diyas",
+    colors:["#ffb35c","#ffd98a","#ff8fab","#ffb35c","#ffe9a8","#ff922b","#ffd98a"]},
+  navratri:{hint:"Tap a diya to light it", noun:"diyas",
+    colors:["#ff8fab","#ffd98a","#ffb35c","#ff7ab6","#ffe9a8","#ff922b","#ffd98a"]},
+  ramzan:{hint:"Tap a lantern to light it", noun:"lanterns",
+    colors:["#ffe9a8","#99f6d8","#ffd98a","#ffffff","#ffe9a8","#99f6d8","#ffd98a"]},
+  pongal:{hint:"Tap a sun light to light it", noun:"sun lights",
+    colors:["#ffd43b","#ff9f43","#fff3bf","#ffd43b","#a9e34b","#ff9f43","#ffe9a8"]},
+  onam:{hint:"Tap a flower light to light it", noun:"flower lights",
+    colors:["#ffd43b","#ff922b","#ffffff","#ff8fab","#ffd43b","#69db7c","#fff3bf"]},
+  holi:{hint:"Tap a colour light to light it", noun:"colour lights",
+    colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ff922b","#b197fc","#ffffff"]},
+  newyear:{hint:"Tap a light to light it", noun:"lights",
+    colors:["#ffe9a8","#ffb3c1","#a5d8ff","#ffffff","#ffd98a","#b2f2bb","#e5dbff"]},
+  tricolour:{hint:"Tap a light to light it", noun:"lights",
+    colors:["#ff9933","#ffffff","#2fbf71","#ff9933","#74c0fc","#ffffff","#2fbf71"]}
+};
+const completedCount = () =>
+  state.reminders.filter(r=>r.done).length +
+  state.plans.filter(p=>p.status==="done").length;
+function greetingWord(){
+  const h = new Date().getHours();
+  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
+function fullDateLabel(dateStr){
+  return new Date(dateStr+"T00:00:00").toLocaleDateString("en-IN",
+    {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+}
+/* Tap overrides per festival date, kept on this device only. */
+const lightsKey = (fest) => "planora_lights_" + fest.date;
+function lightOverrides(fest){
+  try {
+    const v = JSON.parse(localStorage.getItem(lightsKey(fest)));
+    return (v && typeof v === "object") ? v : {};
+  } catch { return {}; }
+}
+function hangingLightsHtml(fest){
+  const theme = LIGHT_THEMES[fest.kind] || LIGHT_THEMES.newyear;
+  const autoLit = Math.min(7, completedCount());
+  const over = lightOverrides(fest);
+  const heights = [34,58,26,66,40,54,30];
+  let litNow = 0;
+  const items = theme.colors.map((c,i)=>{
+    const lit = (i in over) ? !!over[i] : i < autoLit;
+    if(lit) litNow++;
+    return `<button type="button" class="hang-light ${lit?"lit":""}" data-ornament="${i}"
+      data-fest-date="${esc(fest.date)}" aria-pressed="${lit}"
+      aria-label="Festival light ${i+1} of 7, ${lit?"lit":"unlit"}. Tap to ${lit?"dim":"light"} it."
+      style="--c:${c};--glow:${c}cc;--glowsoft:${c}55;animation-duration:${(3.4+i*0.37).toFixed(2)}s;animation-delay:${(-i*0.53).toFixed(2)}s">
+      <span class="string" style="height:${heights[i]}px"></span>
+      <span class="cap"></span>
+      <span class="orb"><span class="flame"></span></span>
+    </button>`;
+  }).join("");
+  return `<div class="hang-lights" data-kind="${esc(fest.kind)}" role="group"
+      aria-label="Hanging festival ${esc(theme.noun)}">${items}</div>
+    <div class="lights-hint"><span>${esc(theme.hint)} ✨</span>
+      <span class="lit-count" data-lit-count>${litNow} of 7 ${esc(theme.noun)} lit</span></div>`;
+}
+function festivalHeroHtml(fest, advanceDue){
+  const when = fest.inDays===0 ? "Today" :
+    "in "+fest.inDays+(fest.inDays===1?" day":" days");
+  return `<div class="hero fest-hero">
+    ${hangingLightsHtml(fest)}
+    <h2>${greetingWord()}, Srinath</h2>
+    <div class="fest-date">${esc(fullDateLabel(appToday()))}</div>
+    <p>${advanceDue.length
+      ? `<b style="color:var(--gold2)">${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now.</b> `
+      : "Your tiny festival village is glowing. "}
+      Complete reminders and plans to light up the village.</p>
+    <span class="fest-chip">${esc(fest.greet)} · ${esc(when)}</span>
+    <div class="quick">
+      <button class="btn gold" data-act="add-r">+ Add Reminder</button>
+      <button class="btn" data-act="add-p">+ Add Plan</button>
+    </div>
+  </div>`;
+}
+
 function renderHome(){
   const t=todayStr(), week=addDays(t,7);
   const active=sortedReminders().filter(r=>!r.done);
@@ -550,7 +794,8 @@ function renderHome(){
   const next7=active.filter(r=>r.date>t&&r.date<=week);
   const activePlans=state.plans.filter(p=>p.status!=="done");
   const advanceDue=active.filter(r=> addDays(r.date,-Number(r.advance||0))<=t && r.date>=t);
-  $("#view-home").innerHTML = `
+  const fest = activeFestival(appToday());
+  const heroHtml = fest ? festivalHeroHtml(fest, advanceDue) : `
     <div class="hero">
       <h2>Vanakkam 👋 Your day, planned.</h2>
       <p>Birthdays, bills and insurance on one side. Trips, buying plans and goals on the other.
@@ -559,13 +804,21 @@ function renderHome(){
         <button class="btn gold" data-act="add-r">+ Add Reminder</button>
         <button class="btn" data-act="add-p">+ Add Plan</button>
       </div>
-    </div>
+    </div>`;
+  const statsHtml = fest ? `
+    <div class="stats">
+      <div class="stat"><b>${dueToday.length}</b><span>Due today / overdue</span></div>
+      <div class="stat"><b>${completedCount()}</b><span>Completed</span></div>
+      <div class="stat"><b>${next7.length}</b><span>Coming in 7 days</span></div>
+      <div class="stat"><b>${activePlans.length}</b><span>Active plans</span></div>
+    </div>` : `
     <div class="stats">
       <div class="stat"><b>${dueToday.length}</b><span>Due today / overdue</span></div>
       <div class="stat"><b>${next7.length}</b><span>Coming in 7 days</span></div>
       <div class="stat"><b>${activePlans.length}</b><span>Active plans</span></div>
       <div class="stat"><b>${state.reminders.filter(r=>r.done).length}</b><span>Reminders completed</span></div>
-    </div>
+    </div>`;
+  $("#view-home").innerHTML = heroHtml + statsHtml + `
     <h3 class="sec">${svg("bell")} Today &amp; overdue</h3>
     ${dueToday.length?`<div class="grid">${dueToday.map(reminderCard).join("")}</div>`
       :emptyBox(state.reminders.length ? "Nothing due today. Enjoy your day 🌙" : "No reminders yet.<br>Tap <b>+ Add Reminder</b> to add your first birthday, bill or important date.")}
@@ -965,6 +1218,40 @@ function nextOccurrence(r){
   return toStr(d);
 }
 document.addEventListener("click",e=>{
+  const orn=e.target.closest("[data-ornament]");
+  if(orn){
+    const fest=activeFestival(appToday());
+    if(fest){
+      const idx=Number(orn.dataset.ornament);
+      const nowLit=!orn.classList.contains("lit");
+      const over=lightOverrides(fest); over[idx]=nowLit;
+      try{ localStorage.setItem(lightsKey(fest), JSON.stringify(over)); }catch{}
+      orn.classList.toggle("lit", nowLit);
+      orn.setAttribute("aria-pressed", String(nowLit));
+      const row=orn.closest(".hang-lights");
+      if(row){
+        const litNow=row.querySelectorAll(".hang-light.lit").length;
+        const label=document.querySelector("[data-lit-count]");
+        if(label){
+          const theme=LIGHT_THEMES[fest.kind]||LIGHT_THEMES.newyear;
+          label.textContent=litNow+" of 7 "+theme.noun+" lit";
+        }
+      }
+      if(nowLit && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        for(let k=0;k<9;k++){
+          const sp=document.createElement("span");
+          sp.className="spark";
+          const a=(k/9)*Math.PI*2, d=30+Math.random()*26;
+          sp.style.setProperty("--dx",(Math.cos(a)*d).toFixed(0)+"px");
+          sp.style.setProperty("--dy",(Math.sin(a)*d-14).toFixed(0)+"px");
+          orn.appendChild(sp);
+          setTimeout(()=>sp.remove(), 900);
+        }
+      }
+      toast(nowLit ? "Light lit ✨" : "Light dimmed");
+    }
+    return;
+  }
   const tc=e.target.closest("[data-theme-cat]");
   if(tc){ const [kind,cat]=tc.dataset.themeCat.split(":");
     filters[kind].cat=cat; view=kind; applyTheme(kind,cat); render(); return; }
@@ -1116,7 +1403,7 @@ function applyTheme(kind, catId){
   $("#themeChip").textContent = name + " theme";
 }
 
-/* ============ v1.8.0 Festival mode (realistic elements only) ============ */
+/* ============ v1.9.0 Festival mode (HD village themes) ============ */
 /* Fixed-date festivals repeat yearly. Lunar/variable festivals use a
    best-known date table for 2026-2028; actual dates may shift by a day
    depending on moon sighting / regional calendar. */
@@ -1164,36 +1451,38 @@ function appToday(){
   const q=new URLSearchParams(location.search).get("date");
   return (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) ? q : todayStr();
 }
-/* ===== v1.8.0 Festival presentation: ELEMENTS ONLY =====
-   No banner, no background image, no scrim. The normal category-theme
-   background stays; realistic transparent elements (public/festival/,
-   relative paths so they work from the APK file:// assets) flow/overlap
-   at the edges, top strip and corners — one layer behind content, one
-   in front — with the centre kept clear so text/categories are never
-   disturbed. Festivals without element art get refined particle flow. */
+/* ===== v1.9.0 Festival presentation: HD VILLAGE + MOVING ELEMENTS =====
+   Cozy planner-village theme: HD realistic village photo fixed behind
+   everything (houses at the bottom, calm sky above), very slow Ken Burns
+   drift, scrim stronger at top/middle and lighter at the bottom, glass
+   cards so text/categories are never disturbed. No banner box, no toy
+   art. Realistic elements + particles move over the scene at the edges,
+   sky and bottom (relative paths work from the APK file:// assets).
+   Festivals without a village photo get a rich animated gradient
+   village-glow background with the same moving flows. */
 const SNOW_CRYSTAL = '<svg viewBox="0 0 24 24" fill="none" stroke="rgba(235,248,255,.95)" '
   + 'stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10'
   + 'M12 2l-2.6 3M12 2l2.6 3M12 22l-2.6-3M12 22l2.6-3M3.5 7l3.9.4M3.5 7l1.2 3.7'
   + 'M20.5 17l-3.9-.4M20.5 17l-1.2-3.7M20.5 7l-3.9.4M20.5 7l-1.2 3.7M3.5 17l3.9-.4M3.5 17l1.2-3.7"/></svg>';
 const FESTIVAL_MEDIA = {
-  christmas:{particle:"snow", colors:["#ffffff","#e63946","#2fbf71","#f6c453"], count:30,
+  christmas:{village:"festival/village-christmas.webp", scene:"fairy", particle:"snow", colors:["#ffffff","#e63946","#2fbf71","#f6c453"], count:30,
     back:[{img:"festival/branch.webp", cls:"branch-tl"}],
     front:[{img:"festival/santa.webp", cls:"santa"},{img:"festival/branch.webp", cls:"branch-br"}]},
-  diwali:{particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
+  diwali:{village:"festival/village-diwali.webp", scene:"fireworks", particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
     back:[{img:"festival/diya.webp", cls:"diya-bl"}],
     front:[{img:"festival/diya.webp", cls:"diya-br"}]},
-  navratri:{particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
+  navratri:{village:"festival/village-diwali.webp", scene:"fireworks", particle:"ember", colors:["#ffd98a","#ffb35c","#ff8fab","#ff922b"], count:26,
     back:[{img:"festival/diya.webp", cls:"diya-bl"}],
     front:[{img:"festival/diya.webp", cls:"diya-br"}]},
-  pongal:{particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], count:24,
+  pongal:{village:"festival/village-pongal.webp", scene:"sun", particle:"petal", colors:["#ffd43b","#ff9f43","#fff3bf","#a9e34b"], count:24,
     back:[{kolam:"tl"}], front:[{kolam:"br"}]},
-  ramzan:{particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], count:24,
+  ramzan:{village:"festival/village-ramzan.webp", scene:"crescent", particle:"glint", colors:["#ffe9a8","#ffffff","#99f6d8"], count:24,
     back:[{img:"festival/lantern.webp", cls:"lantern-tl"}],
     front:[{img:"festival/lantern.webp", cls:"lantern-tr"}]},
-  onam:{particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], count:24},
-  holi:{particle:"confetti", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ffffff"], count:26},
-  newyear:{particle:"glint", colors:["#ffe9a8","#ffffff","#ffb3c1","#a5d8ff"], count:28},
-  tricolour:{particle:"confetti", colors:["#ff9933","#ffffff","#2fbf71","#74c0fc"], count:24}
+  onam:{gradient:"radial-gradient(900px 520px at 50% 108%,rgba(255,190,80,.5),transparent 62%),radial-gradient(700px 420px at 12% -6%,rgba(105,219,124,.4),transparent 60%),linear-gradient(180deg,#123524,#1d5c3a 52%,#7a4a16)", scene:"fairy", particle:"petal", colors:["#ffd43b","#ff922b","#ffffff","#ff8fab"], count:24},
+  holi:{gradient:"radial-gradient(760px 460px at 14% 0%,rgba(255,77,141,.5),transparent 62%),radial-gradient(760px 460px at 88% 12%,rgba(62,198,255,.45),transparent 62%),radial-gradient(900px 540px at 50% 112%,rgba(255,212,59,.45),transparent 64%),linear-gradient(180deg,#2b1450,#4a1d6e 55%,#7a2a5e)", scene:"fairy", particle:"confetti", colors:["#ff4d8d","#ffd43b","#3ec6ff","#69db7c","#ffffff"], count:26},
+  newyear:{gradient:"radial-gradient(900px 540px at 50% 112%,rgba(255,190,90,.42),transparent 62%),radial-gradient(680px 420px at 85% -8%,rgba(120,160,255,.42),transparent 60%),linear-gradient(180deg,#0b1038,#1b245e 55%,#3a2a6e)", scene:"fireworks", particle:"glint", colors:["#ffe9a8","#ffffff","#ffb3c1","#a5d8ff"], count:28},
+  tricolour:{gradient:"linear-gradient(180deg,rgba(255,153,51,.5),rgba(255,255,255,.16) 42%,rgba(20,110,60,.55) 100%),linear-gradient(180deg,#2a1a4e,#173a5e)", scene:"fairy", particle:"confetti", colors:["#ff9933","#ffffff","#2fbf71","#74c0fc"], count:24}
 };
 /* Edge-biased horizontal position: particles hug the left/right edges and
    only a few cross the centre, so words stay clear. */
@@ -1244,11 +1533,72 @@ function spawnFestElements(container, elements){
     }
   }
 }
+
+/* Moving scene extras over the village: twinkling fairy lights in the
+   sky/top, warm window-glow pulses along the bottom houses, firework
+   sparkle bursts, sun glow, crescent glow. Edges/sky/bottom only. */
+function spawnSceneExtras(back, front, media){
+  const sky = media.scene;
+  if(sky==="fairy" || sky==="fireworks" || sky==="crescent"){
+    for(let i=0;i<22;i++){
+      const d=document.createElement("span");
+      d.className="fest-twinkle";
+      const s=3+Math.random()*4;
+      d.style.width=s+"px"; d.style.height=s+"px";
+      d.style.left=(Math.random()*100).toFixed(1)+"%";
+      d.style.top=(Math.random()*30).toFixed(1)+"%";
+      const c=media.colors[i%media.colors.length];
+      d.style.background="radial-gradient(circle,#fff 0%,"+c+" 55%,transparent 78%)";
+      d.style.boxShadow="0 0 10px "+c;
+      d.style.animationDuration=(1.8+Math.random()*2.6).toFixed(1)+"s";
+      d.style.animationDelay=(-Math.random()*3).toFixed(1)+"s";
+      back.appendChild(d);
+    }
+  }
+  if(sky==="fireworks"){
+    for(let i=0;i<4;i++){
+      const b=document.createElement("div");
+      b.className="fest-burst";
+      const R=34+Math.random()*30;
+      b.style.width=b.style.height=(R*2)+"px";
+      b.style.left=(6+Math.random()*82)+"%";
+      b.style.top=(4+Math.random()*24)+"%";
+      b.style.setProperty("--bc", media.colors[i%media.colors.length]);
+      for(let k=0;k<12;k++){
+        const s=document.createElement("i");
+        const a=(k/12)*Math.PI*2;
+        s.style.transform="translate("+(Math.cos(a)*R).toFixed(0)+"px,"+(Math.sin(a)*R).toFixed(0)+"px)";
+        b.appendChild(s);
+      }
+      b.style.animationDuration=(3.4+Math.random()*2.4).toFixed(1)+"s";
+      b.style.animationDelay=(-Math.random()*4).toFixed(1)+"s";
+      back.appendChild(b);
+    }
+  }
+  if(sky==="sun"){ const s=document.createElement("div"); s.className="fest-sun"; back.appendChild(s); }
+  if(sky==="crescent"){ const c=document.createElement("div"); c.className="fest-crescent"; back.appendChild(c); }
+  /* Warm window-glow pulses along the bottom village houses */
+  for(let i=0;i<7;i++){
+    const g=document.createElement("span");
+    g.className="fest-glowpulse";
+    const s=54+Math.random()*70;
+    g.style.width=s+"px"; g.style.height=(s*0.62)+"px";
+    g.style.left=(4+Math.random()*88).toFixed(1)+"%";
+    g.style.bottom=(Math.random()*9).toFixed(1)+"%";
+    g.style.background="radial-gradient(ellipse,rgba(255,196,96,.75) 0%,transparent 70%)";
+    g.style.animationDuration=(2.8+Math.random()*2.8).toFixed(1)+"s";
+    g.style.animationDelay=(-Math.random()*3).toFixed(1)+"s";
+    back.appendChild(g);
+  }
+}
 function renderFestival(){
   const fest = activeFestival(appToday());
   const chip = $("#festivalChip");
   const back = $("#festivalBack"), front = $("#festivalFront");
-  back.innerHTML = ""; front.innerHTML = "";
+  const village = $("#festivalVillage"), scrim = $("#festivalScrim");
+  back.innerHTML = ""; front.innerHTML = ""; village.innerHTML = "";
+  village.classList.remove("on","gradient"); village.style.background = "";
+  scrim.classList.remove("on");
   if(!fest){
     chip.hidden = true;
     document.body.classList.remove("festival-on");
@@ -1261,9 +1611,20 @@ function renderFestival(){
   chip.textContent = fest.greet+" · "+when;
   document.body.classList.add("festival-on");
   const media = FESTIVAL_MEDIA[fest.kind] || FESTIVAL_MEDIA.newyear;
+  if(media.village){
+    const img=document.createElement("img");
+    img.src=media.village; img.alt=""; img.decoding="async";
+    village.appendChild(img);
+  } else if(media.gradient){
+    village.classList.add("gradient");
+    village.style.background = media.gradient;
+  }
+  village.classList.add("on");
+  scrim.classList.add("on");
   spawnFestElements(back, media.back);
   spawnFestElements(front, media.front);
-  if(reducedMotion) return; /* elements static, no particle flow */
+  if(reducedMotion) return; /* village/elements static, no moving flow */
+  spawnSceneExtras(back, front, media);
   spawnFestParticles(front, media, media.count);
 }
 /* Pause / resume ambient animations (remembered on this device) */
