@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.8.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v1.9.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,33 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v1.9.0
+- **HD realistic festival village themes with moving elements:** like a cozy
+  planner village, each major festival now fills the app with an HD
+  realistic village scene fixed behind everything — snow-covered houses
+  with warm windows, pine trees and fairy lights for Christmas
+  (`public/festival/village-christmas.webp`); diya-lit village houses,
+  marigold and fireworks sky for Diwali/Navratri (`village-diwali.webp`);
+  sunrise harvest village with pongal pot, sugarcane and kolam for Pongal
+  (`village-pongal.webp`); mosque, crescent and lantern-lit houses for
+  Ramzan/Bakrid (`village-ramzan.webp`). Houses sit in the lower half with
+  calm sky above, the scene drifts very slowly (Ken Burns), and a scrim
+  stronger at the top/middle and lighter at the bottom plus glass
+  cards/tabs/header keep every word and category readable in Light and
+  Dark modes. No banner box, no toy/cartoon art.
+- **Elements in the picture move:** snowfall layers, twinkling fairy
+  lights, branch/ornament sway and Santa roaming the top edge with
+  window-glow pulses for Christmas; rising embers, diya flame-glow flicker
+  and firework sparkle bursts for Diwali; petal drift and sun glow for
+  Pongal; swinging lanterns, star twinkle and crescent glow for Ramzan.
+  Onam, Holi, New Year and Independence/Republic Day get rich animated
+  gradient village-glow backgrounds with petal/colour/firework/confetti
+  flows. All animation is pointer-events none with the centre kept clear,
+  and pause-animations / `prefers-reduced-motion` stop the motion.
+  Light/Dark/System modes, dynamic category fields, the
+  7-days-before-through-festival-day rule and the greeting chip are
+  unchanged.
 
 ## What's new in v1.8.0
 - **Festival elements only — no banner, no background image:** the full-screen
