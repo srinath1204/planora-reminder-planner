@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.5.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.6.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,49 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.6.0 — iOS installable PWA
+
+Planora can now be installed on an iPhone like a real app — no App
+Store needed:
+
+1. Open the live Planora link in **Safari** on the iPhone.
+2. Tap **Share** (square with arrow up).
+3. Tap **Add to Home Screen**, then **Add**.
+4. Planora appears on the Home Screen with its violet icon and opens
+   full-screen (standalone), with safe-area padding for the notch /
+   Dynamic Island and home indicator.
+
+- **Offline:** a service worker (`public/sw.js`, cache
+  `planora-v5.6.0`, registered only on HTTPS — never inside the
+  Android `file://` APK) caches the app shell, icons and festival
+  images, so the installed app opens without network. The page is
+  network-first, so updates still land when online.
+- **Install hint:** iPhone Safari (not yet installed) shows a small
+  dismissible "Share → Add to Home Screen" banner; it hides once
+  installed or dismissed. Profile also has **Install on iPhone**
+  instructions.
+- **Icons:** `public/icons-app/` — 192/512 (any), 192/512 maskable,
+  and a 180px Apple touch icon, all from the violet Planora icon.
+  `manifest.webmanifest` declares name/short_name **Planora**,
+  `display: standalone`, theme/background `#faf6ef`.
+
+### Honest iOS limits
+
+- There is **no IPA / App Store download**: a native iOS build needs
+  an Apple Developer account ($99/year), a Mac/Xcode build and App
+  Store review. The PWA above is the installable iOS version.
+- iOS **cannot read other apps' notifications**, so Auto Capture on
+  iPhone is paste-a-notification only (Android APK does it
+  automatically with Notification access).
+- iOS **cannot block screenshots/screen recording** from a web app;
+  the privacy shield only covers the app when you switch away.
+  (The Android APK blocks screenshots at system level.)
+- Data stays on the device (localStorage) — the installed PWA has
+  its own storage, separate from Safari tabs, the web link on other
+  devices, and the Android APK. No sync.
+- If iOS storage is cleared or the app is deleted from the Home
+  Screen, local data goes with it.
 
 ## What's new in v5.5.0
 

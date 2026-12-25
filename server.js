@@ -10,7 +10,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const VERSION = "5.5.0";
+const VERSION = "5.6.0";
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
@@ -40,6 +40,7 @@ const SECURITY_HEADERS = {
     "font-src 'self'",
     "connect-src 'self'",
     "manifest-src 'self'",
+    "worker-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -90,11 +91,13 @@ function serveStatic(req, res, pathname) {
     const type = MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream";
     const isHtml = type.startsWith("text/html");
     const isImage = type.startsWith("image/");
+    const base = path.basename(filePath);
+    const noCache = isHtml || base === "sw.js" || base === "manifest.webmanifest";
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       "Content-Type": type,
       "Content-Length": stats.size,
-      "Cache-Control": isHtml ? "no-cache"
+      "Cache-Control": noCache ? "no-cache"
         : isImage ? "public, max-age=604800"
         : "public, max-age=86400",
     });
