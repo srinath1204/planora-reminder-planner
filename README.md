@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.3.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.4.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,20 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.4.0
+- **Phone-photo layout fixes:** the festival intro **Skip button and
+  countdown/progress are removed entirely** — the small background
+  header strip simply auto-fades after 60 seconds (Replay theme in
+  Profile remains). The greeting is now **simple and medium on one
+  line** ("Good afternoon <name>", 24–28px, weight 600, name in coral
+  italic on the same line, long names wrap gracefully), with a medium
+  date line and simple subtitle. The **day circle** is responsive
+  (`min(240px, 68vw)`) with a thinner ring, and its inner text
+  (sky label / time / next) is confined to the middle **62%** with
+  centred flex layout, so no text touches the ring at phone widths.
+  Header moon/bell/avatar buttons are fixed-size, `flex:none`,
+  `aspect-ratio:1` — always perfectly round, never oval.
 
 ## What's new in v5.3.0
 - **Login identity, no default name:** the hard-coded default name is
