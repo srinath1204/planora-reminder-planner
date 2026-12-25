@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.2.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.3.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,30 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.3.0
+- **Login identity, no default name:** the hard-coded default name is
+  removed everywhere (greeting, avatar, Profile). On first open an
+  elegant login screen asks **name + mobile number** (10-digit Indian
+  mobile validation, +91/0 prefix accepted), stored device-only in
+  `planora_user_v53` as `{name, mobile, created}`. The header greeting
+  shows the entered first name, the avatar shows its initial, and
+  Profile shows the full name + masked mobile with **Edit** and
+  **Log out** (logout confirms, clears identity only — reminders and
+  plans stay on the device). Returning users skip login; existing data
+  is preserved; the optional PIN lock still applies after login.
+  Honest limit: this is a **local login — no OTP or server
+  verification yet**, nothing is sent anywhere.
+- **Swipe back:** an in-app navigation history stack covers
+  Home/Calendar/Tasks/Profile, the Life sections
+  (Today/Plans/Health/Money/Family/Library/Journal) and open sheets.
+  An **edge swipe** (start within 28px of the left edge, swipe right
+  more than 70px, with a slide-in ‹ hint) or the browser/Android
+  **back** button returns to the previous view/section, or closes an
+  open sheet first — it never closes the app; at the root it shows
+  "Already home". Swipes starting on inputs, sliders, drag-your-day
+  rows, the section pill row or other horizontally scrollable rows
+  are ignored, so dragging, scrolling and forms keep working.
 
 ## What's new in v5.2.0
 - **Festival theme no longer overlaps text (user correction):** the
