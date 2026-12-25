@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v2.0.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v2.1.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,32 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v2.1.0
+- **Approved preview style — realistic elements only, no background
+  image:** the village background photos from v1.9.0/v2.0.0 are removed
+  entirely (files deleted). The plain premium gradient app background
+  stays (deep navy in Dark mode, soft light gradient in Light mode),
+  with realistic festival elements moving only at the edges, top strip
+  and corners — behind content on one layer, in front on another —
+  centre kept clear so greeting, text and categories are never covered.
+  No banner box, no toy/cartoon art.
+- **Every festival:** Christmas — Santa sleigh flies the top edge, pine
+  branches sway in the corners, snowflake crystals, snowfall and fairy
+  bokeh; Diwali/Navratri — diya corners with flickering flame glow,
+  marigold corners, rising embers and fireworks; Pongal — kolam along
+  the bottom edge, sugarcane side glow, sun glow and petal drift; Onam —
+  pookalam flower rings on the bottom edge, lamp-glow corners and
+  petals; Ramzan/Bakrid — lanterns swinging from the top corners,
+  crescent and star twinkle; Holi — colour-powder clouds at the edges
+  with colour petal flow; New Year — fireworks with gold confetti;
+  Independence/Republic Day — silk tricolour flag waving in the top
+  corner, tricolour petals and fireworks.
+- **Kept from v2.0.0:** greeting + full date festival hero, 7 hanging
+  themed lights that light up with completed reminders + plans and
+  toggle on tap, cozy glass cards, all tabs/categories/dynamic fields/
+  data, Light/Dark/System modes, the 7-days-before-through-festival-day
+  rule, and pause-animations / `prefers-reduced-motion`.
 
 ## What's new in v2.0.0
 - **Cozy tiny festival village home, like the reel:** while a festival is
@@ -47,11 +73,11 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
   planner village, each major festival now fills the app with an HD
   realistic village scene fixed behind everything — snow-covered houses
   with warm windows, pine trees and fairy lights for Christmas
-  (`public/festival/village-christmas.webp`); diya-lit village houses,
-  marigold and fireworks sky for Diwali/Navratri (`village-diwali.webp`);
+  ((image removed in v2.1.0)); diya-lit village houses,
+  marigold and fireworks sky for Diwali/Navratri ((image removed in v2.1.0));
   sunrise harvest village with pongal pot, sugarcane and kolam for Pongal
-  (`village-pongal.webp`); mosque, crescent and lantern-lit houses for
-  Ramzan/Bakrid (`village-ramzan.webp`). Houses sit in the lower half with
+  ((image removed in v2.1.0)); mosque, crescent and lantern-lit houses for
+  Ramzan/Bakrid ((image removed in v2.1.0)). Houses sit in the lower half with
   calm sky above, the scene drifts very slowly (Ken Burns), and a scrim
   stronger at the top/middle and lighter at the bottom plus glass
   cards/tabs/header keep every word and category readable in Light and
@@ -62,7 +88,7 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
   and firework sparkle bursts for Diwali; petal drift and sun glow for
   Pongal; swinging lanterns, star twinkle and crescent glow for Ramzan.
   Onam, Holi, New Year and Independence/Republic Day get rich animated
-  gradient village-glow backgrounds with petal/colour/firework/confetti
+  animated gradient backgrounds with petal/colour/firework/confetti
   flows. All animation is pointer-events none with the centre kept clear,
   and pause-animations / `prefers-reduced-motion` stop the motion.
   Light/Dark/System modes, dynamic category fields, the
