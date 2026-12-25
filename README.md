@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v2.2.0). Two separate sections, every subcategory with its
+Elegant realistic premium reminder + planner app (v3.0.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,38 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v3.0.0
+- **Elegant realistic premium (approved preview):** soft warm cream
+  page in Light mode (now the default) and soft charcoal in Dark
+  mode, muted sage / terracotta / brown accents, serif greeting
+  ("Good morning, Srinath"), lots of space and soft shadows. No
+  background image, no banner, no over lighting or over colouring;
+  festival elements are now subtle, small and corner-only, with the
+  small hanging lights kept during a festival.
+- **Realistic category icons:** every one of the 27 Reminder +
+  Planner categories maps to a realistic icon image
+  (`public/icons/*.webp`, relative paths so the Android APK works
+  offline) on a soft pastel tile — a little colourful, not over
+  colourful, each icon relatable to its category. Home shows 12
+  realistic tiles; See all expands all 27. Cards and the add-form
+  category picker use the same realistic icons.
+- **Calm planner features:** selectable week strip, mood check
+  (Calm / Good / Okay / Low / Tired, saved per day on this device),
+  water tracker (10 glasses = 2.5 L goal, + Add or tap a glass,
+  saved per day), habits mini card (Walk / Learn / Calm mind chips;
+  the plant grows 🌱→🌳 with today's habits and a day streak), and a
+  receipt-style "Today's Plan" list for the selected day.
+- **Plain-words quick add:** type "Pay bill tomorrow 6pm",
+  "Birthday Amma Jan 5" or "Medicine tonight" and Planora parses the
+  date, time and category keywords into a reminder, confirming what
+  it understood. Anything unrecognised falls back to today.
+- **Kept intact:** all data, categories and dynamic per-category
+  fields, bottom nav (Home / Calendar / + / Tasks / Profile),
+  Light/Dark/System modes, PIN lock, search/filter, repeat/snooze,
+  checklist progress, the 7-days-before-through-festival-day rule,
+  and pause-animations / `prefers-reduced-motion`. Mood, water and
+  habits are device-only, like everything else — no account, no sync.
 
 ## What's new in v2.2.0
 - **Exact preview home UI:** plain deep-navy gradient background (soft

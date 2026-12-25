@@ -10,7 +10,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const VERSION = "2.2.0";
+const VERSION = "3.0.0";
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
