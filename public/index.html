@@ -1058,6 +1058,55 @@ html[data-mode="dark"] .chip.soon{background:rgba(233,180,76,.25);color:#ffd98a}
 html[data-mode="dark"] .chip.ok{background:rgba(63,191,154,.25);color:#7fe3c3}
 @media(prefers-reduced-motion:reduce){.life-pills button,.real-tile{transition:none}}
 
+
+/* ===== v5.0.0 Auto Capture + privacy shield + festival intro ===== */
+.auto-card{margin-top:12px;background:linear-gradient(150deg,rgba(205,240,226,.65),rgba(255,243,214,.65),rgba(230,222,252,.55));border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+html[data-mode="dark"] .auto-card{background:linear-gradient(150deg,rgba(63,191,154,.16),rgba(233,180,76,.12),rgba(154,126,222,.16))}
+.auto-card h4{font-family:Georgia,serif;font-weight:600;font-size:17px;margin-bottom:6px}
+.auto-status{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.auto-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.72);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+html[data-mode="dark"] .auto-chip{background:rgba(255,255,255,.10);color:var(--text)}
+.auto-inbox{display:grid;gap:9px;margin-top:10px}
+.auto-item{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:16px;padding:11px 12px;color:#4a3a2c}
+html[data-mode="dark"] .auto-item{background:rgba(255,255,255,.07);color:var(--text)}
+.auto-item b{display:block;font-size:14.5px}.auto-item small{color:var(--muted);display:block;margin:2px 0 8px;line-height:1.45}
+.auto-paste{width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;resize:vertical}
+.conf{height:6px;border-radius:99px;background:rgba(140,115,80,.18);overflow:hidden;margin:6px 0}
+.conf i{display:block;height:100%;background:linear-gradient(90deg,#3fbf9a,#e9b44c);border-radius:99px}
+#privacyShield{position:fixed;inset:0;z-index:85;display:none;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,rgba(250,246,239,.97),rgba(230,222,252,.97));backdrop-filter:blur(18px);color:#5a4632}
+html[data-mode="dark"] #privacyShield{background:linear-gradient(160deg,rgba(35,32,29,.97),rgba(43,36,54,.97));color:#f3ead9}
+#privacyShield.on{display:grid}
+#privacyShield .shield-ic{font-size:52px}#privacyShield h2{font-family:Georgia,serif;font-weight:600;margin:8px 0}
+#festivalIntro{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;transition:opacity 1s ease}
+#festivalIntro.on{opacity:1}#festivalIntro.fading{opacity:0}
+.intro-head,.intro-foot{position:absolute;left:0;right:0;height:118px;overflow:hidden;display:flex;align-items:flex-start;justify-content:space-between;padding:4px 10px}
+.intro-head{top:0;background:linear-gradient(180deg,rgba(255,243,214,.55),transparent)}
+.intro-foot{bottom:0;align-items:flex-end;background:linear-gradient(0deg,rgba(255,243,214,.55),transparent)}
+html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,90,.55),transparent)}
+html[data-mode="dark"] .intro-foot{background:linear-gradient(0deg,rgba(60,45,90,.55),transparent)}
+.intro-emoji{font-size:clamp(30px,8vw,54px);line-height:1;filter:drop-shadow(0 6px 10px rgba(90,60,20,.28));animation:introBob 2.8s ease-in-out infinite alternate}
+.intro-emoji.big{font-size:clamp(44px,12vw,76px)}
+.intro-img{height:clamp(64px,17vw,104px);width:auto;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(90,60,20,.30))}
+.intro-santa{animation:introRoam 9s ease-in-out infinite alternate}
+.intro-swing{transform-origin:top center;animation:introSwing 3.2s ease-in-out infinite alternate}
+.intro-flag{width:clamp(86px,24vw,140px);height:clamp(54px,15vw,88px);border-radius:8px;overflow:hidden;box-shadow:0 10px 22px rgba(90,60,20,.28);animation:introWave 2.6s ease-in-out infinite alternate}
+.intro-flag i{display:block;height:33.4%}.intro-flag .saffron{background:#ff9933}.intro-flag .white{background:#fff;display:grid;place-items:center;color:#2a4d9b;font-size:20px}.intro-flag .green{background:#2f9e5f}
+.intro-band{position:absolute;left:0;right:0;height:10px}
+.intro-head .intro-band{bottom:0}.intro-foot .intro-band{top:0}
+.intro-greet{position:absolute;top:122px;left:50%;transform:translateX(-50%);background:rgba(255,253,248,.86);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-family:Georgia,serif;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
+html[data-mode="dark"] .intro-greet{background:rgba(35,32,29,.86);color:#f3ead9}
+#introSkip{position:absolute;top:168px;right:14px;pointer-events:auto;background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:800;box-shadow:var(--shadow)}
+.intro-progress{position:absolute;top:162px;left:14px;width:110px;height:6px;border-radius:99px;background:rgba(140,115,80,.25);overflow:hidden}
+.intro-progress i{display:block;height:100%;background:linear-gradient(90deg,#f2765c,#e9b44c,#3fbf9a);transition:width 1s linear}
+.intro-count{position:absolute;top:174px;left:14px;font-size:11px;font-weight:700;color:var(--muted)}
+@keyframes introBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
+@keyframes introRoam{from{transform:translateX(-14vw) translateY(2px)}to{transform:translateX(46vw) translateY(-8px)}}
+@keyframes introSwing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes introWave{from{transform:perspective(300px) rotateY(-7deg) skewY(-1deg)}to{transform:perspective(300px) rotateY(7deg) skewY(1.5deg)}}
+body.intro-on #festivalBack,body.intro-on #festivalFront{opacity:1}
+body.anim-paused #festivalIntro *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#festivalIntro *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1066,6 +1115,17 @@ html[data-mode="dark"] .chip.ok{background:rgba(63,191,154,.25);color:#7fe3c3}
 <div id="ambientLights" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="festivalBack" aria-hidden="true"></div>
 <div id="festivalFront" aria-hidden="true"></div>
+<div id="privacyShield" aria-hidden="true"><div><div class="shield-ic">🌙🔒</div>
+<h2>Planora is private</h2><p>Your details stay on this device.<br>Come back to continue.</p></div></div>
+<div id="festivalIntro" aria-hidden="true">
+  <div class="intro-head" id="introHead"></div>
+  <div class="intro-greet" id="introGreet"></div>
+  <div class="intro-progress"><i id="introBar" style="width:100%"></i></div>
+  <div class="intro-count" id="introCount"></div>
+  <button type="button" id="introSkip">Skip ✕</button>
+  <div class="intro-foot" id="introFoot"></div>
+</div>
+
 
 <div class="lock" id="lock">
   <div class="box">
@@ -1114,15 +1174,26 @@ html[data-mode="dark"] .chip.ok{background:rgba(63,191,154,.25);color:#7fe3c3}
           <button class="btn ghost small" id="animToggle" type="button">Pause animations</button></div>
         <div class="set-row"><div><b>PIN lock</b><small>Optional privacy lock on this device</small></div>
           <button class="btn ghost small" id="pinBtn" type="button">PIN lock</button></div>
+
+        <div class="set-row"><div><b>Auto Capture</b><small id="autoStatus">Notifications → Money, Health &amp; reminders, on-device</small></div>
+          <button class="btn ghost small" id="autoToggle" type="button">Auto-add off</button></div>
+        <div class="set-row"><div><b>Privacy shield</b><small>Blur cover when you leave the app. Android app also blocks screenshots.</small></div>
+          <button class="btn ghost small" id="shieldToggle" type="button">Shield on</button></div>
+        <div class="set-row"><div><b>Auto-lock PIN</b><small>Lock again after idle time (PIN must be set)</small></div>
+          <select id="autoLockSel" aria-label="Auto-lock after idle">
+            <option value="0">Off</option><option value="1">1 min</option>
+            <option value="5">5 min</option><option value="15">15 min</option></select></div>
+        <div class="set-row"><div><b>Festival theme</b><small>Elaborate header + footer for 1 minute on open, then fades</small></div>
+          <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v4.1.0</span></div>
+          <span class="themechip">Planora v5.0.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v4.1.0</footer>
+  <footer>Planora v5.0.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2037,6 +2108,353 @@ function lifeAction(act, id){
 }
 
 
+
+/* ===== v5.0.0 Auto Capture centre + privacy + festival intro =====
+   Reduce manual entry: notification / health details are captured
+   automatically where the platform allows it, important reminders and
+   plans stay manual. Everything is parsed and stored ON THIS DEVICE.
+
+   Android bridge contract (native side implements window.PlanoraNative):
+     PlanoraNative.setSecureScreen(true)          -> FLAG_SECURE (no
+        screenshots / screen recording / recents preview)
+     PlanoraNative.requestNotificationAccess()    -> open system
+        notification-listener settings (user grants permission)
+     PlanoraNative.getPendingNotifications()      -> JSON string or array
+        of {app, package, title, text, time} captured since last poll;
+        returning them should clear the native queue
+     PlanoraNative.getTodaySteps()                -> number / JSON string
+        {steps} from Health Connect, or null if not granted
+   Native -> web: call window.PlanoraAuto.ingestNotification({app,
+   package, title, text, time}) for each new notification, and
+   window.PlanoraAuto.ingestSteps(n) for health step updates.
+   Web / iOS cannot read other apps' notifications or health data, so
+   the centre honestly falls back to paste-a-notification parsing. */
+/*AUTO_PURE_START*/
+const autoHash = (str) => { let h=5381; const t=String(str||"").toLowerCase().replace(/\s+/g," ").trim();
+  for(let i=0;i<t.length;i++) h=((h<<5)+h+t.charCodeAt(i))>>>0; return h.toString(16); };
+function parseNotificationText(text, meta){
+  meta = meta || {};
+  const raw = String(text||"").trim();
+  const low = " " + raw.toLowerCase() + " ";
+  const base = meta.date || new Date().toISOString().slice(0,10);
+  const addD = (ds,n)=>{ const d=new Date(ds+"T00:00:00"); d.setDate(d.getDate()+n);
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+  let date=base, time="";
+  if(/\btomorrow\b/.test(low)) date=addD(base,1);
+  const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  let m=low.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b/) ||
+        (()=>{ const x=low.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/);
+          return x?[x[0],x[2],x[1]]:null; })();
+  if(m){ const y=Number(base.slice(0,4));
+    let d=new Date(y,MONTHS[m[1]],Number(m[2]));
+    const ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    date = ds<base ? addD(ds,365) : ds; }
+  m=low.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if(m){ let h=Number(m[1])%12; if(m[3]==="pm") h+=12;
+    time=String(h).padStart(2,"0")+":"+(m[2]||"00"); }
+  else if((m=low.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/)))
+    time=String(Number(m[1])).padStart(2,"0")+":"+m[2];
+  /* steps / health */
+  m=low.match(/([\d,]{3,})\s*(?:steps|step)\b/) || low.match(/\bwalked\s+([\d,]+)/);
+  if(m){ const steps=Number(m[1].replace(/,/g,""));
+    if(steps>0 && steps<200000) return {kind:"steps",steps,date,time,
+      title:steps.toLocaleString("en-IN")+" steps",category:"health",
+      confidence:0.92,source:meta.app||"Health",raw}; }
+  /* money */
+  const amtM = raw.match(/(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d{1,2})?)/i) ||
+               raw.match(/([\d,]+(?:\.\d{1,2})?)\s*(?:₹|rs\.?|inr)\b/i);
+  const amount = amtM ? Number(amtM[1].replace(/,/g,"")) : 0;
+  const debit = /\b(debited|debit|spent|paid|payment|purchase|purchased|sent|upi|withdrawn|charged)\b/.test(low);
+  const credit = /\b(credited|credit|received|refund|salary|deposited|cashback)\b/.test(low);
+  if(amount>0 && (debit||credit)){
+    const KNOWN=[["Swiggy","Food",/swiggy/],["Zomato","Food",/zomato/],
+      ["Amazon","Shopping",/amazon/],["Flipkart","Shopping",/flipkart/],
+      ["Uber","Travel",/uber/],["Ola","Travel",/ola\b/],["IRCTC","Travel",/irctc/],
+      ["Petrol","Travel",/petrol|fuel|hpcl|ioc|bpcl/],["EB / Electricity","Bills & EMI",/tneb|electricity|eb bill/],
+      ["Recharge","Bills & EMI",/recharge|jio|airtel|vi\b/],["Pharmacy","Health",/pharmacy|apollo|medplus/],
+      ["Hospital","Health",/hospital|clinic/],["Restaurant","Food",/restaurant|hotel|cafe|biryani/],
+      ["Groceries","Food",/grocery|groceries|bigbasket|blinkit|dmart/]];
+    let merchant="", cat="Other";
+    for(const [name,c,re] of KNOWN) if(re.test(low)){ merchant=name; cat=c; break; }
+    if(!merchant){ const mm=raw.match(/\b(?:to|at|from)\s+([A-Za-z][A-Za-z0-9&.' ]{2,28}?)(?:\s+on|\s+via|\s+ref|\.|,|$)/i);
+      merchant = mm ? mm[1].trim() : (credit?"Money received":"UPI payment"); }
+    if(cat==="Other"){
+      if(/\b(food|lunch|dinner|breakfast|snack|coffee|tea)\b/.test(low)) cat="Food";
+      else if(/\b(bill|emi|rent|loan|electricity|recharge)\b/.test(low)) cat="Bills & EMI";
+      else if(/\b(bus|train|flight|travel|ticket|petrol)\b/.test(low)) cat="Travel";
+      else if(/\b(medicine|doctor|hospital|pharmacy)\b/.test(low)) cat="Health";
+      else if(/\b(order|shopping|store|mart)\b/.test(low)) cat="Shopping";
+    }
+    return {kind:credit&&!debit?"income":"spend",amount,merchant,category:cat,
+      title:(credit&&!debit?"Received ₹":"Spent ₹")+amount.toLocaleString("en-IN")+" · "+merchant,
+      date,time,confidence:merchant&&merchant!=="UPI payment"?0.9:0.78,
+      source:meta.app||"Bank / UPI",raw};
+  }
+  /* reminder-like messages */
+  const CATS=[["birthday",/\bbirthday\b/],["anniversary",/\banniversary\b/],
+    ["bills",/\b(bill|emi|rent|due date|payment due)\b/],
+    ["insurance",/\binsurance|renewal\b/],
+    ["medicine-reminder",/\b(medicine|tablet|pill|dose)\b/],
+    ["work",/\b(meeting|interview|office|call at|appointment)\b/],
+    ["vehicle",/\b(service|puc|vehicle|car|bike)\b/],
+    ["subscription",/\b(subscription|recharge|plan expires)\b/],
+    ["documents",/\b(passport|licence|license|document)\b/],
+    ["elder-care",/\b(doctor|hospital|bp check|sugar check)\b/]];
+  for(const [cat,re] of CATS) if(re.test(low))
+    return {kind:"reminder",category:cat,date,time,
+      title:raw.replace(/\s+/g," ").slice(0,80),confidence:0.72,
+      source:meta.app||"Message",raw};
+  return {kind:"unknown",category:"custom",date,time,
+    title:raw.replace(/\s+/g," ").slice(0,80),confidence:0.3,
+    source:meta.app||"Notification",raw};
+}
+/*AUTO_PURE_END*/
+const AUTO_KEY="planora_auto_v5";
+let autoState={autoAdd:false,shield:true,autoLockMin:0,inbox:[],seen:{}};
+try{ const r=JSON.parse(localStorage.getItem(AUTO_KEY));
+  if(r&&typeof r==="object") autoState={...autoState,...r}; }catch{}
+if(!Array.isArray(autoState.inbox)) autoState.inbox=[];
+if(!autoState.seen||typeof autoState.seen!=="object") autoState.seen={};
+if(!Array.isArray(life.incomes)) life.incomes=[];
+const autoSave=()=>{ try{localStorage.setItem(AUTO_KEY,JSON.stringify(autoState));}catch{} };
+const nativeBridge=()=>window.PlanoraNative||null;
+function applyCaptured(item){
+  const p=item.parsed;
+  if(p.kind==="spend"){ life.spends.push({date:p.date||todayStr(),label:p.merchant||"Spend",
+    amt:p.amount,cat:p.category||"Other",auto:true}); lifeSave(); }
+  else if(p.kind==="income"){ life.incomes.push({date:p.date||todayStr(),
+    label:p.merchant||"Income",amt:p.amount,auto:true}); lifeSave(); }
+  else if(p.kind==="steps"){ const ds=p.date||todayStr();
+    life.steps[ds]=Math.max(Number(life.steps[ds])||0,p.steps); lifeSave(); }
+  else if(p.kind==="reminder"){
+    state.reminders.push({id:uid(),done:false,title:p.title,person:"",
+      category:p.category||"custom",date:p.date||todayStr(),time:p.time||"",
+      advance:1,repeat:"none",priority:"medium",amount:"",notes:"Auto-captured · "+(p.source||""),
+      details:{}}); save(); }
+  item.status="added"; autoSave();
+}
+function ingestNotification(payload){
+  const obj = typeof payload==="string" ? {text:payload} : (payload||{});
+  const text=[obj.title,obj.text||obj.body||obj.message].filter(Boolean).join(" — ").trim();
+  if(!text) return null;
+  const hash=autoHash((obj.package||obj.app||"")+"|"+text+"|"+(obj.time||""));
+  if(autoState.seen[hash]) return null; /* dedupe */
+  autoState.seen[hash]=Date.now();
+  const parsed=parseNotificationText(text,{app:obj.app||obj.package||"",
+    date:obj.date||todayStr()});
+  const item={id:uid(),hash,parsed,status:"pending",ts:Date.now(),
+    source:parsed.source,raw:text.slice(0,300)};
+  autoState.inbox.unshift(item);
+  autoState.inbox=autoState.inbox.slice(0,60);
+  if(autoState.autoAdd && parsed.kind!=="unknown" && parsed.confidence>=0.75){
+    applyCaptured(item);
+    toast("Auto-captured · "+parsed.title);
+  } else if(parsed.kind!=="unknown") toast("Captured · check Auto Capture to confirm");
+  autoSave(); render();
+  return item;
+}
+function ingestSteps(n){
+  const steps=Number(n&&(n.steps??n))||0;
+  if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
+  return null;
+}
+window.PlanoraAuto={version:"5.0.0",ingestNotification,ingestSteps,
+  parseNotificationText};
+document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
+async function pollNativeBridge(){
+  const nb=nativeBridge(); if(!nb) return;
+  try{ if(nb.setSecureScreen) nb.setSecureScreen(true); }catch{}
+  try{
+    if(nb.getPendingNotifications){
+      let list=await nb.getPendingNotifications();
+      if(typeof list==="string") list=JSON.parse(list||"[]");
+      (Array.isArray(list)?list:[]).forEach(ingestNotification);
+    }
+  }catch{}
+  try{
+    if(nb.getTodaySteps){ const s=await nb.getTodaySteps();
+      if(s!=null) ingestSteps(s); }
+  }catch{}
+}
+function autoCaptureHtml(){
+  const nb=nativeBridge();
+  const pending=autoState.inbox.filter(i=>i.status==="pending");
+  const recent=autoState.inbox.filter(i=>i.status==="added").slice(0,3);
+  const kindIcon={spend:"🧾",income:"💰",steps:"👟",reminder:"🔔",unknown:"📩"};
+  return `<div class="auto-card"><h4>✨ Auto Capture</h4>
+    <p class="life-note">Less typing: spending, steps and reminder messages are
+      captured automatically and sorted into Money, Health and Reminder.
+      Important reminders &amp; plans you still add yourself. Nothing leaves this device.</p>
+    <div class="auto-status">
+      <span class="auto-chip">${nb?"📱 Android bridge connected":"🌐 Web mode — paste a notification below"}</span>
+      <span class="auto-chip">${pending.length} waiting</span>
+      <span class="auto-chip">Auto-add ${autoState.autoAdd?"on":"off"}</span>
+      <button type="button" class="auto-chip" data-act="auto-toggle-add">
+        ${autoState.autoAdd?"Turn auto-add off":"Turn auto-add on"}</button>
+      ${nb?`<button type="button" class="auto-chip" data-act="auto-native-access">Notification access</button>
+      <button type="button" class="auto-chip" data-act="auto-native-poll">Sync now</button>`:""}
+    </div>
+    ${pending.length?`<div class="auto-inbox">${pending.slice(0,5).map(i=>`
+      <div class="auto-item"><b>${kindIcon[i.parsed.kind]||"📩"} ${esc(i.parsed.title)}</b>
+        <small>${esc(i.parsed.kind)} · ${esc(i.parsed.category||"")} · ${esc(i.source||"")}
+          · ${Math.round((i.parsed.confidence||0)*100)}% sure</small>
+        <div class="conf"><i style="width:${Math.round((i.parsed.confidence||0)*100)}%"></i></div>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="btn gold small" data-act="auto-approve" data-id="${esc(i.id)}">✓ Add</button>
+          <button type="button" class="btn ghost small" data-act="auto-edit" data-id="${esc(i.id)}">Edit</button>
+          <button type="button" class="btn ghost small" data-act="auto-dismiss" data-id="${esc(i.id)}">Dismiss</button>
+        </div></div>`).join("")}</div>`
+      :`<p class="life-note">Nothing waiting. New captures will appear here for one-tap confirm.</p>`}
+    ${recent.length?`<p class="life-note" style="margin-top:8px">Recently auto-added: ${
+      recent.map(i=>esc(i.parsed.title)).join(" · ")}</p>`:""}
+    <textarea class="auto-paste" id="autoPaste" rows="2"
+      placeholder="Paste a bank / UPI / health / message notification here… e.g. Rs.350 debited to Swiggy via UPI"
+      aria-label="Paste a notification to capture"></textarea>
+    <div class="btn-row"><button type="button" class="btn gold small" data-act="auto-paste-add">Capture this</button>
+      <span class="life-note">${nb?"Android captures arrive by themselves once access is granted."
+        :"On iPhone/web, other apps' notifications cannot be read — paste is the honest fallback. Android app captures automatically."}</span></div>
+  </div>`;
+}
+function autoAction(act,id){
+  const item=autoState.inbox.find(i=>i.id===id);
+  if(act==="auto-toggle-add"){ autoState.autoAdd=!autoState.autoAdd; autoSave();
+    refreshAutoProfile(); renderHome();
+    toast("Auto-add "+(autoState.autoAdd?"on — confident captures add themselves":"off — you confirm each capture")); }
+  else if(act==="auto-paste-add"){ const el=$("#autoPaste");
+    if(el&&el.value.trim()) ingestNotification({app:"Pasted notification",text:el.value.trim()});
+    else toast("Paste a notification first"); }
+  else if(act==="auto-native-access"){ const nb=nativeBridge();
+    try{ if(nb&&nb.requestNotificationAccess) nb.requestNotificationAccess();
+      else toast("Open Android Settings → Notification access → Planora"); }catch{} }
+  else if(act==="auto-native-poll"){ pollNativeBridge(); toast("Syncing captures…"); }
+  else if(!item) return;
+  else if(act==="auto-approve"){ applyCaptured(item); render();
+    toast("Added · "+item.parsed.title); }
+  else if(act==="auto-dismiss"){ item.status="dismissed"; autoSave(); renderHome();
+    toast("Dismissed"); }
+  else if(act==="auto-edit"){
+    const p=item.parsed;
+    if(p.kind==="spend"||p.kind==="income"){
+      const amt=Number(prompt("Amount ₹",p.amount)); if(!(amt>0)) return;
+      const label=prompt("Label",p.merchant||""); if(label===null) return;
+      p.amount=amt; p.merchant=label||p.merchant;
+      p.title=(p.kind==="income"?"Received ₹":"Spent ₹")+amt.toLocaleString("en-IN")+" · "+p.merchant;
+    } else if(p.kind==="steps"){
+      const n=Number(prompt("Steps today",p.steps)); if(!(n>0)) return;
+      p.steps=n; p.title=n.toLocaleString("en-IN")+" steps";
+    } else {
+      const title=prompt("Reminder title",p.title); if(!title) return;
+      const date=prompt("Date (YYYY-MM-DD)",p.date||todayStr());
+      if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast("Date must be YYYY-MM-DD"); return; }
+      p.title=title; if(date) p.date=date; p.kind="reminder";
+    }
+    applyCaptured(item); render(); toast("Added · "+p.title);
+  }
+}
+function refreshAutoProfile(){
+  const t=$("#autoToggle"); if(t) t.textContent="Auto-add "+(autoState.autoAdd?"on":"off");
+  const st=$("#autoStatus"); if(st) st.textContent=nativeBridge()
+    ? "Android bridge connected · on-device only"
+    : "Web mode: paste notifications · Android app captures automatically";
+  const sh=$("#shieldToggle"); if(sh) sh.textContent="Shield "+(autoState.shield?"on":"off");
+  const sel=$("#autoLockSel"); if(sel) sel.value=String(autoState.autoLockMin||0);
+}
+/* Privacy: shield cover on hide/blur + optional auto-lock PIN timer.
+   Web pages cannot block screenshots; the Android wrapper sets
+   FLAG_SECURE via PlanoraNative.setSecureScreen(true). */
+let lastActive=Date.now(), shieldTimer=null;
+function showShield(){ if(autoState.shield) $("#privacyShield").classList.add("on"); }
+function hideShield(){ clearTimeout(shieldTimer);
+  shieldTimer=setTimeout(()=>$("#privacyShield").classList.remove("on"),450); }
+function maybeAutoLock(){
+  const mins=Number(autoState.autoLockMin)||0;
+  if(mins>0 && localStorage.getItem(PIN_KEY) &&
+     Date.now()-lastActive>mins*60000){
+    sessionStorage.removeItem("planora_unlocked");
+    $("#lock").classList.add("on");
+  }
+}
+function initPrivacy(){
+  refreshAutoProfile();
+  const at=$("#autoToggle"); if(at) at.onclick=()=>autoAction("auto-toggle-add");
+  const sh=$("#shieldToggle"); if(sh) sh.onclick=()=>{
+    autoState.shield=!autoState.shield; autoSave(); refreshAutoProfile();
+    toast("Privacy shield "+(autoState.shield?"on 🔒":"off")); };
+  const sel=$("#autoLockSel"); if(sel) sel.onchange=()=>{
+    autoState.autoLockMin=Number(sel.value)||0; autoSave();
+    toast(autoState.autoLockMin?("Auto-lock after "+autoState.autoLockMin+" min idle")
+      :"Auto-lock off"); };
+  const rp=$("#festReplay"); if(rp) rp.onclick=()=>startFestivalIntro(true);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){ showShield(); }
+    else { lastActive=Date.now(); maybeAutoLock(); hideShield(); pollNativeBridge(); }
+  });
+  window.addEventListener("blur",showShield);
+  window.addEventListener("focus",()=>{ lastActive=Date.now(); hideShield(); });
+  ["pointerdown","keydown","touchstart"].forEach(ev=>
+    document.addEventListener(ev,()=>{ lastActive=Date.now(); },{passive:true}));
+  setInterval(maybeAutoLock,30000);
+}
+/* Festival intro: elaborate header + footer for the first 60 seconds
+   after open / login, then fades to the subtle corner elements.
+   Re-opening or logging in again shows it again. Skip anytime. */
+let introTimer=null, introTick=null, introShown=false;
+const INTRO_SECONDS=60;
+function introScene(kind){
+  const E=(e,cls="")=>`<span class="intro-emoji ${cls}">${e}</span>`;
+  const band=(c)=>`<div class="intro-band" style="background:${c}"></div>`;
+  const tri=`<div class="intro-flag"><i class="saffron"></i><i class="white">☸</i><i class="green"></i></div>`;
+  const scenes={
+    christmas:{head:`<img class="intro-img intro-santa" src="festival/santa.webp" alt="">${E("❄️")}<img class="intro-img intro-swing" src="festival/branch.webp" alt="">`,
+      foot:`${E("🎄","big")}${E("🎁")}${E("⛄","big")}${E("🦌")}${E("🎄")}`},
+    diwali:{head:`${E("🏵️")}${E("🎆","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🎇","big")}${E("🏵️")}`,
+      foot:`<img class="intro-img" src="festival/diya.webp" alt="">${E("🌼")}${E("🪔","big")}${E("🧨")}<img class="intro-img" src="festival/diya.webp" alt="">`},
+    navratri:{head:`${E("🏵️")}${E("💃","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🎆")}${E("🏵️")}`,
+      foot:`${E("🪔","big")}${E("🌼")}${E("🥁","big")}${E("🌺")}${E("🪔")}`},
+    pongal:{head:`${E("🌾","big")}${E("☀️","big")}${E("🎋","big")}${E("🌾")}`,
+      foot:`${E("🐄","big")}${E("🍯","big")}${E("🎋")}${E("🍚","big")}${E("🌼")}`},
+    onam:{head:`${E("🍌","big")}${E("🌼","big")}${E("🪔","big")}${E("🌺")}`,
+      foot:`${E("🌼","big")}${E("🛶","big")}${E("🏵️","big")}${E("🍃")}${E("🌼")}`},
+    ramzan:{head:`<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">${E("🌙","big")}${E("⭐")}<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">`,
+      foot:`${E("🕌","big")}${E("🌙")}${E("🍇")}${E("⭐","big")}${E("🕌")}`},
+    holi:{head:`${E("🎨","big")}${E("🩷","big")}${E("💛","big")}${E("🩵","big")}`,
+      foot:`${E("🌈","big")}${E("🎨")}${E("🪣","big")}${E("🌸")}${E("🎨","big")}`},
+    newyear:{head:`${E("🎆","big")}${E("🎇","big")}${E("🥳","big")}${E("🎆")}`,
+      foot:`${E("🎉","big")}${E("🕛","big")}${E("🎊","big")}${E("✨")}${E("🎉")}`},
+    tricolour:{head:`${tri}${E("🏵️")}${E("🎆")}`,
+      foot:`${band("linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,#2f9e5f 66%)")}${E("🌼")}${E("🕊️","big")}${E("🇮🇳","big")}${E("🌼")}`}
+  };
+  return scenes[kind]||scenes.newyear;
+}
+function endFestivalIntro(fast){
+  const el=$("#festivalIntro"); if(!el) return;
+  clearTimeout(introTimer); clearInterval(introTick);
+  el.classList.add("fading");
+  setTimeout(()=>{ el.classList.remove("on","fading");
+    document.body.classList.remove("intro-on"); }, fast?350:1000);
+}
+function startFestivalIntro(force){
+  const fest=activeFestival(appToday());
+  if(!fest){ if(force) toast("No festival theme right now — it comes 7 days before each festival 🌙"); return; }
+  if(introShown && !force) return;
+  introShown=true;
+  const scene=introScene(fest.kind);
+  $("#introHead").innerHTML=scene.head;
+  $("#introFoot").innerHTML=scene.foot;
+  $("#introGreet").textContent=(FEST_ICON[fest.kind]||"✨")+" "+fest.greet+
+    (fest.inDays===0?" · Today":" · in "+fest.inDays+(fest.inDays===1?" day":" days"));
+  const el=$("#festivalIntro");
+  el.classList.remove("fading"); el.classList.add("on");
+  document.body.classList.add("intro-on");
+  let left=INTRO_SECONDS;
+  const paint=()=>{ $("#introCount").textContent="Theme fades in "+left+"s";
+    $("#introBar").style.width=(left/INTRO_SECONDS*100)+"%"; };
+  paint();
+  clearTimeout(introTimer); clearInterval(introTick);
+  introTick=setInterval(()=>{ left--; if(left<=0){ endFestivalIntro(false); } else paint(); },1000);
+  introTimer=setTimeout(()=>endFestivalIntro(false),INTRO_SECONDS*1000);
+}
+
 function homeCatTile(kind,c,small){
   const list = kind==="reminders" ? state.reminders : state.plans;
   const n = list.filter(x=>x.category===c.id).length;
@@ -2161,7 +2579,7 @@ function renderHome(){
     <h2 class="greet-serif">${greetingWord()}<br><span class="nm">Srinath</span></h2>
     <p class="calm-line">Here's your calm plan for today.</p>
     ${lifePillsHtml()}
-    ${lifeSection==="today" ? todayLifeHtml() : ""}
+    ${lifeSection==="today" ? todayLifeHtml()+autoCaptureHtml() : ""}
     ${advanceDue.length?`<div class="greet-note"><b>${advanceDue.length} advance reminder${advanceDue.length>1?"s":""} due now.</b></div>`:""}
     ${fest?`<div class="hang-compact">${hangingLightsHtml(fest)}</div>`:""}
     ${lifeSection==="today" ? todayHomeHtml({weekStrip,moodHtml,waterHtml,glasses,plant,habitsDone,streak,habitHtml,homeTiles,allCats,selLabel,focusItems,sel,t,remaining}) : lifeSectionHtml()}`;
@@ -2702,6 +3120,7 @@ document.addEventListener("click",e=>{
     } else { r.done=!r.done; toast(r.done?"Done ✓":"Reopened"); }
     save(); render();
   }
+  else if(act.startsWith("auto-")) autoAction(act,id);
   else if(act.startsWith("life-")) lifeAction(act,id);
 });
 document.addEventListener("keydown",e=>{
@@ -3182,11 +3601,13 @@ $("#pinBtn").onclick=async()=>{
     refreshPinBtn(); toast("PIN lock on 🔒");
   }
 };
+$("#introSkip").onclick=()=>endFestivalIntro(true);
 $("#unlockBtn").onclick=async()=>{
   const pin=$("#pinInput").value;
   if(await sha256(pin)===localStorage.getItem(PIN_KEY)){
     sessionStorage.setItem("planora_unlocked","1");
     $("#lock").classList.remove("on"); toast("Welcome back 🌙");
+    introShown=false; startFestivalIntro();
   } else toast("Wrong PIN");
 };
 $("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#unlockBtn").click(); });
@@ -3240,6 +3661,9 @@ applyMode();
 renderFestival();
 refreshAnimToggle();
 render();
+initPrivacy();
+pollNativeBridge();
+if(!document.querySelector("#lock.on")) startFestivalIntro();
 </script>
 </body>
 </html>
