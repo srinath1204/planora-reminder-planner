@@ -1114,6 +1114,96 @@ body.intro-on #festivalBack,body.intro-on #festivalFront{opacity:1}
 body.anim-paused #festivalIntro *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#festivalIntro *{animation:none!important}}
 
+
+/* ===== v5.2.0 Festival theme: SMALL background-only header strip =====
+   User correction: Pongal/other themes overlapped text. The theme now
+   lives ONLY in a reserved 72px strip at the very top edge, BEHIND all
+   content (z-index 0; .wrap is z-index 1, header z-index 2), elements
+   max 44px at low opacity, confined to the top corners/edges,
+   pointer-events none. Reserved top padding pushes the header,
+   greeting, title, tabs and cards fully below the strip, so no
+   festival element can overlap any word. No footer theme. The
+   60-second intro uses the same small strip; after it fades the
+   subtle layer is even softer. */
+:root{--fest-strip:72px}
+#festivalBack,#festivalFront{position:fixed;top:0;left:0;right:0;bottom:auto;
+  height:var(--fest-strip);z-index:0;overflow:hidden;pointer-events:none;opacity:.38}
+body.intro-on #festivalBack,body.intro-on #festivalFront{opacity:.62}
+.wrap{position:relative;z-index:1;transition:padding-top .3s ease}
+header.top{position:relative;z-index:2}
+body.festival-on .wrap,body.intro-on .wrap{padding-top:calc(18px + var(--fest-strip))}
+/* Every subtle element: tiny, top corners/edges only, low opacity */
+.fest-el{max-width:44px;max-height:44px;width:auto;height:auto;object-fit:contain;
+  opacity:.62;filter:drop-shadow(0 3px 7px rgba(90,60,20,.22))}
+.fest-el.santa{width:44px;top:12px;left:0}
+.fest-el.branch-tl{width:40px;top:4px;left:4px}
+.fest-el.branch-tr{width:40px;top:4px;right:4px}
+.fest-el.diya-tl{width:40px;top:14px;left:4px}
+.fest-el.diya-tr{width:40px;top:14px;right:4px}
+.fest-el.lantern-tl{width:34px;top:2px;left:8px}
+.fest-el.lantern-tr{width:34px;top:2px;right:8px}
+.fest-deco,.fest-kolam{max-width:44px;max-height:44px;opacity:.58;pointer-events:none}
+.fest-marigold{width:44px;height:32px;top:4px}
+.fest-marigold.tl{left:4px}.fest-marigold.tr{right:4px}
+.fest-kolam{width:44px;height:44px}
+.fest-kolam.tl{top:6px;left:6px}.fest-kolam.tr{top:6px;right:6px}
+.fest-kolam.top{width:44px;height:44px;left:auto;right:52px;top:8px;transform:none;animation:kolamSpin 60s linear infinite}
+.fest-cane{width:8px;height:44px;top:12px}
+.fest-cane.left{left:2px}.fest-cane.right{right:2px}
+.fest-pookalam{width:44px;height:44px;left:auto;right:52px;top:8px;transform:none;animation:kolamSpin 80s linear infinite}
+.fest-lampglow{width:44px;height:44px;filter:blur(6px)}
+.fest-lampglow.tl{top:8px;left:4px}.fest-lampglow.tr{top:8px;right:4px}
+.fest-flameglow{width:36px;height:36px;filter:blur(5px)}
+.fest-flameglow.tl{top:12px;left:8px}.fest-flameglow.tr{top:12px;right:8px}
+.fest-colourcloud{width:44px;height:44px;filter:blur(12px);opacity:.5}
+.fest-colourcloud.pink{top:4px;left:4px}.fest-colourcloud.blue{top:4px;right:4px}
+.fest-colourcloud.yellow{top:4px;left:52px}.fest-colourcloud.green{top:4px;right:52px}
+.fest-flag{width:44px;height:30px;top:14px;right:64px;opacity:.72}
+.fest-sun{width:44px;height:44px;top:6px;right:6px;filter:blur(3px)}
+.fest-crescent{width:28px;height:28px;top:14px;right:64px;box-shadow:8px 3px 0 0 rgba(255,238,190,.9)}
+.fest-particle{max-width:10px;max-height:10px;top:2px}
+.fest-twinkle{max-width:8px;max-height:8px}
+.fest-burst{max-width:44px;max-height:44px}
+.fest-glowpulse{max-width:44px;max-height:28px;filter:blur(10px)}
+@keyframes festFall{0%{transform:translate3d(0,-6px,0);opacity:0}20%{opacity:var(--op,.55)}
+  100%{transform:translate3d(6px,54px,0);opacity:0}}
+@keyframes festConfetti{0%{transform:translate3d(0,-6px,0) rotate(0deg);opacity:0}
+  20%{opacity:var(--op,.55)}100%{transform:translate3d(8px,54px,0) rotate(300deg);opacity:0}}
+@keyframes festTwinkle{0%,100%{transform:translateY(0) scale(.6);opacity:.12}
+  50%{transform:translateY(-4px) scale(1.05);opacity:var(--op,.6)}}
+@keyframes festRise{0%{transform:translate3d(0,10px,0);opacity:0}20%{opacity:var(--op,.5)}
+  100%{transform:translate3d(6px,-44px,0);opacity:0}}
+@keyframes santaRoam{0%{transform:translateX(-52px) translateY(0)}
+  50%{transform:translateX(46vw) translateY(-4px)}
+  100%{transform:translateX(calc(100vw + 8px)) translateY(0)}}
+/* 60-second intro: same small reserved strip, corners only */
+#festivalIntro{position:fixed;top:0;left:0;right:0;bottom:auto;height:var(--fest-strip);
+  z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s ease}
+#festivalIntro.on{opacity:.72}#festivalIntro.fading{opacity:0}
+.intro-head{position:absolute;left:0;right:0;top:0;height:var(--fest-strip);
+  overflow:hidden;display:flex;align-items:center;justify-content:space-between;
+  padding:6px 76px 6px 52px;background:linear-gradient(180deg,rgba(255,243,214,.42),transparent)}
+html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,90,.42),transparent)}
+.intro-side{display:flex;align-items:center;gap:6px;max-height:44px}
+.intro-emoji{font-size:26px;line-height:1;filter:drop-shadow(0 3px 5px rgba(90,60,20,.2));
+  animation:introBob 2.8s ease-in-out infinite alternate}
+.intro-emoji.big{font-size:26px}
+.intro-img{height:36px;max-width:44px;width:auto;object-fit:contain;
+  filter:drop-shadow(0 3px 6px rgba(90,60,20,.22))}
+.intro-santa{animation:introBob 2.8s ease-in-out infinite alternate}
+.intro-flag{width:44px;height:30px;border-radius:5px;box-shadow:0 4px 10px rgba(90,60,20,.2)}
+.intro-flag .white{font-size:11px}
+.intro-band{height:4px;opacity:.7}
+.intro-greet{display:none}
+.intro-progress{position:absolute;top:64px;left:12px;width:36px;height:4px}
+.intro-count{position:absolute;top:6px;left:12px;font-size:10px;opacity:.85}
+#introSkip{display:none;position:fixed;top:8px;right:10px;z-index:47;pointer-events:auto;
+  background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);
+  border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
+body.intro-on #introSkip{display:block}
+@keyframes introBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){#festivalIntro *,#festivalBack *,#festivalFront *{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1129,8 +1219,8 @@ body.anim-paused #festivalIntro *{animation-play-state:paused!important}
   <div class="intro-greet" id="introGreet"></div>
   <div class="intro-progress"><i id="introBar" style="width:100%"></i></div>
   <div class="intro-count" id="introCount"></div>
-  <button type="button" id="introSkip">Skip ✕</button>
 </div>
+<button type="button" id="introSkip">Skip ✕</button>
 
 
 <div class="lock" id="lock">
@@ -1189,17 +1279,17 @@ body.anim-paused #festivalIntro *{animation-play-state:paused!important}
           <select id="autoLockSel" aria-label="Auto-lock after idle">
             <option value="0">Off</option><option value="1">1 min</option>
             <option value="5">5 min</option><option value="15">15 min</option></select></div>
-        <div class="set-row"><div><b>Festival theme</b><small>Elaborate header only for 1 minute on open, then fades — no footer theme</small></div>
+        <div class="set-row"><div><b>Festival theme</b><small>Small background header strip only for 1 minute on open, then fades softer — never overlaps text, no footer theme</small></div>
           <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v5.1.0</span></div>
+          <span class="themechip">Planora v5.2.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.1.0</footer>
+  <footer>Planora v5.2.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2264,7 +2354,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.1.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.2.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -2441,29 +2531,33 @@ function initPrivacy(){
     document.addEventListener(ev,()=>{ lastActive=Date.now(); },{passive:true}));
   setInterval(maybeAutoLock,30000);
 }
-/* Festival intro: elaborate HEADER ONLY for the first 60 seconds
-   after open / login, then fades to the subtle header elements.
-   No footer festival theme at all (user correction, v5.1.0):
-   key elements that used to sit in the footer (Christmas tree /
-   snowman, Diwali diyas, Pongal cow/pot, Onam boat, tricolour band)
-   now live in the header scene. Re-opening or logging in again
-   shows it again. Skip anytime. */
+/* Festival intro (v5.2.0): SMALL background-only 72px header strip
+   for the first 60 seconds after open / login, then fades to the
+   even subtler strip elements. Reserved top padding keeps header,
+   greeting, title, tabs and cards below the strip — nothing ever
+   overlaps words. No footer theme. Re-opening/logging in shows it
+   again. Tiny Skip in the strip corner. */
 let introTimer=null, introTick=null, introShown=false;
 const INTRO_SECONDS=60;
 function introScene(kind){
-  const E=(e,cls="")=>`<span class="intro-emoji ${cls}">${e}</span>`;
+  /* v5.2.0: tiny corner clusters only (max 44px, low opacity via CSS),
+     left + right sides of the reserved 72px strip — centre and all
+     words stay completely clear. Pongal cow/pot/sugarcane are tiny
+     corner background elements, never over the greeting. */
+  const E=(e)=>`<span class="intro-emoji">${e}</span>`;
+  const side=(inner)=>`<span class="intro-side">${inner}</span>`;
   const band=(c)=>`<div class="intro-band" style="background:${c}"></div>`;
   const tri=`<div class="intro-flag"><i class="saffron"></i><i class="white">☸</i><i class="green"></i></div>`;
   const scenes={
-    christmas:`<img class="intro-img intro-santa" src="festival/santa.webp" alt="">${E("🎄","big")}${E("❄️")}${E("⛄","big")}${E("🎁")}<img class="intro-img intro-swing" src="festival/branch.webp" alt="">`,
-    diwali:`<img class="intro-img" src="festival/diya.webp" alt="">${E("🏵️")}${E("🎆","big")}${E("🪔","big")}${E("🎇","big")}${E("🧨")}<img class="intro-img" src="festival/diya.webp" alt="">`,
-    navratri:`${E("🏵️")}${E("💃","big")}<img class="intro-img" src="festival/diya.webp" alt="">${E("🪔","big")}${E("🥁","big")}${E("🌺")}${E("🏵️")}`,
-    pongal:`${E("🐄","big")}${E("🌾","big")}${E("☀️","big")}${E("🍯","big")}${E("🎋","big")}${E("🍚","big")}${E("🌼")}`,
-    onam:`${E("🌼","big")}${E("🍌","big")}${E("🪔","big")}${E("🛶","big")}${E("🏵️","big")}${E("🍃")}${E("🌼")}`,
-    ramzan:`<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">${E("🕌","big")}${E("🌙","big")}${E("⭐")}${E("🍇")}<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">`,
-    holi:`${E("🎨","big")}${E("🩷","big")}${E("🌈","big")}${E("💛","big")}${E("🪣","big")}${E("🩵","big")}${E("🌸")}`,
-    newyear:`${E("🎆","big")}${E("🎉","big")}${E("🥳","big")}${E("🕛","big")}${E("🎇","big")}${E("🎊","big")}${E("✨")}`,
-    tricolour:`${tri}${E("🏵️")}${E("🕊️","big")}${E("🇮🇳","big")}${E("🌼")}${band("linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,#2f9e5f 66%)")}`
+    christmas:side(`<img class="intro-img" src="festival/santa.webp" alt="">${E("🎄")}`)+side(`${E("⛄")}<img class="intro-img intro-swing" src="festival/branch.webp" alt="">`),
+    diwali:side(`<img class="intro-img" src="festival/diya.webp" alt="">${E("🏵️")}`)+side(`${E("🎆")}<img class="intro-img" src="festival/diya.webp" alt="">`),
+    navratri:side(`${E("🏵️")}<img class="intro-img" src="festival/diya.webp" alt="">`)+side(`${E("🪔")}${E("🌺")}`),
+    pongal:side(`${E("🐄")}${E("🍯")}`)+side(`${E("🎋")}${E("☀️")}`),
+    onam:side(`${E("🌼")}${E("🪔")}`)+side(`${E("🛶")}${E("🍌")}`),
+    ramzan:side(`<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">${E("🌙")}`)+side(`${E("⭐")}<img class="intro-img intro-swing" src="festival/lantern.webp" alt="">`),
+    holi:side(`${E("🎨")}${E("🩷")}`)+side(`${E("🌈")}${E("💛")}`),
+    newyear:side(`${E("🎆")}${E("✨")}`)+side(`${E("🎇")}${E("🎊")}`),
+    tricolour:side(tri)+side(`${E("🕊️")}${E("🌼")}`)+band("linear-gradient(90deg,#ff9933 33%,#ffffff 33% 66%,#2f9e5f 66%)")
   };
   return scenes[kind]||scenes.newyear;
 }
@@ -2486,7 +2580,7 @@ function startFestivalIntro(force){
   el.classList.remove("fading"); el.classList.add("on");
   document.body.classList.add("intro-on");
   let left=INTRO_SECONDS;
-  const paint=()=>{ $("#introCount").textContent="Theme fades in "+left+"s";
+  const paint=()=>{ $("#introCount").textContent=left+"s";
     $("#introBar").style.width=(left/INTRO_SECONDS*100)+"%"; };
   paint();
   clearTimeout(introTimer); clearInterval(introTick);
@@ -3483,13 +3577,13 @@ function spawnFestParticles(container, media, count){
     const isCrystal = media.particle==="snow" && i%4===0;
     const isBokeh = media.particle==="snow" && i%4===2;
     d.className="fest-particle "+(isCrystal?"crystal":isBokeh?"bokeh":media.particle);
-    const size = isCrystal ? 13+Math.random()*11
-      : isBokeh ? 7+Math.random()*9
+    const size = isCrystal ? 7+Math.random()*3
+      : isBokeh ? 5+Math.random()*4
       : media.particle==="confetti" ? 4+Math.random()*4 : 2.5+Math.random()*3.5;
     d.style.width=size+"px";
     d.style.height=(media.particle==="confetti"&&!isCrystal?size*1.7:size)+"px";
     d.style.left=edgeLeft().toFixed(1)+"%";
-    if(media.particle==="glint") d.style.top=(Math.random()*26)+"%"; /* header zone only */
+    if(media.particle==="glint") d.style.top=(Math.random()*70)+"%"; /* inside 72px strip only */
     if(isCrystal) d.innerHTML=SNOW_CRYSTAL;
     else if(isBokeh || media.particle==="petal" || media.particle==="confetti"){
       const c=media.colors[i%media.colors.length];
@@ -3535,7 +3629,7 @@ function spawnSceneExtras(back, front, media){
       const s=3+Math.random()*4;
       d.style.width=s+"px"; d.style.height=s+"px";
       d.style.left=(Math.random()*100).toFixed(1)+"%";
-      d.style.top=(Math.random()*30).toFixed(1)+"%";
+      d.style.top=(Math.random()*70).toFixed(1)+"%";
       const c=media.colors[i%media.colors.length];
       d.style.background="radial-gradient(circle,#fff 0%,"+c+" 55%,transparent 78%)";
       d.style.boxShadow="0 0 10px "+c;
@@ -3548,10 +3642,10 @@ function spawnSceneExtras(back, front, media){
     for(let i=0;i<4;i++){
       const b=document.createElement("div");
       b.className="fest-burst";
-      const R=34+Math.random()*30;
+      const R=10+Math.random()*8;
       b.style.width=b.style.height=(R*2)+"px";
       b.style.left=(6+Math.random()*82)+"%";
-      b.style.top=(4+Math.random()*24)+"%";
+      b.style.top=(18+Math.random()*30)+"%";
       b.style.setProperty("--bc", media.colors[i%media.colors.length]);
       for(let k=0;k<12;k++){
         const s=document.createElement("i");
@@ -3570,10 +3664,10 @@ function spawnSceneExtras(back, front, media){
   for(let i=0;i<7;i++){
     const g=document.createElement("span");
     g.className="fest-glowpulse";
-    const s=54+Math.random()*70;
+    const s=24+Math.random()*20;
     g.style.width=s+"px"; g.style.height=(s*0.62)+"px";
     g.style.left=(4+Math.random()*88).toFixed(1)+"%";
-    g.style.top=(Math.random()*9).toFixed(1)+"%";
+    g.style.top=(Math.random()*40).toFixed(1)+"%";
     g.style.background="radial-gradient(ellipse,rgba(255,196,96,.75) 0%,transparent 70%)";
     g.style.animationDuration=(2.8+Math.random()*2.8).toFixed(1)+"s";
     g.style.animationDelay=(-Math.random()*3).toFixed(1)+"s";
