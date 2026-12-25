@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.1.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.2.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,21 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.2.0
+- **Festival theme no longer overlaps text (user correction):** the
+  theme is now a **small background-only 72px header strip** at the
+  very top edge for every festival (Pongal included). Elements are
+  **max 44px**, low opacity (intro 0.72, subtle layer 0.38 after the
+  fade), confined to the top corners/edges, behind all content
+  (z-index 0; app content z-index 1, header z-index 2) and
+  `pointer-events:none`. Reserved top padding pushes the header,
+  greeting, title, tabs and cards fully below the strip, so nothing
+  overlaps any word. Large emoji clusters are removed — Pongal
+  cow/pot/sugarcane/sun are tiny corner elements. The 60-second
+  intro on open/login still plays, in the same small strip, with a
+  tiny Skip/countdown in the strip corners, then fades softer.
+  No footer theme. All other features are unchanged.
 
 ## What's new in v5.1.0
 - **Festival theme is HEADER ONLY:** the footer festival theme is
