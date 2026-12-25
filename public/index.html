@@ -1204,6 +1204,22 @@ body.intro-on #introSkip{display:block}
 @keyframes introBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#festivalIntro *,#festivalBack *,#festivalFront *{animation:none!important}}
 
+
+/* ===== v5.3.0 Login identity + swipe back ===== */
+.login{position:fixed;inset:0;z-index:95;background:linear-gradient(170deg,var(--bg),var(--bg2));display:none;place-items:center;padding:20px;overflow:auto}
+html[data-mode="light"] .login{background:linear-gradient(170deg,#fbf7ef,#f3ecdc)}
+.login.on{display:grid}
+.login .box{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px 26px;text-align:center;box-shadow:var(--shadow)}
+.login .box img{width:76px;height:76px;border-radius:22px}
+.login h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;margin:14px 0 4px}
+.login .tag{color:var(--muted);font-size:14px;line-height:1.5}
+.login label{display:block;text-align:left;font-weight:800;font-size:13px;margin:18px 2px 7px}
+.login input{width:100%;box-sizing:border-box;padding:14px 15px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.login .err{color:#d84a35;font-size:13px;font-weight:700;min-height:18px;margin-top:10px}
+.login .note{color:var(--muted);font-size:12px;line-height:1.55;margin-top:14px}
+#swipeHint{position:fixed;left:0;top:50%;transform:translate(-110%,-50%);z-index:80;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(242,118,92,.94);color:#fff;font-size:24px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none;transition:transform .12s ease-out,opacity .12s}
+#swipeHint.on{transform:translate(10px,-50%)}
+.profile-mobile{color:var(--muted);font-weight:700;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1222,6 +1238,24 @@ body.intro-on #introSkip{display:block}
 </div>
 <button type="button" id="introSkip">Skip ✕</button>
 
+
+
+<div class="login" id="loginScreen" role="dialog" aria-modal="true" aria-label="Planora login">
+  <div class="box">
+    <img src="/icon-512.png" alt="Planora icon">
+    <h2>Welcome to Planora</h2>
+    <p class="tag">Enter your name and mobile number.<br>Your name will show in the app header.</p>
+    <label for="loginName">Your name</label>
+    <input id="loginName" type="text" autocomplete="name" maxlength="40" placeholder="e.g. Priya">
+    <label for="loginMobile">Mobile number</label>
+    <input id="loginMobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="e.g. 98765 43210">
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn gold" id="loginBtn" type="button" style="width:100%;padding:15px">Continue</button>
+    <button class="btn ghost" id="loginCancel" type="button" style="width:100%;padding:12px;margin-top:10px;display:none">Cancel</button>
+    <p class="note">Saved only on this device. This is a local login — no OTP or server verification yet, and nothing is sent anywhere.</p>
+  </div>
+</div>
+<div id="swipeHint" aria-hidden="true">‹</div>
 
 <div class="lock" id="lock">
   <div class="box">
@@ -1247,7 +1281,7 @@ body.intro-on #introSkip{display:block}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
       <span class="bellbadge" id="bellBadge" hidden>0</span>
     </button>
-    <button class="avatarbtn" id="avatarBtn" type="button" aria-label="Profile and settings">S</button>
+    <button class="avatarbtn" id="avatarBtn" type="button" aria-label="Profile and settings">?</button>
   </header>
 
   <section class="view on" id="view-home"></section>
@@ -1256,8 +1290,10 @@ body.intro-on #introSkip{display:block}
   <section class="view" id="view-planner"></section>
   <section class="view" id="view-profile">
     <div class="profile-card">
-      <div class="profile-ava">S</div>
-      <h3>Srinath</h3>
+      <div class="profile-ava" id="profileAva">?</div>
+      <h3 id="profileName">Your name</h3>
+      <div class="profile-mobile" id="profileMobile"></div>
+      <div class="btn-row" style="justify-content:center;margin-top:12px"><button class="btn ghost small" id="editIdentityBtn" type="button">Edit name / mobile</button><button class="btn ghost small" id="logoutBtn" type="button">Log out</button></div>
       <div class="profile-counts" id="profileCounts"></div>
       <div style="margin-top:14px">
         <div class="set-row"><div><b>Appearance</b><small>Light, Dark or follow your phone</small></div>
@@ -1283,13 +1319,13 @@ body.intro-on #introSkip{display:block}
           <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
-        <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v5.2.0</span></div>
+        <div class="set-row"><div><b>Your data</b><small>Saved only on this device. Local login only — no OTP/server verification, no sync.</small></div>
+          <span class="themechip">Planora v5.3.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.2.0</footer>
+  <footer>Planora v5.3.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2120,10 +2156,10 @@ function swapDayTimes(aId, bId){
 }
 function lifeAction(act, id){
   const val = (sel) => { const el = $(sel); return el ? el.value.trim() : ""; };
-  if(act==="life-section"){ lifeSection = id; renderHome(); }
-  else if(act==="life-go-health"){ lifeSection="health"; renderHome(); }
-  else if(act==="life-go-library"){ lifeSection="library"; renderHome(); }
-  else if(act==="life-go-money"){ lifeSection="money"; renderHome(); }
+  if(act==="life-section"){ if(id!==lifeSection) navPush(); lifeSection = id; renderHome(); }
+  else if(act==="life-go-health"){ if(lifeSection!=="health") navPush(); lifeSection="health"; renderHome(); }
+  else if(act==="life-go-library"){ if(lifeSection!=="library") navPush(); lifeSection="library"; renderHome(); }
+  else if(act==="life-go-money"){ if(lifeSection!=="money") navPush(); lifeSection="money"; renderHome(); }
   else if(act==="life-move"){
     const [rid,dir] = String(id).split(":");
     const todays = sortedReminders().filter(r=>!r.done && r.date===todayStr())
@@ -2354,7 +2390,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.2.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.3.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -2709,7 +2745,7 @@ function renderHome(){
 
   $("#view-home").innerHTML = `
     <div class="home-date">${esc(fullDateLabel(appToday()))}${fest?` · ${esc(fest.greet)}`:""}</div>
-    <h2 class="greet-serif">${greetingWord()}<br><span class="nm">Srinath</span></h2>
+    <h2 class="greet-serif">${greetingWord()}<br><span class="nm">${esc(userFirstName())}</span></h2>
     <p class="calm-line">Here's your calm plan for today.</p>
     ${lifePillsHtml()}
     ${lifeSection==="today" ? todayLifeHtml()+autoCaptureHtml() : ""}
@@ -2801,7 +2837,8 @@ function renderProfile(){
   el.textContent = state.reminders.length+" reminders · "+state.plans.length+
     " plans · "+completedCount()+" completed";
 }
-function goView(v){
+function goView(v, opts){
+  if(!(opts&&opts.restore) && v!==view) navPush();
   view = v;
   applyTheme((v==="reminders"||v==="planner") ? v : null,
     (v==="reminders"||v==="planner") ? filters[v].cat : "all");
@@ -2984,8 +3021,8 @@ function catGrid(cats,selected,kind){
       <span class="ic" style="background:${CAT_TILE_BG[c.id]||"#ece7dd"}">${catImg(kind||"reminders",c)}</span>${esc(c.label)}
     </button>`).join("")}</div>`;
 }
-function openSheet(html){ $("#sheet").innerHTML=html; $("#modal").classList.add("on"); }
-function closeSheet(){ $("#modal").classList.remove("on"); }
+function openSheet(html){ const was=$("#modal").classList.contains("on"); $("#sheet").innerHTML=html; $("#modal").classList.add("on"); if(!was) navPush({modal:true}); }
+function closeSheet(){ const was=$("#modal").classList.contains("on"); $("#modal").classList.remove("on"); if(was && !navRestoring) navDropModalMarker(); }
 
 function reminderForm(existing, presetCat){
   const draft = existing ? {...existing, details:{...(existing.details||{})}}
@@ -3709,6 +3746,166 @@ $("#animToggle").onclick=()=>{
   refreshAnimToggle();
 };
 
+
+/* ---------- v5.3.0 Login identity (device-only, no OTP/server) ----------
+   No default name anywhere: first open asks name + mobile, stored in
+   planora_user_v53. Header greeting/avatar/Profile use the entered
+   identity. Logout clears identity only; reminders/plans stay. */
+const USER_KEY="planora_user_v53";
+function loadUser(){
+  try{ const u=JSON.parse(localStorage.getItem(USER_KEY));
+    if(u && typeof u.name==="string" && u.name.trim() && /^\d{10}$/.test(String(u.mobile||""))) return u;
+  }catch{}
+  return null;
+}
+let currentUser=loadUser();
+function userFirstName(){ return currentUser ? currentUser.name.trim().split(/\s+/)[0] : "there"; }
+function maskMobile(m){ m=String(m||""); return m.length===10 ? "+91 "+m.slice(0,2)+"••• ••"+m.slice(7) : m; }
+function validateIdentity(name,mobileRaw){
+  const cleanName=String(name||"").trim().replace(/\s+/g," ");
+  let digits=String(mobileRaw||"").replace(/\D/g,"");
+  if(digits.length===12 && digits.startsWith("91")) digits=digits.slice(2);
+  if(digits.length===11 && digits.startsWith("0")) digits=digits.slice(1);
+  if(cleanName.length<2) return {error:"Please enter your name."};
+  if(!/^[6-9]\d{9}$/.test(digits)) return {error:"Enter a valid 10-digit mobile number."};
+  return {name:cleanName,mobile:digits};
+}
+function refreshIdentity(){
+  const initial=currentUser ? currentUser.name.trim().charAt(0).toUpperCase() : "?";
+  const av=$("#avatarBtn"); if(av){ av.textContent=initial;
+    av.setAttribute("aria-label", currentUser ? "Profile — "+currentUser.name : "Profile and settings"); }
+  const pa=$("#profileAva"); if(pa) pa.textContent=initial;
+  const pn=$("#profileName"); if(pn) pn.textContent=currentUser ? currentUser.name : "Your name";
+  const pm=$("#profileMobile"); if(pm) pm.textContent=currentUser ? maskMobile(currentUser.mobile) : "";
+}
+function showLogin(prefill){
+  const el=$("#loginScreen"); if(!el) return;
+  $("#loginName").value=prefill&&currentUser?currentUser.name:"";
+  $("#loginMobile").value=prefill&&currentUser?currentUser.mobile:"";
+  $("#loginErr").textContent="";
+  $("#loginCancel").style.display=currentUser?"block":"none";
+  el.classList.add("on");
+  setTimeout(()=>{ try{$("#loginName").focus();}catch{} },60);
+}
+function hideLogin(){ const el=$("#loginScreen"); if(el) el.classList.remove("on"); }
+function maybeShowPinAfterLogin(){
+  if(localStorage.getItem(PIN_KEY) && !sessionStorage.getItem("planora_unlocked"))
+    $("#lock").classList.add("on");
+  else if(!document.querySelector("#lock.on") && typeof startFestivalIntro==="function"){
+    introShown=false; startFestivalIntro();
+  }
+}
+function submitLogin(){
+  const v=validateIdentity($("#loginName").value,$("#loginMobile").value);
+  if(v.error){ $("#loginErr").textContent=v.error; return; }
+  const isNew=!currentUser;
+  currentUser={name:v.name,mobile:v.mobile,
+    created:currentUser&&currentUser.created?currentUser.created:new Date().toISOString()};
+  try{ localStorage.setItem(USER_KEY,JSON.stringify(currentUser)); }catch{}
+  hideLogin(); refreshIdentity(); render();
+  toast((isNew?"Welcome, ":"Saved, ")+userFirstName()+" 🌙");
+  maybeShowPinAfterLogin();
+}
+$("#loginBtn").onclick=submitLogin;
+$("#loginCancel").onclick=()=>{ if(currentUser) hideLogin(); };
+["#loginName","#loginMobile"].forEach(sel=>$(sel).addEventListener("keydown",e=>{
+  if(e.key==="Enter") submitLogin();
+}));
+$("#editIdentityBtn").onclick=()=>showLogin(true);
+$("#logoutBtn").onclick=()=>{
+  if(!confirm("Log out of Planora on this device? Your reminders and plans stay saved here; only your name and mobile are removed.")) return;
+  currentUser=null;
+  try{ localStorage.removeItem(USER_KEY); }catch{}
+  sessionStorage.removeItem("planora_unlocked");
+  refreshIdentity(); render(); showLogin(false);
+  toast("Logged out — your data stays on this device");
+};
+
+/* ---------- v5.3.0 Swipe back + navigation history ----------
+   Stack of {view,section,modal}. Edge swipe (start x<28, right >70px)
+   or browser/Android back returns to the previous view/section, or
+   closes an open sheet first — it never closes the app. At root it
+   stays put. Swipes starting on inputs/sliders/drag rows/scrollable
+   rows are ignored so drag-day, pills and forms keep working. */
+let navStack=[], navRestoring=false;
+function navSnapshot(extra){ return Object.assign({view,section:lifeSection},extra||{}); }
+function navPush(extra){
+  const snap=navSnapshot(extra), top=navStack[navStack.length-1];
+  if(top && top.view===snap.view && top.section===snap.section && !!top.modal===!!snap.modal) return;
+  navStack.push(snap); if(navStack.length>50) navStack.shift();
+  try{ history.pushState({planoraNav:navStack.length},""); }catch{}
+}
+function navDropModalMarker(){
+  const top=navStack[navStack.length-1];
+  if(top && top.modal){ navStack.pop();
+    /* consume the browser-history entry we pushed for the sheet */
+    navRestoring=true; try{ history.back(); }catch{ navRestoring=false; }
+    setTimeout(()=>{ navRestoring=false; },80);
+  }
+}
+function navBack(){
+  if($("#loginScreen").classList.contains("on")){ toast("Enter your name and mobile to continue"); return true; }
+  if($("#modal").classList.contains("on")){
+    navRestoring=true; closeSheet(); navRestoring=false;
+    const top=navStack[navStack.length-1];
+    if(top && top.modal) navStack.pop();
+    return true;
+  }
+  const prev=navStack.pop();
+  if(!prev || (prev.view==="home" && prev.section==="today" && view==="home" && lifeSection==="today")){
+    if(view!=="home" || lifeSection!=="today"){
+      lifeSection="today"; goView("home",{restore:true});
+    } else toast("Already home 🏠");
+    return true;
+  }
+  lifeSection=prev.section||"today";
+  goView(prev.view||"home",{restore:true});
+  return true;
+}
+window.PlanoraNav={back:navBack,stack:()=>navStack.slice()};
+try{ history.replaceState({planoraNav:0},""); }catch{}
+window.addEventListener("popstate",()=>{
+  if(navRestoring) return;
+  navBack();
+  /* keep a guard entry so the next back press is also handled in-app */
+  try{ history.pushState({planoraNav:navStack.length},""); }catch{}
+});
+let swipeStart=null;
+document.addEventListener("touchstart",e=>{
+  swipeStart=null;
+  if(!e.touches || e.touches.length!==1) return;
+  const t=e.touches[0];
+  if(t.clientX>=28) return;
+  const el=e.target;
+  if(el.closest && el.closest("input,textarea,select,[data-drag-id],[draggable='true'],.life-pills,.hang-compact,.toolbar,.bottomnav")) return;
+  let node=el;
+  while(node && node!==document.body){
+    if(node.scrollWidth>node.clientWidth+8 &&
+       /(auto|scroll)/.test(getComputedStyle(node).overflowX)) return;
+    node=node.parentElement;
+  }
+  swipeStart={x:t.clientX,y:t.clientY,time:Date.now()};
+},{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(!swipeStart || !e.touches.length) return;
+  const dx=e.touches[0].clientX-swipeStart.x;
+  const dy=Math.abs(e.touches[0].clientY-swipeStart.y);
+  const hint=$("#swipeHint");
+  if(hint) hint.classList.toggle("on", dx>24 && dy<70);
+},{passive:true});
+document.addEventListener("touchend",e=>{
+  const hint=$("#swipeHint"); if(hint) hint.classList.remove("on");
+  if(!swipeStart || !e.changedTouches.length) return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-swipeStart.x, dy=Math.abs(t.clientY-swipeStart.y);
+  const dt=Date.now()-swipeStart.time;
+  swipeStart=null;
+  if(dx>70 && dy<70 && dt<900) navBack();
+},{passive:true});
+document.addEventListener("touchcancel",()=>{
+  swipeStart=null; const hint=$("#swipeHint"); if(hint) hint.classList.remove("on");
+},{passive:true});
+
 /* ---------- Optional PIN lock (SHA-256 hash only, never the PIN) ---------- */
 const PIN_KEY="planora_pin_hash";
 async function sha256(text){
@@ -3744,7 +3941,9 @@ $("#unlockBtn").onclick=async()=>{
   } else toast("Wrong PIN");
 };
 $("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#unlockBtn").click(); });
-if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
+refreshIdentity();
+if(!currentUser){ showLogin(false); }
+else if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
   $("#lock").classList.add("on");
 }
 refreshPinBtn();
@@ -3796,7 +3995,7 @@ refreshAnimToggle();
 render();
 initPrivacy();
 pollNativeBridge();
-if(!document.querySelector("#lock.on")) startFestivalIntro();
+if(currentUser && !document.querySelector("#lock.on")) startFestivalIntro();
 </script>
 </body>
 </html>
