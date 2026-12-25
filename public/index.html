@@ -15,7 +15,11 @@
 }catch(e){document.documentElement.dataset.mode="light";document.documentElement.dataset.modePref="light";}})();
 </script>
 <link rel="icon" type="image/png" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planora">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons-app/apple-touch-icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
 :root{
@@ -1255,6 +1259,16 @@ header.top>div{min-width:0}
 .dc-centre b{font-size:34px;line-height:1.05}
 .dc-centre span{font-size:12px;line-height:1.4;max-width:100%;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* v5.6.0 iOS PWA: safe-area + install hint */
+.wrap{padding-top:calc(16px + env(safe-area-inset-top));padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+.ios-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;width:min(520px,calc(100% - 28px));display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,253,248,.97);color:#3a2f28;border:1px solid var(--line);box-shadow:0 16px 40px rgba(90,65,35,.28);font-size:13.5px;line-height:1.45}
+html[data-mode="dark"] .ios-hint{background:rgba(38,34,31,.97);color:#f3ece2}
+.ios-hint img{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.ios-hint b{display:block;font-size:14px}
+.ios-hint button{flex:0 0 auto;background:none;color:inherit;font-size:18px;padding:6px 8px;border-radius:10px;opacity:.65}
+@media print{.ios-hint{display:none!important}}
 </style>
 </head>
 <body>
@@ -1375,15 +1389,22 @@ header.top>div{min-width:0}
           <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
+        <div class="set-row"><div><b>Install on iPhone</b><small id="iosInstallHelp">Open this page in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>. Planora opens full-screen like an app and works offline. No App Store download — iOS cannot read other apps' notifications or block screenshots.</small></div>
+          <span class="themechip">iOS app</span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. Local login only — no OTP/server verification, no sync.</small></div>
-          <span class="themechip">Planora v5.5.0</span></div>
+          <span class="themechip">Planora v5.6.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.5.0</footer>
+  <footer>Planora v5.6.0</footer>
 </div>
 
+<div class="ios-hint" id="iosHint" hidden role="note" aria-label="Install Planora on iPhone">
+  <img src="/icons-app/apple-touch-icon-180.png" alt="">
+  <div><b>Install Planora on your iPhone</b>Tap <b>Share</b> in Safari, then <b>Add to Home Screen</b>.</div>
+  <button type="button" id="iosHintClose" aria-label="Dismiss install hint">✕</button>
+</div>
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
   <button type="button" data-nav="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></button>
   <button type="button" data-nav="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></button>
@@ -2446,7 +2467,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.5.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.6.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -3974,7 +3995,7 @@ document.addEventListener("touchcancel",()=>{
   swipeStart=null; const hint=$("#swipeHint"); if(hint) hint.classList.remove("on");
 },{passive:true});
 
-/* ---------- v5.5.0 PIN lock: in-app modal + pad, NO native prompt ----------
+/* ---------- v5.6.0 PIN lock: in-app modal + pad, NO native prompt ----------
    Native prompt/confirm do not work in the Android WebView, so every
    PIN/confirm/edit flow uses in-app dialogs. Hash only, never plain:
    SHA-256 via crypto.subtle when available (HTTPS/localhost), else a
@@ -4227,6 +4248,37 @@ render();
 initPrivacy();
 pollNativeBridge();
 if(currentUser && !document.querySelector("#lock.on")) startFestivalIntro();
+
+/* ---------- v5.6.0 iOS PWA: service worker + install hint ---------- */
+(function(){
+  var isStandalone = window.matchMedia("(display-mode: standalone)").matches
+    || window.navigator.standalone === true;
+  if (isStandalone) {
+    var help = document.querySelector("#iosInstallHelp");
+    if (help) help.textContent = "Planora is installed on this device and opens full-screen. It works offline; your data stays on this device.";
+  }
+  /* Register only on HTTPS (never in the Android file:// APK). */
+  if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    });
+  }
+  var ua = window.navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  var hint = document.querySelector("#iosHint");
+  var dismissed = false;
+  try { dismissed = localStorage.getItem("planora_ios_hint_dismissed") === "1"; } catch(e){}
+  if (hint && isIOS && isSafari && !isStandalone && !dismissed) {
+    hint.hidden = false;
+    var close = document.querySelector("#iosHintClose");
+    if (close) close.onclick = function(){
+      hint.hidden = true;
+      try { localStorage.setItem("planora_ios_hint_dismissed", "1"); } catch(e){}
+    };
+  }
+})();
 </script>
 </body>
 </html>
