@@ -1204,6 +1204,23 @@ html[data-mode="light"] .login{background:linear-gradient(170deg,#fbf7ef,#f3ecdc
 .login input{width:100%;box-sizing:border-box;padding:14px 15px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
 .login .err{color:#d84a35;font-size:13px;font-weight:700;min-height:18px;margin-top:10px}
 .login .note{color:var(--muted);font-size:12px;line-height:1.55;margin-top:14px}
+.pinpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:16px auto 6px}
+.pinpad button{height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:21px;font-weight:800;cursor:pointer}
+.pinpad button:active{transform:scale(.95)}
+.pindots{font-size:24px;letter-spacing:10px;min-height:32px;text-align:center}
+.pinerr{color:#d84a35;font-size:13px;font-weight:700;min-height:18px;text-align:center}
+@keyframes pinShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.shake{animation:pinShake .32s ease 2}
+.appdlg{position:fixed;inset:0;z-index:120;background:rgba(20,16,12,.45);display:none;place-items:center;padding:20px}
+.appdlg.on{display:grid}
+.appdlg .box{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.appdlg h3{margin:0 0 6px;font-size:19px}
+.appdlg p{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0 0 6px}
+.appdlg label{display:block;font-weight:800;font-size:13px;margin:14px 2px 6px}
+.appdlg input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.appdlg .err{color:#d84a35;font-size:13px;font-weight:700;min-height:18px;margin-top:10px}
+.appdlg .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.appdlg .row .btn{flex:1;padding:13px}
 #swipeHint{position:fixed;left:0;top:50%;transform:translate(-110%,-50%);z-index:80;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(242,118,92,.94);color:#fff;font-size:24px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none;transition:transform .12s ease-out,opacity .12s}
 #swipeHint.on{transform:translate(10px,-50%)}
 .profile-mobile{color:var(--muted);font-weight:700;margin-top:2px}
@@ -1258,17 +1275,24 @@ header.top>div{min-width:0}
   <div class="box">
     <img src="/icon-512.png" alt="Planora icon">
     <h2>Welcome to Planora</h2>
-    <p class="tag">Enter your name and mobile number.<br>Your name will show in the app header.</p>
+    <p class="tag">Enter your name, mobile number and set a PIN.<br>Your name will show in the app header.</p>
     <label for="loginName">Your name</label>
-    <input id="loginName" type="text" autocomplete="name" maxlength="40" placeholder="e.g. Priya">
+    <input id="loginName" type="text" autocomplete="name" maxlength="40" placeholder="Example name">
     <label for="loginMobile">Mobile number</label>
-    <input id="loginMobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="e.g. 98765 43210">
+    <input id="loginMobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="Example mobile number">
+    <div id="loginPinWrap">
+      <label for="loginPin">Set PIN</label>
+      <input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="Set 4-digit PIN">
+      <label for="loginPin2">Confirm PIN</label>
+      <input id="loginPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="Confirm 4-digit PIN">
+    </div>
     <div class="err" id="loginErr" role="alert"></div>
     <button class="btn gold" id="loginBtn" type="button" style="width:100%;padding:15px">Continue</button>
     <button class="btn ghost" id="loginCancel" type="button" style="width:100%;padding:12px;margin-top:10px;display:none">Cancel</button>
     <p class="note">Saved only on this device. This is a local login — no OTP or server verification yet, and nothing is sent anywhere.</p>
   </div>
 </div>
+<div class="appdlg" id="appDlg" role="dialog" aria-modal="true"><div class="box" id="appDlgBox"></div></div>
 <div id="swipeHint" aria-hidden="true">‹</div>
 
 <div class="lock" id="lock">
@@ -1276,9 +1300,27 @@ header.top>div{min-width:0}
     <img src="/icon-512.png" alt="Planora icon">
     <h2>Planora locked</h2>
     <p class="tag">Enter your PIN to continue.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
+    <div class="pindots" id="pinDots" aria-hidden="true">○○○○</div>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" aria-label="PIN">
+    <div class="pinpad" id="pinPad" aria-label="PIN number pad">
+      <button type="button" data-pin="1">1</button><button type="button" data-pin="2">2</button><button type="button" data-pin="3">3</button>
+      <button type="button" data-pin="4">4</button><button type="button" data-pin="5">5</button><button type="button" data-pin="6">6</button>
+      <button type="button" data-pin="7">7</button><button type="button" data-pin="8">8</button><button type="button" data-pin="9">9</button>
+      <button type="button" data-pin="clear" aria-label="Clear PIN">⌫</button><button type="button" data-pin="0">0</button><button type="button" data-pin="go" aria-label="Unlock">✓</button>
+    </div>
+    <div class="pinerr" id="pinErr" role="alert"></div>
     <button class="btn gold" id="unlockBtn" style="width:100%;padding:14px">Unlock</button>
-    <p class="tag" style="margin-top:14px">Forgot PIN? Clear this site's browser data to reset — note that also deletes your saved reminders &amp; plans on this device.</p>
+    <button class="btn ghost" id="forgotPinBtn" type="button" style="width:100%;padding:11px;margin-top:10px">Forgot PIN?</button>
+    <div id="forgotPinBox" style="display:none;text-align:left;margin-top:14px">
+      <p class="tag">Enter your profile mobile number, then set a new PIN. Local reset only — nothing is sent anywhere.</p>
+      <label for="forgotMobile" style="display:block;font-weight:800;font-size:13px;margin:12px 2px 6px">Mobile number</label>
+      <input id="forgotMobile" type="tel" inputmode="tel" maxlength="15" placeholder="Example mobile number" style="letter-spacing:normal;font-size:16px;text-align:left;margin:0">
+      <label for="forgotPin" style="display:block;font-weight:800;font-size:13px;margin:12px 2px 6px">New PIN</label>
+      <input id="forgotPin" type="password" inputmode="numeric" maxlength="4" placeholder="Set 4-digit PIN" style="letter-spacing:normal;font-size:16px;text-align:left;margin:0">
+      <label for="forgotPin2" style="display:block;font-weight:800;font-size:13px;margin:12px 2px 6px">Confirm PIN</label>
+      <input id="forgotPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm 4-digit PIN" style="letter-spacing:normal;font-size:16px;text-align:left;margin:0">
+      <button class="btn gold" id="forgotResetBtn" type="button" style="width:100%;padding:13px;margin-top:14px">Reset PIN</button>
+    </div>
   </div>
 </div>
 
@@ -1318,7 +1360,7 @@ header.top>div{min-width:0}
           </div></div>
         <div class="set-row"><div><b>Animations</b><small>Festival elements moving at the edges</small></div>
           <button class="btn ghost small" id="animToggle" type="button">Pause animations</button></div>
-        <div class="set-row"><div><b>PIN lock</b><small>Optional privacy lock on this device</small></div>
+        <div class="set-row"><div><b>PIN lock</b><small id="pinStatus">Set a 4-digit PIN on this device</small></div>
           <button class="btn ghost small" id="pinBtn" type="button">PIN lock</button></div>
 
         <div class="set-row"><div><b>Auto Capture</b><small id="autoStatus">Notifications → Money, Health &amp; reminders, on-device</small></div>
@@ -1334,12 +1376,12 @@ header.top>div{min-width:0}
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. Local login only — no OTP/server verification, no sync.</small></div>
-          <span class="themechip">Planora v5.4.0</span></div>
+          <span class="themechip">Planora v5.5.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.4.0</footer>
+  <footer>Planora v5.5.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2404,7 +2446,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.4.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.5.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -2461,7 +2503,7 @@ function autoCaptureHtml(){
         :"On iPhone/web, other apps' notifications cannot be read — paste is the honest fallback. Android app captures automatically."}</span></div>
   </div>`;
 }
-function autoAction(act,id){
+async function autoAction(act,id){
   const item=autoState.inbox.find(i=>i.id===id);
   if(act==="auto-toggle-add"){ autoState.autoAdd=!autoState.autoAdd; autoSave();
     refreshAutoProfile(); renderHome();
@@ -2481,18 +2523,26 @@ function autoAction(act,id){
   else if(act==="auto-edit"){
     const p=item.parsed;
     if(p.kind==="spend"||p.kind==="income"){
-      const amt=Number(prompt("Amount ₹",p.amount)); if(!(amt>0)) return;
-      const label=prompt("Label",p.merchant||""); if(label===null) return;
-      p.amount=amt; p.merchant=label||p.merchant;
+      const v=await appDialog({title:"Edit capture",fields:[
+        {id:"amt",label:"Amount ₹",type:"number",inputmode:"decimal",value:p.amount},
+        {id:"label",label:"Label",value:p.merchant||""}],ok:"Add"});
+      if(!v) return;
+      const amt=Number(v.amt); if(!(amt>0)){ toast("Enter a valid amount"); return; }
+      p.amount=amt; p.merchant=v.label||p.merchant;
       p.title=(p.kind==="income"?"Received ₹":"Spent ₹")+amt.toLocaleString("en-IN")+" · "+p.merchant;
     } else if(p.kind==="steps"){
-      const n=Number(prompt("Steps today",p.steps)); if(!(n>0)) return;
+      const v=await appDialog({title:"Edit capture",fields:[
+        {id:"n",label:"Steps today",type:"number",inputmode:"numeric",value:p.steps}],ok:"Add"});
+      if(!v) return;
+      const n=Number(v.n); if(!(n>0)){ toast("Enter valid steps"); return; }
       p.steps=n; p.title=n.toLocaleString("en-IN")+" steps";
     } else {
-      const title=prompt("Reminder title",p.title); if(!title) return;
-      const date=prompt("Date (YYYY-MM-DD)",p.date||todayStr());
-      if(date&&!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast("Date must be YYYY-MM-DD"); return; }
-      p.title=title; if(date) p.date=date; p.kind="reminder";
+      const v=await appDialog({title:"Edit capture",fields:[
+        {id:"title",label:"Reminder title",value:p.title},
+        {id:"date",label:"Date (YYYY-MM-DD)",value:p.date||todayStr()}],ok:"Add"});
+      if(!v||!v.title) return;
+      if(v.date&&!/^\d{4}-\d{2}-\d{2}$/.test(v.date)){ toast("Date must be YYYY-MM-DD"); return; }
+      p.title=v.title; if(v.date) p.date=v.date; p.kind="reminder";
     }
     applyCaptured(item); render(); toast("Added · "+p.title);
   }
@@ -2876,7 +2926,7 @@ reminders:{
   amount:null,advance:3,repeat:"yearly",notesPh:"Gift, dinner plan…",
   fields:[["years","Years completing","number","e.g. 30"],["gift","Gift / plan","text","e.g. Dinner + photo frame"]]},
  favourite:{heading:"Favourite Person",sub:"A special person and their special occasion.",
-  titleLabel:"Person name *",titlePh:"e.g. Priya (best friend)",person:null,dateLabel:"Occasion date *",timeLabel:"Time",
+  titleLabel:"Person name *",titlePh:"Example name (best friend)",person:null,dateLabel:"Occasion date *",timeLabel:"Time",
   amount:null,advance:1,repeat:"yearly",notesPh:"What makes it special…",
   fields:[["occasion","Occasion","select",["Birthday","Anniversary","Achievement","Reunion","Other"]],["gift","Gift / plan","text","e.g. Book + coffee"]]},
  important:{heading:"Important Date",sub:"Any date you must not forget.",
@@ -3280,13 +3330,11 @@ document.addEventListener("click",e=>{
   else if(act==="edit-r") reminderForm(state.reminders.find(r=>r.id===id));
   else if(act==="edit-p") planForm(state.plans.find(p=>p.id===id));
   else if(act==="del-r"){
-    if(confirm("Delete this reminder?")){
-      state.reminders=state.reminders.filter(r=>r.id!==id); save(); render(); toast("Deleted");
-    }
+    appConfirm("Delete this reminder?","Delete").then(ok=>{ if(ok){
+      state.reminders=state.reminders.filter(r=>r.id!==id); save(); render(); toast("Deleted"); }});
   } else if(act==="del-p"){
-    if(confirm("Delete this plan?")){
-      state.plans=state.plans.filter(p=>p.id!==id); save(); render(); toast("Deleted");
-    }
+    appConfirm("Delete this plan?","Delete").then(ok=>{ if(ok){
+      state.plans=state.plans.filter(p=>p.id!==id); save(); render(); toast("Deleted"); }});
   } else if(act==="snooze-r"){
     const r=state.reminders.find(r=>r.id===id); r.date=addDays(r.date,1);
     save(); render(); toast("Snoozed to tomorrow");
@@ -3791,6 +3839,8 @@ function showLogin(prefill){
   $("#loginMobile").value=prefill&&currentUser?currentUser.mobile:"";
   $("#loginErr").textContent="";
   $("#loginCancel").style.display=currentUser?"block":"none";
+  const pw=$("#loginPinWrap"); if(pw) pw.style.display=(prefill&&currentUser)?"none":"block";
+  ["#loginPin","#loginPin2"].forEach(sel=>{ const i=$(sel); if(i) i.value=""; });
   el.classList.add("on");
   setTimeout(()=>{ try{$("#loginName").focus();}catch{} },60);
 }
@@ -3802,10 +3852,17 @@ function maybeShowPinAfterLogin(){
     introShown=false; startFestivalIntro();
   }
 }
-function submitLogin(){
+async function submitLogin(){
   const v=validateIdentity($("#loginName").value,$("#loginMobile").value);
   if(v.error){ $("#loginErr").textContent=v.error; return; }
   const isNew=!currentUser;
+  if(isNew){
+    const pin=$("#loginPin").value.trim(), pin2=$("#loginPin2").value.trim();
+    const pe=validateNewPin(pin,pin2);
+    if(pe){ $("#loginErr").textContent=pe; return; }
+    await setPin(pin);
+    sessionStorage.setItem("planora_unlocked","1");
+  }
   currentUser={name:v.name,mobile:v.mobile,
     created:currentUser&&currentUser.created?currentUser.created:new Date().toISOString()};
   try{ localStorage.setItem(USER_KEY,JSON.stringify(currentUser)); }catch{}
@@ -3815,16 +3872,20 @@ function submitLogin(){
 }
 $("#loginBtn").onclick=submitLogin;
 $("#loginCancel").onclick=()=>{ if(currentUser) hideLogin(); };
-["#loginName","#loginMobile"].forEach(sel=>$(sel).addEventListener("keydown",e=>{
+["#loginName","#loginMobile","#loginPin","#loginPin2"].forEach(sel=>$(sel).addEventListener("keydown",e=>{
   if(e.key==="Enter") submitLogin();
 }));
+["#loginPin","#loginPin2"].forEach(sel=>$(sel).addEventListener("input",e=>{
+  e.target.value=e.target.value.replace(/\D/g,"").slice(0,4); }));
 $("#editIdentityBtn").onclick=()=>showLogin(true);
-$("#logoutBtn").onclick=()=>{
-  if(!confirm("Log out of Planora on this device? Your reminders and plans stay saved here; only your name and mobile are removed.")) return;
+$("#logoutBtn").onclick=async()=>{
+  const ok=await appConfirm("Log out of Planora on this device? Your reminders and plans stay saved here; your name, mobile and PIN are removed, and the next login sets a new PIN.","Log out");
+  if(!ok) return;
   currentUser=null;
-  try{ localStorage.removeItem(USER_KEY); }catch{}
+  try{ localStorage.removeItem(USER_KEY); localStorage.removeItem(PIN_KEY);
+    localStorage.removeItem(PIN_LEN_KEY); }catch{}
   sessionStorage.removeItem("planora_unlocked");
-  refreshIdentity(); render(); showLogin(false);
+  refreshIdentity(); refreshPinBtn(); render(); showLogin(false);
   toast("Logged out — your data stays on this device");
 };
 
@@ -3913,40 +3974,204 @@ document.addEventListener("touchcancel",()=>{
   swipeStart=null; const hint=$("#swipeHint"); if(hint) hint.classList.remove("on");
 },{passive:true});
 
-/* ---------- Optional PIN lock (SHA-256 hash only, never the PIN) ---------- */
+/* ---------- v5.5.0 PIN lock: in-app modal + pad, NO native prompt ----------
+   Native prompt/confirm do not work in the Android WebView, so every
+   PIN/confirm/edit flow uses in-app dialogs. Hash only, never plain:
+   SHA-256 via crypto.subtle when available (HTTPS/localhost), else a
+   salted iterated fallback hash (file:// Android WebView has no
+   crypto.subtle) prefixed "fb:". Legacy SHA-256 hashes still verify
+   where subtle exists; forgot-PIN reset covers the rest. */
 const PIN_KEY="planora_pin_hash";
-async function sha256(text){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("planora:"+text));
-  return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const PIN_LEN_KEY="planora_pin_len";
+function fallbackHash(text){
+  let h1=0xdeadbeef, h2=0x41c6ce57;
+  const str="planora:"+text;
+  for(let round=0;round<5000;round++){
+    for(let i=0;i<str.length;i++){
+      const ch=str.charCodeAt(i)+round;
+      h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  }
+  return "fb:"+((h2>>>0).toString(16).padStart(8,"0"))+((h1>>>0).toString(16).padStart(8,"0"));
+}
+async function hashPin(pin){
+  try{
+    if(window.crypto&&crypto.subtle){
+      const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("planora:"+pin));
+      return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");
+    }
+  }catch{}
+  return fallbackHash(pin);
+}
+async function verifyPin(pin){
+  const stored=localStorage.getItem(PIN_KEY);
+  if(!stored||!pin) return false;
+  if(stored.startsWith("fb:")) return fallbackHash(pin)===stored;
+  if(window.crypto&&crypto.subtle) return (await hashPin(pin))===stored;
+  return false; /* legacy SHA-256 cannot verify without subtle: use Forgot PIN */
+}
+async function setPin(pin){
+  localStorage.setItem(PIN_KEY,await hashPin(pin));
+  localStorage.setItem(PIN_LEN_KEY,String(pin.length));
+  refreshPinBtn();
+}
+function validateNewPin(pin,pin2){
+  if(!/^\d{4}$/.test(String(pin||""))) return "PIN must be exactly 4 digits.";
+  if(pin!==pin2) return "PINs do not match. Enter the same PIN again.";
+  return "";
+}
+/* Generic in-app dialog (replaces native prompt/confirm everywhere).
+   fields: [{id,label,type,placeholder,value,inputmode,maxlength}]
+   Resolves {fieldId:value} on OK, null on Cancel. extraBtn adds a
+   third button resolving {__extra:true,...values}. */
+function appDialog(opts){
+  return new Promise(resolve=>{
+    const wrap=$("#appDlg"), box=$("#appDlgBox");
+    const fields=opts.fields||[];
+    box.innerHTML="<h3></h3>"+(opts.message?"<p></p>":"")+
+      fields.map(f=>'<label></label><input>').join("")+
+      '<div class="err" role="alert"></div><div class="row">'+
+      '<button type="button" class="btn ghost" data-dlg="cancel">Cancel</button>'+
+      (opts.extra?'<button type="button" class="btn ghost" data-dlg="extra"></button>':"")+
+      '<button type="button" class="btn gold" data-dlg="ok"></button></div>';
+    box.querySelector("h3").textContent=opts.title||"Planora";
+    if(opts.message) box.querySelector("p").textContent=opts.message;
+    const labels=box.querySelectorAll("label"), inputs=box.querySelectorAll("input");
+    fields.forEach((f,i)=>{
+      labels[i].textContent=f.label||"";
+      const inp=inputs[i];
+      inp.type=f.type||"text"; inp.placeholder=f.placeholder||"";
+      inp.value=f.value==null?"":f.value;
+      if(f.inputmode) inp.inputMode=f.inputmode;
+      if(f.maxlength) inp.maxLength=f.maxlength;
+      inp.dataset.fid=f.id;
+      if(f.numeric) inp.addEventListener("input",()=>{
+        inp.value=inp.value.replace(/\D/g,"").slice(0,f.maxlength||8); });
+      inp.addEventListener("keydown",e=>{ if(e.key==="Enter") finish("ok"); });
+    });
+    box.querySelector('[data-dlg="ok"]').textContent=opts.ok||"OK";
+    if(opts.extra) box.querySelector('[data-dlg="extra"]').textContent=opts.extra;
+    const err=box.querySelector(".err");
+    function values(){ const v={}; inputs.forEach(i=>v[i.dataset.fid]=i.value.trim()); return v; }
+    function finish(action){
+      if(action==="cancel"){ wrap.classList.remove("on"); resolve(null); return; }
+      const v=values();
+      if(action==="ok"&&opts.validate){
+        const msg=opts.validate(v);
+        if(msg){ err.textContent=msg; box.classList.remove("shake");
+          void box.offsetWidth; box.classList.add("shake"); return; }
+      }
+      wrap.classList.remove("on");
+      resolve(action==="extra"?Object.assign({__extra:true},v):v);
+    }
+    box.querySelectorAll("[data-dlg]").forEach(b=>b.onclick=()=>finish(b.dataset.dlg));
+    wrap.onclick=e=>{ if(e.target===wrap) finish("cancel"); };
+    wrap.classList.add("on");
+    setTimeout(()=>{ try{(inputs[0]||box.querySelector('[data-dlg="ok"]')).focus();}catch{} },60);
+  });
+}
+async function appConfirm(message,okLabel){
+  const v=await appDialog({title:"Planora",message,ok:okLabel||"OK"});
+  return !!v;
 }
 function refreshPinBtn(){
-  $("#pinBtn").textContent=localStorage.getItem(PIN_KEY)?"PIN on 🔒":"PIN lock";
+  const has=!!localStorage.getItem(PIN_KEY);
+  const b=$("#pinBtn"); if(b) b.textContent=has?"Change PIN 🔒":"Set PIN";
+  const st=$("#pinStatus");
+  if(st) st.textContent=has?"PIN lock is on — asked when the app opens"
+    :"No PIN yet — tap Set PIN to protect this device";
 }
 $("#pinBtn").onclick=async()=>{
-  if(!window.crypto||!crypto.subtle){ toast("PIN needs HTTPS or localhost"); return; }
-  if(localStorage.getItem(PIN_KEY)){
-    const pin=prompt("Enter current PIN to remove PIN lock:");
-    if(pin===null) return;
-    if(await sha256(pin)!==localStorage.getItem(PIN_KEY)){ toast("Wrong PIN"); return; }
-    localStorage.removeItem(PIN_KEY); refreshPinBtn(); toast("PIN lock removed");
-  } else {
-    const pin=prompt("Set a 4–8 digit PIN for Planora:");
-    if(pin===null) return;
-    if(!/^\d{4,8}$/.test(pin)){ toast("PIN must be 4–8 digits"); return; }
-    localStorage.setItem(PIN_KEY,await sha256(pin));
-    sessionStorage.setItem("planora_unlocked","1");
-    refreshPinBtn(); toast("PIN lock on 🔒");
+  const has=!!localStorage.getItem(PIN_KEY);
+  const fields=(has?[{id:"cur",label:"Current PIN",type:"password",inputmode:"numeric",
+      maxlength:8,numeric:true,placeholder:"Current PIN"}]:[]).concat([
+    {id:"pin",label:has?"New PIN":"Set PIN",type:"password",inputmode:"numeric",
+      maxlength:4,numeric:true,placeholder:"Set 4-digit PIN"},
+    {id:"pin2",label:"Confirm PIN",type:"password",inputmode:"numeric",
+      maxlength:4,numeric:true,placeholder:"Confirm 4-digit PIN"}]);
+  const v=await appDialog({title:has?"Change PIN":"Set PIN",
+    message:has?"Enter your current PIN, then a new 4-digit PIN. Or remove the PIN lock."
+      :"Set a 4-digit PIN. It will be asked when the app opens.",
+    fields,ok:has?"Save PIN":"Set PIN",extra:has?"Remove PIN":null,
+    validate:vals=>{
+      if(has&&!/^\d{4,8}$/.test(vals.cur||"")) return "Enter your current PIN.";
+      return validateNewPin(vals.pin,vals.pin2);
+    }});
+  if(!v) return;
+  if(has&&!(await verifyPin(v.cur))){ toast("Wrong current PIN"); return; }
+  if(v.__extra){
+    localStorage.removeItem(PIN_KEY); localStorage.removeItem(PIN_LEN_KEY);
+    refreshPinBtn(); toast("PIN lock removed"); return;
   }
+  await setPin(v.pin);
+  sessionStorage.setItem("planora_unlocked","1");
+  toast("PIN lock on 🔒");
 };
-$("#unlockBtn").onclick=async()=>{
-  const pin=$("#pinInput").value;
-  if(await sha256(pin)===localStorage.getItem(PIN_KEY)){
+let pinAttempts=0;
+function pinDotsRefresh(){
+  const n=$("#pinInput").value.length, dots=$("#pinDots");
+  if(dots) dots.textContent="●".repeat(n)+"○".repeat(Math.max(0,4-n));
+}
+function pinWrong(){
+  pinAttempts++;
+  const err=$("#pinErr");
+  if(err) err.textContent="Wrong PIN — try again"+(pinAttempts>1?" ("+pinAttempts+" attempts)":"");
+  const box=$("#lock .box");
+  if(box){ box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake"); }
+  $("#pinInput").value=""; pinDotsRefresh();
+}
+async function tryUnlock(){
+  const pin=$("#pinInput").value.trim();
+  if(!pin){ pinWrong(); return; }
+  if(await verifyPin(pin)){
+    pinAttempts=0; $("#pinErr").textContent="";
     sessionStorage.setItem("planora_unlocked","1");
-    $("#lock").classList.remove("on"); toast("Welcome back 🌙");
+    $("#lock").classList.remove("on"); $("#pinInput").value=""; pinDotsRefresh();
+    toast("Welcome back 🌙");
     introShown=false; startFestivalIntro();
-  } else toast("Wrong PIN");
+  } else pinWrong();
+}
+$("#unlockBtn").onclick=tryUnlock;
+$("#pinInput").addEventListener("input",e=>{
+  e.target.value=e.target.value.replace(/\D/g,"").slice(0,8);
+  pinDotsRefresh();
+  const want=Number(localStorage.getItem(PIN_LEN_KEY))||0;
+  if(want&&e.target.value.length>=want) tryUnlock();
+});
+$("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") tryUnlock(); });
+$("#pinPad").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pin]"); if(!b) return;
+  const inp=$("#pinInput"), k=b.dataset.pin;
+  if(k==="clear") inp.value=inp.value.slice(0,-1);
+  else if(k==="go"){ tryUnlock(); return; }
+  else if(inp.value.length<8) inp.value+=k;
+  pinDotsRefresh();
+  const want=Number(localStorage.getItem(PIN_LEN_KEY))||0;
+  if(want&&inp.value.length>=want) tryUnlock();
+});
+$("#forgotPinBtn").onclick=()=>{
+  const box=$("#forgotPinBox");
+  box.style.display=box.style.display==="none"?"block":"none";
 };
-$("#pinInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#unlockBtn").click(); });
+["#forgotPin","#forgotPin2"].forEach(sel=>$(sel).addEventListener("input",e=>{
+  e.target.value=e.target.value.replace(/\D/g,"").slice(0,4); }));
+$("#forgotResetBtn").onclick=async()=>{
+  const v=validateIdentity(currentUser?currentUser.name:"x",$("#forgotMobile").value);
+  if(!currentUser||v.error||v.mobile!==currentUser.mobile){
+    $("#pinErr").textContent="Mobile number does not match your profile."; return; }
+  const pe=validateNewPin($("#forgotPin").value.trim(),$("#forgotPin2").value.trim());
+  if(pe){ $("#pinErr").textContent=pe; return; }
+  await setPin($("#forgotPin").value.trim());
+  $("#forgotPinBox").style.display="none";
+  pinAttempts=0; $("#pinErr").textContent="";
+  sessionStorage.setItem("planora_unlocked","1");
+  $("#lock").classList.remove("on");
+  toast("PIN reset done 🔒");
+  introShown=false; startFestivalIntro();
+};
+window.PlanoraPin={validateNewPin,hashPin,verifyPin,setPin,fallbackHash};
 refreshIdentity();
 if(!currentUser){ showLogin(false); }
 else if(localStorage.getItem(PIN_KEY)&&!sessionStorage.getItem("planora_unlocked")){
