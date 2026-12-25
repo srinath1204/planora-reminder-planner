@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.0.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.1.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,29 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.1.0
+- **Festival theme is HEADER ONLY:** the footer festival theme is
+  removed entirely for every festival (no Christmas tree/snowman
+  footer, no bottom diyas, kolam, pookalam or colour clouds). The
+  60-second elaborate intro on open/login now plays in the header
+  only — key elements moved up into the header scene (Santa +
+  tree + snowman + gifts, Diwali diyas/crackers, Pongal cow /
+  sugarcane / pot, Onam boat/lamp/pookalam colours, Independence/
+  Republic tricolour flag + band, Ramzan lanterns, Holi colours,
+  New Year fireworks) — then fades to the subtle header elements
+  and hanging lights. Particles stay in the header zone. Skip,
+  countdown, replay and the 7-day festival window are unchanged.
+- **Stronger web privacy shield:** opaque blur cover on tab-hide,
+  window blur, page-hide, Print Screen key and before-print
+  (print output shows only the private cover); right-click /
+  long-press menu, copy/cut and image dragging are disabled
+  outside form fields, while inputs/textareas/selects stay fully
+  usable for entry and paste. Honest limit, stated in the app:
+  **web and iPhone cannot block screenshots or screen recording —
+  only the Android APK can** (FLAG_SECURE, no screenshot /
+  recording / recents preview). Auto Capture and all v5.0.0
+  features are unchanged.
 
 ## What's new in v5.0.0
 - **Auto Capture centre (less manual entry):** notification / health
