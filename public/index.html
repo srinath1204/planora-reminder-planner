@@ -909,6 +909,155 @@ body.anim-paused .wheel,body.anim-paused .bottle-fill,body.anim-paused .jar-fill
 @media(prefers-reduced-motion:reduce){.wheel,.bottle-fill,.jar-fill,.cake{transition:none}}
 
 
+
+/* ===== v4.1.0 Bright delicate colours (approved preview) =====
+   A little brighter: coral / sky / mint / lavender / peach / gold
+   delicate pastel washes on pills, cards, sunrise clock arc, tiles,
+   charts, jar, garden and pixels. Realistic icons stay prominent.
+   Premium delicate, elegant simple — not over colourful/lighting.
+   Cream Light + charcoal Dark, both readable. */
+:root{--coral:#f2765c;--coral-soft:#ffd9cf;--sky:#5aa9e6;--sky-soft:#d3e9fb;
+  --mint2:#3fbf9a;--mint-soft:#cdf0e2;--lav:#9a7ede;--lav-soft:#e4dcfb;
+  --peach:#f5a26b;--peach-soft:#ffe3cf;--gold3:#e9b44c;--gold-soft:#fbeecd;
+  --rose:#ef7fa5;--rose-soft:#ffdce8}
+body{background:
+  radial-gradient(560px 340px at 8% -60px,rgba(255,217,207,.55),transparent 70%),
+  radial-gradient(520px 320px at 96% 120px,rgba(211,233,251,.5),transparent 70%),
+  radial-gradient(520px 360px at 50% 108%,rgba(205,240,226,.4),transparent 70%),
+  linear-gradient(175deg,var(--bg),var(--bg2))}
+html[data-mode="light"] body{background:
+  radial-gradient(560px 340px at 8% -60px,rgba(255,201,184,.65),transparent 70%),
+  radial-gradient(520px 320px at 96% 120px,rgba(190,224,250,.6),transparent 70%),
+  radial-gradient(520px 360px at 50% 108%,rgba(190,238,218,.55),transparent 70%),
+  linear-gradient(175deg,#fffaf2,#f8f0e2)}
+html[data-mode="dark"] body{background:
+  radial-gradient(560px 340px at 8% -60px,rgba(242,118,92,.16),transparent 70%),
+  radial-gradient(520px 320px at 96% 120px,rgba(90,169,230,.15),transparent 70%),
+  radial-gradient(520px 360px at 50% 108%,rgba(63,191,154,.12),transparent 70%),
+  linear-gradient(175deg,#26221f,#211d1a)}
+.greet-serif .nm{color:var(--coral);font-style:italic;border-bottom-color:rgba(233,180,76,.75)}
+html[data-mode="dark"] .greet-serif .nm{color:#ff9a82}
+.wordmark .o{color:var(--coral)}
+.avatarbtn,.profile-ava{background:linear-gradient(135deg,#ffb59d,#f2765c)}
+.btn{background:linear-gradient(135deg,#f58a6d,#ee6a4e);box-shadow:0 8px 20px rgba(242,118,92,.32)}
+.btn.gold{background:linear-gradient(135deg,#f6b26b,#f2765c);box-shadow:0 8px 20px rgba(242,118,92,.30)}
+.bottomnav .centre{background:linear-gradient(135deg,#ffb26b,#f2765c);box-shadow:0 12px 26px rgba(242,118,92,.42)}
+.bottomnav button.on{background:rgba(242,118,92,.16);color:#e05a3e}
+html[data-mode="dark"] .bottomnav button.on{color:#ff9a82}
+.weekday.sel b{background:linear-gradient(135deg,#f58a6d,#ee6a4e);box-shadow:0 6px 14px rgba(242,118,92,.35)}
+.weekday .wdot{background:var(--mint2)}
+/* section pills: each its own delicate colour */
+.life-pills button{border-color:transparent;color:#5a4632;box-shadow:0 4px 12px rgba(120,90,50,.08)}
+.life-pills button[data-id="today"]{background:var(--coral-soft)}
+.life-pills button[data-id="plans"]{background:var(--lav-soft)}
+.life-pills button[data-id="health"]{background:var(--rose-soft)}
+.life-pills button[data-id="money"]{background:var(--mint-soft)}
+.life-pills button[data-id="family"]{background:#e9defc}
+.life-pills button[data-id="library"]{background:var(--peach-soft)}
+.life-pills button[data-id="journal"]{background:var(--gold-soft)}
+.life-pills button.on{color:#fff;box-shadow:0 8px 18px rgba(120,80,40,.25)}
+.life-pills button.on[data-id="today"]{background:linear-gradient(135deg,#ff9a6b,#f2604c)}
+.life-pills button.on[data-id="plans"]{background:linear-gradient(135deg,#b79af0,#8a63e0)}
+.life-pills button.on[data-id="health"]{background:linear-gradient(135deg,#f79ab8,#ec6a97)}
+.life-pills button.on[data-id="money"]{background:linear-gradient(135deg,#4fd1a5,#2aa982)}
+.life-pills button.on[data-id="family"]{background:linear-gradient(135deg,#b79af0,#9370db)}
+.life-pills button.on[data-id="library"]{background:linear-gradient(135deg,#f7b07c,#ef8f4d)}
+.life-pills button.on[data-id="journal"]{background:linear-gradient(135deg,#f2c14e,#e09a2b)}
+html[data-mode="dark"] .life-pills button{color:#f3ede3}
+html[data-mode="dark"] .life-pills button[data-id="today"]{background:rgba(242,118,92,.28)}
+html[data-mode="dark"] .life-pills button[data-id="plans"]{background:rgba(154,126,222,.30)}
+html[data-mode="dark"] .life-pills button[data-id="health"]{background:rgba(239,127,165,.28)}
+html[data-mode="dark"] .life-pills button[data-id="money"]{background:rgba(63,191,154,.28)}
+html[data-mode="dark"] .life-pills button[data-id="family"]{background:rgba(154,126,222,.26)}
+html[data-mode="dark"] .life-pills button[data-id="library"]{background:rgba(245,162,107,.28)}
+html[data-mode="dark"] .life-pills button[data-id="journal"]{background:rgba(233,180,76,.28)}
+/* sky card + sunrise clock arc */
+.sky-morning{background:linear-gradient(160deg,#fff0dd,#ffe0d6 55%,#e6dcfb)}
+.sky-afternoon{background:linear-gradient(160deg,#e2f3ff,#dcf5ea 60%,#fff3d9)}
+.sky-evening{background:linear-gradient(160deg,#ffe3d3,#ffd9e2 55%,#e4dcfb)}
+.sky-night{background:linear-gradient(160deg,#e2e0f7,#d8e9fb 60%,#d9f2e6)}
+html[data-mode="dark"] .sky-morning{background:linear-gradient(160deg,#40342a,#3d2d2b 55%,#332f45)}
+html[data-mode="dark"] .sky-afternoon{background:linear-gradient(160deg,#2b3947,#283a33 60%,#3a3428)}
+html[data-mode="dark"] .sky-evening{background:linear-gradient(160deg,#40302c,#3d2b36 55%,#332f45)}
+html[data-mode="dark"] .sky-night{background:linear-gradient(160deg,#2e2d47,#27364a 60%,#273b33)}
+.dc-track{stroke:rgba(190,160,140,.28)}
+.dc-arc{stroke:url(#sunriseArc);stroke-width:11;filter:drop-shadow(0 3px 6px rgba(242,118,92,.35))}
+.dc-centre b{color:#e05a3e} html[data-mode="dark"] .dc-centre b{color:#ff9a82}
+/* Today mini cards: delicate colour washes, realistic icon prominent */
+.life-mini{border-color:transparent;box-shadow:0 6px 16px rgba(120,90,50,.10)}
+.life-minis .life-mini:nth-child(1){background:linear-gradient(150deg,#e3f3fd,#cfeafb)}
+.life-minis .life-mini:nth-child(2){background:linear-gradient(150deg,#e2f7ec,#cdf0e2)}
+.life-minis .life-mini:nth-child(3){background:linear-gradient(150deg,#efe9fd,#e4dcfb)}
+.life-minis .life-mini:nth-child(4){background:linear-gradient(150deg,#fff3d9,#fbeecd)}
+html[data-mode="dark"] .life-minis .life-mini:nth-child(1){background:linear-gradient(150deg,#2b3d4d,#26394a)}
+html[data-mode="dark"] .life-minis .life-mini:nth-child(2){background:linear-gradient(150deg,#2a4038,#263c33)}
+html[data-mode="dark"] .life-minis .life-mini:nth-child(3){background:linear-gradient(150deg,#3a3352,#342e4a)}
+html[data-mode="dark"] .life-minis .life-mini:nth-child(4){background:linear-gradient(150deg,#453a28,#3e3424)}
+.lm-ic{font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:15px;
+  background:rgba(255,255,255,.75);box-shadow:0 4px 10px rgba(120,90,50,.14);flex:0 0 auto}
+html[data-mode="dark"] .lm-ic{background:rgba(255,255,255,.12)}
+/* calm cards get a soft top wash; specific cards tinted */
+.calm-card{background:linear-gradient(165deg,var(--card),color-mix(in srgb,var(--card) 82%,#ffe3cf))}
+html[data-mode="light"] .calm-card{background:linear-gradient(165deg,#fffdf8,#fff6ea)}
+html[data-mode="dark"] .calm-card{background:linear-gradient(165deg,#322d29,#2e2a26)}
+.calm-card.water{background:linear-gradient(160deg,#e6f4fd,#cfeafb)}
+html[data-mode="dark"] .calm-card.water{background:linear-gradient(160deg,#2c3e4e,#26394a)}
+.habit-card{background:linear-gradient(160deg,#eefaf2,#dcf5ea)}
+html[data-mode="dark"] .habit-card{background:linear-gradient(160deg,#2c3a32,#28362e)}
+.habit-plant{background:rgba(255,255,255,.7)} html[data-mode="dark"] .habit-plant{background:rgba(255,255,255,.10)}
+.habit-chip.on{background:rgba(63,191,154,.22);color:#1e7d5f;border-color:rgba(63,191,154,.5)}
+html[data-mode="dark"] .habit-chip.on{color:#7fe3c3}
+.mood:nth-child(1) .face{background:#cdf0e2}.mood:nth-child(2) .face{background:#fbeecd}
+.mood:nth-child(3) .face{background:#e9e2d8}.mood:nth-child(4) .face{background:#e4dcfb}
+.mood:nth-child(5) .face{background:#d3e9fb}
+.mood.on .face{border-color:var(--coral)}
+/* category tiles: brighter pastel, realistic image larger + vivid */
+.real-tile{border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(120,90,50,.16)}
+.real-tile img{aspect-ratio:1.02;filter:saturate(1.14) contrast(1.04)}
+.real-tile span{color:#7a6a58}
+html[data-mode="dark"] .real-tile{color:#3d3226;border-color:rgba(255,255,255,.25)}
+html[data-mode="dark"] .real-tile span{color:#7a6a58}
+.allcat img{filter:saturate(1.12) contrast(1.03)}
+.ic img{filter:saturate(1.12) contrast(1.03)}
+/* receipt + pills */
+.receipt{background:linear-gradient(175deg,#fffdf8,#fff7ec)}
+html[data-mode="dark"] .receipt{background:linear-gradient(175deg,#322d29,#2e2a26)}
+.pill.high{background:#cdf0e2;color:#1e7d5f}
+.pill.medium{background:#e4dcfb;color:#6a4fc4}
+.pill.personal{background:#ffe3cf;color:#c25e1e}
+html[data-mode="dark"] .pill.high{background:rgba(63,191,154,.25);color:#7fe3c3}
+html[data-mode="dark"] .pill.medium{background:rgba(154,126,222,.28);color:#c9b8ff}
+html[data-mode="dark"] .pill.personal{background:rgba(245,162,107,.26);color:#ffb98a}
+.focus-check:checked{background:linear-gradient(135deg,#ff9a6b,#f2604c)}
+.bar i{background:linear-gradient(90deg,#3fbf9a,#7fe3c3)}
+/* Plans / Health / Money / Family / Library / Journal colour */
+.mtn-body{fill:rgba(127,227,195,.30);stroke:rgba(42,169,130,.55)}
+.mtn-path{stroke:#f2765c}.mtn-flag.reached path{fill:#f2604c}.mtn-you{fill:#f2765c}
+.postcard{background:linear-gradient(165deg,#eaf5fd,#ffe9d9)}
+html[data-mode="dark"] .postcard{background:linear-gradient(165deg,#2c3a48,#3a3129)}
+.bottle-fill{background:linear-gradient(180deg,#a5dcf7,#5aa9e6)}
+.jar-fill{background:linear-gradient(180deg,#ffd98a,#e9a83c 60%,#d98a2b)}
+.jar{border-color:rgba(233,180,76,.65)}
+input[type="range"]{accent-color:#9a7ede}
+.pie{box-shadow:inset 0 0 0 10px rgba(255,253,248,.6),0 10px 24px rgba(120,90,50,.18)}
+.cake.lit{text-shadow:0 0 20px rgba(255,190,90,.95)}
+.wheel{border-color:rgba(255,255,255,.9)}
+.heat{background:rgba(190,160,140,.16)}
+.heat.h1{background:rgba(127,227,195,.5)}.heat.h2{background:rgba(63,191,154,.65)}
+.heat.h3{background:#2fbf94}.heat.h4{background:#1e9e78}
+.garden{background:linear-gradient(160deg,rgba(205,240,226,.55),rgba(255,220,232,.5));
+  border-radius:18px;padding:10px 12px}
+html[data-mode="dark"] .garden{background:linear-gradient(160deg,rgba(63,191,154,.18),rgba(239,127,165,.16))}
+.pixel{border-radius:3.5px}
+.drag-row:nth-child(odd){background:linear-gradient(150deg,var(--card2),rgba(255,227,207,.5))}
+html[data-mode="dark"] .drag-row:nth-child(odd){background:linear-gradient(150deg,var(--card2),rgba(242,118,92,.10))}
+.chip.hot{background:#ffd9cf;color:#c94a30}.chip.soon{background:#fbeecd;color:#a8741a}
+.chip.ok{background:#cdf0e2;color:#1e7d5f}
+html[data-mode="dark"] .chip.hot{background:rgba(242,118,92,.25);color:#ffab96}
+html[data-mode="dark"] .chip.soon{background:rgba(233,180,76,.25);color:#ffd98a}
+html[data-mode="dark"] .chip.ok{background:rgba(63,191,154,.25);color:#7fe3c3}
+@media(prefers-reduced-motion:reduce){.life-pills button,.real-tile{transition:none}}
+
 </style>
 </head>
 <body>
@@ -968,12 +1117,12 @@ body.anim-paused .wheel,body.anim-paused .bottle-fill,body.anim-paused .jar-fill
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. No account, no sync.</small></div>
-          <span class="themechip">Planora v4.0.0</span></div>
+          <span class="themechip">Planora v4.1.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v4.0.0</footer>
+  <footer>Planora v4.1.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -1080,13 +1229,13 @@ const CAT_ICON = {
   "planner:event":"event","planner:food":"food","planner:custom":"custom"
 };
 const CAT_TILE_BG = {
-  birthday:"#f9e3e8",anniversary:"#f9e0e4",favourite:"#f7ecd2",important:"#e7e2f2",
-  bills:"#f6e7cf",insurance:"#dcefe9",documents:"#f3e9dc",medicine:"#e6e2f4",
-  "elder-care":"#f9e4dc","medicine-reminder":"#ddeef0","buy-medicine":"#f6e8d8",
-  vehicle:"#dfe6ee",subscription:"#eee1f2",work:"#e0e4f2",custom:"#ece7dd",
-  trip:"#dfeaf4",places:"#f6e3dc",buy:"#f7ecd2",weight:"#e0efe4",savings:"#f7ecd0",
-  home:"#f3e6da",project:"#e0e4f2",learning:"#e9e0ee",route:"#e6e2f2",
-  event:"#f9e3ea",food:"#e6efd9"
+  birthday:"#ffd3de",anniversary:"#ffc9d6",favourite:"#ffe9b8",important:"#ddd2fb",
+  bills:"#ffdfae",insurance:"#bdeeda",documents:"#ffe3c2",medicine:"#ddd2fb",
+  "elder-care":"#ffd9cf","medicine-reminder":"#c4e9f2","buy-medicine":"#ffdfc2",
+  vehicle:"#c9def7",subscription:"#ecd2fb",work:"#ccd8fb",custom:"#f0e6d2",
+  trip:"#c4e2fb",places:"#ffd9cf",buy:"#ffe9b8",weight:"#bdeeda",savings:"#ffe9a8",
+  home:"#ffdcc4",project:"#ccd8fb",learning:"#e4d2fb",route:"#ddd2fb",
+  event:"#ffd3e4",food:"#d8f2bd"
 };
 const catIconSrc = (kind,c) => "icons/" + (CAT_ICON[kind+":"+c.id] || "custom") + ".webp";
 const catImg = (kind,c) =>
@@ -1441,7 +1590,7 @@ const sleepLabel = (h) => { const v = Number(h)||0;
   return Math.floor(v) + "h " + String(Math.round((v%1)*60)).padStart(2,"0") + "m"; };
 const spinPick = (list, rand) => list.length
   ? list[Math.min(list.length-1, Math.floor((rand==null?Math.random():rand)*list.length))] : "";
-const PIXEL_COLORS = {calm:"#8fb996",good:"#c9a86a",okay:"#b8b0a4",low:"#9aa7c7",tired:"#7d8aa5"};
+const PIXEL_COLORS = {calm:"#2fbf94",good:"#f2b84b",okay:"#d8c9ae",low:"#9a7ede",tired:"#5aa9e6"};
 const pixelColor = (mood) => PIXEL_COLORS[mood] || "rgba(140,115,80,.14)";
 const skyPhase = (hour) => hour < 5 ? "night" : hour < 11 ? "morning"
   : hour < 16 ? "afternoon" : hour < 20 ? "evening" : "night";
@@ -1512,7 +1661,7 @@ function todayLifeHtml(){
     : `<div class="focus-empty">No timed blocks today. Add one in plain words above.</div>`;
   return `<div class="sky-card sky-${sky.phase}">
       <div class="day-clock" role="img" aria-label="Day clock, ${esc(nowStr)}">
-        <svg viewBox="0 0 120 120"><circle class="dc-track" cx="60" cy="60" r="52"/>
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="sunriseArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9a7ede"/><stop offset=".28" stop-color="#f2765c"/><stop offset=".52" stop-color="#f5a26b"/><stop offset=".74" stop-color="#e9b44c"/><stop offset="1" stop-color="#3fbf9a"/></linearGradient></defs><circle class="dc-track" cx="60" cy="60" r="52"/>
         <circle class="dc-arc" cx="60" cy="60" r="52"
           stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}"/></svg>
         <div class="dc-centre"><small>${sky.icon} ${esc(sky.label)}</small>
@@ -1620,7 +1769,7 @@ function moneySectionHtml(){
   if(bills) totals["Bills & EMI"] = (totals["Bills & EMI"]||0) + bills;
   const entries = Object.entries(totals).sort((a,b)=>b[1]-a[1]);
   const total = entries.reduce((a,[,v])=>a+v,0);
-  const colors = ["#c98a4b","#8fb996","#9aa7c7","#d9a0a8","#b8a2c9","#a8c3c9"];
+  const colors = ["#f2765c","#3fbf9a","#5aa9e6","#ef7fa5","#9a7ede","#e9b44c"];
   let acc = 0;
   const pie = total ? "conic-gradient(" + entries.map(([,v],i)=>{
     const from = acc/total*360; acc += v;
@@ -1669,7 +1818,7 @@ function familySectionHtml(){
   const t = todayStr();
   const bdays = sortedReminders().filter(r=>!r.done &&
     ["birthday","anniversary","favourite"].includes(r.category)).slice(0,6);
-  const colors = ["#e8c39a","#b7cdb9","#c3cbe0","#e5c3c8","#d8cbe8","#bcd6da"];
+  const colors = ["#ffb59d","#a5e8cd","#a9d4f7","#ffb3cc","#cdbcf7","#ffd98a"];
   const wheelBg = life.chores.length ? "conic-gradient(" + life.chores.map((c,i)=>
     colors[i%colors.length]+" "+(i/life.chores.length*360).toFixed(0)+"deg "+
     ((i+1)/life.chores.length*360).toFixed(0)+"deg").join(",") + ")"
@@ -1709,7 +1858,7 @@ function familySectionHtml(){
 function librarySectionHtml(){
   const book = currentBook();
   const finished = life.books.filter(b=>b.done).length;
-  const spineColors = ["#c98a4b","#8fb996","#9aa7c7","#d9a0a8","#b8a2c9","#a8c3c9","#d9c39a"];
+  const spineColors = ["#f2765c","#2fbf94","#5aa9e6","#ef7fa5","#9a7ede","#38b6c9","#e9a83c"];
   const cells = [];
   for(let i=83;i>=0;i--){
     const ds = addDays(todayStr(),-i);
