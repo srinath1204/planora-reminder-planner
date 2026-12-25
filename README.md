@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v2.1.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v2.2.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,32 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v2.2.0
+- **Exact preview home UI:** plain deep-navy gradient background (soft
+  light gradient in Light mode) with no background image, banner or
+  toy/cartoon art, and the realistic festival elements from v2.1.0
+  still moving only at the edges. Home now matches the approved
+  preview layout: Planora logo + wordmark header with bell (due-count
+  badge) and avatar, "Good morning / afternoon / evening" greeting,
+  big "Srinath" with a wave, date pill with the full date and festival
+  icon, three glass stat cards (Due today with progress and "X left",
+  Completed with "Great job!", Coming up with the next item),
+  "Categories" with See all and four colourful glass tiles (Birthday,
+  Bills, Trip, Weight — tap opens that category, or the add form when
+  empty; See all expands all 27 Reminder + Planner categories), and
+  "Today's Focus" with a glass checklist (checkbox completes/reopens,
+  High / Medium / Personal priority pills) plus View all.
+- **Glass bottom navigation:** Home, Calendar, centre **+** (choose
+  Add Reminder or Add Plan), Tasks (Reminder/Planner switch inside),
+  and Profile (appearance Light/Dark/System, pause animations, PIN
+  lock, theme and data note). Calendar shows a month grid with
+  reminder/plan dots; tap a day to see its items.
+- **Kept intact:** 7 hanging festival lights under the date pill
+  during a festival (light up on completion, tap to toggle), all
+  categories and dynamic per-category fields, data, search/filter,
+  repeat/snooze, checklist progress, the 7-days-before-through-
+  festival-day rule, and pause-animations / `prefers-reduced-motion`.
 
 ## What's new in v2.1.0
 - **Approved preview style — realistic elements only, no background
