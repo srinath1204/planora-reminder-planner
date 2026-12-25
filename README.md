@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v5.4.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.5.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,24 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.5.0
+
+- **PIN fix (Android WebView):** `prompt()`/`confirm()` do not work in
+  the Android app, so PIN set/change/remove, logout, delete and
+  auto-capture edit now use in-app dialogs — no `prompt(`, `alert(` or
+  `confirm(` anywhere.
+- **Login page:** name + mobile + **Set PIN + Confirm PIN** on the same
+  first page (placeholders "Example name", "Example mobile number",
+  "Set 4-digit PIN"). PIN is exactly 4 digits, must match, stored only
+  as a hash (SHA-256 where available, salted fallback hash on
+  `file://` Android WebView which has no `crypto.subtle`).
+- **Unlock:** returning open asks the PIN on a numeric pad screen;
+  wrong PIN shakes with an error and attempt count. **Forgot PIN**
+  resets locally by entering the profile mobile number + a new PIN.
+- Existing users without a PIN can set one in Profile (**Set PIN**);
+  Profile also changes/removes it (current PIN required). Logout
+  clears name, mobile and PIN; the next login sets a new PIN.
 
 ## What's new in v5.4.0
 - **Phone-photo layout fixes:** the festival intro **Skip button and
