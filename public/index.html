@@ -1100,12 +1100,6 @@ html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,
 .intro-flag i{display:block;height:33.4%}.intro-flag .saffron{background:#ff9933}.intro-flag .white{background:#fff;display:grid;place-items:center;color:#2a4d9b;font-size:20px}.intro-flag .green{background:#2f9e5f}
 .intro-band{position:absolute;left:0;right:0;height:10px}
 .intro-head .intro-band{bottom:0}
-.intro-greet{position:absolute;top:136px;left:50%;transform:translateX(-50%);background:rgba(255,253,248,.86);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-family:Georgia,serif;font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
-html[data-mode="dark"] .intro-greet{background:rgba(35,32,29,.86);color:#f3ead9}
-#introSkip{position:absolute;top:182px;right:14px;pointer-events:auto;background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);border-radius:99px;padding:8px 15px;font-weight:800;box-shadow:var(--shadow)}
-.intro-progress{position:absolute;top:176px;left:14px;width:110px;height:6px;border-radius:99px;background:rgba(140,115,80,.25);overflow:hidden}
-.intro-progress i{display:block;height:100%;background:linear-gradient(90deg,#f2765c,#e9b44c,#3fbf9a);transition:width 1s linear}
-.intro-count{position:absolute;top:188px;left:14px;font-size:11px;font-weight:700;color:var(--muted)}
 @keyframes introBob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
 @keyframes introRoam{from{transform:translateX(-14vw) translateY(2px)}to{transform:translateX(46vw) translateY(-8px)}}
 @keyframes introSwing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -1182,7 +1176,7 @@ body.festival-on .wrap,body.intro-on .wrap{padding-top:calc(18px + var(--fest-st
 #festivalIntro.on{opacity:.72}#festivalIntro.fading{opacity:0}
 .intro-head{position:absolute;left:0;right:0;top:0;height:var(--fest-strip);
   overflow:hidden;display:flex;align-items:center;justify-content:space-between;
-  padding:6px 76px 6px 52px;background:linear-gradient(180deg,rgba(255,243,214,.42),transparent)}
+  padding:6px 12px;background:linear-gradient(180deg,rgba(255,243,214,.42),transparent)}
 html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,90,.42),transparent)}
 .intro-side{display:flex;align-items:center;gap:6px;max-height:44px}
 .intro-emoji{font-size:26px;line-height:1;filter:drop-shadow(0 3px 5px rgba(90,60,20,.2));
@@ -1194,13 +1188,6 @@ html[data-mode="dark"] .intro-head{background:linear-gradient(180deg,rgba(60,45,
 .intro-flag{width:44px;height:30px;border-radius:5px;box-shadow:0 4px 10px rgba(90,60,20,.2)}
 .intro-flag .white{font-size:11px}
 .intro-band{height:4px;opacity:.7}
-.intro-greet{display:none}
-.intro-progress{position:absolute;top:64px;left:12px;width:36px;height:4px}
-.intro-count{position:absolute;top:6px;left:12px;font-size:10px;opacity:.85}
-#introSkip{display:none;position:fixed;top:8px;right:10px;z-index:47;pointer-events:auto;
-  background:rgba(255,253,248,.92);color:#5a4632;border:1px solid var(--line);
-  border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}
-body.intro-on #introSkip{display:block}
 @keyframes introBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#festivalIntro *,#festivalBack *,#festivalFront *{animation:none!important}}
 
@@ -1220,6 +1207,37 @@ html[data-mode="light"] .login{background:linear-gradient(170deg,#fbf7ef,#f3ecdc
 #swipeHint{position:fixed;left:0;top:50%;transform:translate(-110%,-50%);z-index:80;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(242,118,92,.94);color:#fff;font-size:24px;font-weight:800;box-shadow:0 10px 28px rgba(0,0,0,.28);pointer-events:none;transition:transform .12s ease-out,opacity .12s}
 #swipeHint.on{transform:translate(10px,-50%)}
 .profile-mobile{color:var(--muted);font-weight:700;margin-top:2px}
+
+/* ===== v5.4.0 Phone-photo fixes: simple medium greeting, day-circle
+   text clear of the ring, round header buttons, no Skip/countdown ===== */
+/* Date + greeting + subtitle: simple, medium, one line */
+.home-date{font-size:11.5px;letter-spacing:1.6px;line-height:1.45;margin-top:12px}
+.greet-serif{font-size:clamp(24px,6.5vw,28px);font-weight:600;line-height:1.25;
+  margin:6px 0 4px;overflow-wrap:break-word;hyphens:auto}
+.greet-serif .nm{border-bottom-width:2px;padding-bottom:1px}
+.calm-line{font-size:14px;line-height:1.45;margin-bottom:4px}
+/* Header circles stay perfectly round (never oval/squished) */
+header.top .logo{flex:0 0 auto;aspect-ratio:1}
+header.top>div{min-width:0}
+.mode-toggle,.bellbtn,.avatarbtn{flex:0 0 auto;flex-shrink:0;aspect-ratio:1;
+  padding:0;box-sizing:border-box}
+.mode-toggle{width:42px;height:42px}
+.bellbtn{width:44px;height:44px}
+.avatarbtn{width:46px;height:46px}
+/* Day circle: bigger responsive ring, thinner stroke, inner text
+   confined to the middle 62% so nothing touches the ring */
+.day-clock{width:min(240px,68vw);height:auto;aspect-ratio:1;margin:0 auto}
+.day-clock svg{width:100%;height:100%;display:block}
+.dc-track{stroke-width:7}
+.dc-arc{stroke-width:7}
+.dc-centre{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:62%;max-width:62%;padding:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;text-align:center}
+.dc-centre small{font-size:10.5px;letter-spacing:1.2px;line-height:1.3;
+  max-width:100%;overflow-wrap:break-word}
+.dc-centre b{font-size:34px;line-height:1.05}
+.dc-centre span{font-size:12px;line-height:1.4;max-width:100%;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -1232,11 +1250,7 @@ html[data-mode="light"] .login{background:linear-gradient(170deg,#fbf7ef,#f3ecdc
 <h2>Planora is private</h2><p>Your details stay on this device.<br>Come back to continue.</p></div></div>
 <div id="festivalIntro" aria-hidden="true">
   <div class="intro-head" id="introHead"></div>
-  <div class="intro-greet" id="introGreet"></div>
-  <div class="intro-progress"><i id="introBar" style="width:100%"></i></div>
-  <div class="intro-count" id="introCount"></div>
 </div>
-<button type="button" id="introSkip">Skip ✕</button>
 
 
 
@@ -1315,17 +1329,17 @@ html[data-mode="light"] .login{background:linear-gradient(170deg,#fbf7ef,#f3ecdc
           <select id="autoLockSel" aria-label="Auto-lock after idle">
             <option value="0">Off</option><option value="1">1 min</option>
             <option value="5">5 min</option><option value="15">15 min</option></select></div>
-        <div class="set-row"><div><b>Festival theme</b><small>Small background header strip only for 1 minute on open, then fades softer — never overlaps text, no footer theme</small></div>
+        <div class="set-row"><div><b>Festival theme</b><small>Small background header strip only for 1 minute on open, then auto-fades softer — no Skip/countdown, never overlaps text, no footer theme</small></div>
           <button class="btn ghost small" id="festReplay" type="button">Replay theme</button></div>
         <div class="set-row"><div><b>Theme</b><small id="themeChip">Planora theme</small></div>
           <span class="themechip fest" id="festivalChip" hidden></span></div>
         <div class="set-row"><div><b>Your data</b><small>Saved only on this device. Local login only — no OTP/server verification, no sync.</small></div>
-          <span class="themechip">Planora v5.3.0</span></div>
+          <span class="themechip">Planora v5.4.0</span></div>
       </div>
     </div>
   </section>
 
-  <footer>Planora v5.3.0</footer>
+  <footer>Planora v5.4.0</footer>
 </div>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Main navigation">
@@ -2390,7 +2404,7 @@ function ingestSteps(n){
   if(steps>0) return ingestNotification({app:"Health",text:steps+" steps today"});
   return null;
 }
-window.PlanoraAuto={version:"5.3.0",ingestNotification,ingestSteps,
+window.PlanoraAuto={version:"5.4.0",ingestNotification,ingestSteps,
   parseNotificationText};
 document.addEventListener("planora-notification",e=>ingestNotification(e.detail));
 async function pollNativeBridge(){
@@ -2572,8 +2586,8 @@ function initPrivacy(){
    even subtler strip elements. Reserved top padding keeps header,
    greeting, title, tabs and cards below the strip — nothing ever
    overlaps words. No footer theme. Re-opening/logging in shows it
-   again. Tiny Skip in the strip corner. */
-let introTimer=null, introTick=null, introShown=false;
+   again. No Skip button or countdown — it auto-fades after 60s. */
+let introTimer=null, introShown=false;
 const INTRO_SECONDS=60;
 function introScene(kind){
   /* v5.2.0: tiny corner clusters only (max 44px, low opacity via CSS),
@@ -2599,7 +2613,7 @@ function introScene(kind){
 }
 function endFestivalIntro(fast){
   const el=$("#festivalIntro"); if(!el) return;
-  clearTimeout(introTimer); clearInterval(introTick);
+  clearTimeout(introTimer);
   el.classList.add("fading");
   setTimeout(()=>{ el.classList.remove("on","fading");
     document.body.classList.remove("intro-on"); }, fast?350:1000);
@@ -2609,19 +2623,12 @@ function startFestivalIntro(force){
   if(!fest){ if(force) toast("No festival theme right now — it comes 7 days before each festival 🌙"); return; }
   if(introShown && !force) return;
   introShown=true;
-  $("#introHead").innerHTML=introScene(fest.kind); /* header only */
-  $("#introGreet").textContent=(FEST_ICON[fest.kind]||"✨")+" "+fest.greet+
-    (fest.inDays===0?" · Today":" · in "+fest.inDays+(fest.inDays===1?" day":" days"));
+  $("#introHead").innerHTML=introScene(fest.kind); /* header only, no Skip/countdown */
   const el=$("#festivalIntro");
   el.classList.remove("fading"); el.classList.add("on");
   document.body.classList.add("intro-on");
-  let left=INTRO_SECONDS;
-  const paint=()=>{ $("#introCount").textContent=left+"s";
-    $("#introBar").style.width=(left/INTRO_SECONDS*100)+"%"; };
-  paint();
-  clearTimeout(introTimer); clearInterval(introTick);
-  introTick=setInterval(()=>{ left--; if(left<=0){ endFestivalIntro(false); } else paint(); },1000);
-  introTimer=setTimeout(()=>endFestivalIntro(false),INTRO_SECONDS*1000);
+  clearTimeout(introTimer);
+  introTimer=setTimeout(()=>endFestivalIntro(false),INTRO_SECONDS*1000); /* auto-fades after 60s */
 }
 
 function homeCatTile(kind,c,small){
@@ -2745,7 +2752,7 @@ function renderHome(){
 
   $("#view-home").innerHTML = `
     <div class="home-date">${esc(fullDateLabel(appToday()))}${fest?` · ${esc(fest.greet)}`:""}</div>
-    <h2 class="greet-serif">${greetingWord()}<br><span class="nm">${esc(userFirstName())}</span></h2>
+    <h2 class="greet-serif">${greetingWord()} <span class="nm">${esc(userFirstName())}</span></h2>
     <p class="calm-line">Here's your calm plan for today.</p>
     ${lifePillsHtml()}
     ${lifeSection==="today" ? todayLifeHtml()+autoCaptureHtml() : ""}
@@ -3931,7 +3938,6 @@ $("#pinBtn").onclick=async()=>{
     refreshPinBtn(); toast("PIN lock on 🔒");
   }
 };
-$("#introSkip").onclick=()=>endFestivalIntro(true);
 $("#unlockBtn").onclick=async()=>{
   const pin=$("#pinInput").value;
   if(await sha256(pin)===localStorage.getItem(PIN_KEY)){
