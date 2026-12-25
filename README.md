@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v4.1.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v5.0.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,51 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v5.0.0
+- **Auto Capture centre (less manual entry):** notification / health
+  details are captured automatically where the platform allows it and
+  sorted into the right place — UPI/bank debit & credit notifications
+  become Money spends/income with merchant + category guess (food,
+  bills, shopping, travel, health), step counts update Health, and
+  birthday / bill / medicine / meeting messages become reminders in
+  the matching category. Captures land in an Auto Capture inbox with
+  source, confidence and one-tap **Add / Edit / Dismiss**; turn
+  **Auto-add** on and confident captures (≥75%) add themselves.
+  Duplicates are deduped by hash. Important reminders and plans are
+  still added manually, as before. Parsing and storage are entirely
+  on-device — no account, no sync, nothing leaves the phone.
+- **Android bridge (`window.PlanoraNative`):** the Android wrapper
+  implements `setSecureScreen(true)` (FLAG_SECURE — no screenshots,
+  screen recording or recents preview), `requestNotificationAccess()`
+  (system notification-listener settings; the user grants it),
+  `getPendingNotifications()` (JSON array of
+  `{app, package, title, text, time}`, cleared after return) and
+  `getTodaySteps()` (Health Connect steps or null). Native code can
+  also push live captures via
+  `window.PlanoraAuto.ingestNotification({app, package, title, text, time})`
+  and `window.PlanoraAuto.ingestSteps(n)`.
+- **Web / iOS honesty:** browsers and iOS cannot read other apps'
+  notifications or health data, so on web the centre falls back to
+  **paste-a-notification** parsing (same parser), clearly labelled.
+- **Privacy shield + auto-lock:** a blur cover appears when you leave
+  the app (tab hidden / window blur), and the PIN can auto-lock again
+  after 1 / 5 / 15 idle minutes. Web pages cannot block screenshots —
+  that protection is the Android app's FLAG_SECURE above.
+- **Festival intro (1 minute):** on open / login during a festival
+  window (7 days before → festival day), an elaborate animated
+  header + footer scene plays for **60 seconds** with a subtle
+  countdown and Skip, then fades away to the subtle corner elements.
+  Re-opening or logging in again shows it again; replay anytime from
+  Profile. Christmas: Santa + reindeer roaming the header, tree /
+  snowman / gifts in the footer, snowfall. Diwali/Navratri: crackers
+  and fireworks, lamps and marigold header + footer. Pongal: cow,
+  sugarcane, overflowing pot and kolam. Independence/Republic Day:
+  saffron-white-green flag waving with petals. Onam: pookalam, lamp,
+  banana leaves, boat. Ramzan/Bakrid: swinging lanterns and crescent.
+  Holi: colour clouds. New Year: fireworks. Elegant bright-delicate
+  style, text stays readable, pause-animations and reduced-motion
+  respected.
 
 ## What's new in v4.1.0
 - **Bright delicate colours (approved preview):** a little brighter —
