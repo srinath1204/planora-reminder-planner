@@ -1,7 +1,8 @@
-# Planora — Reminder + Planner 🌙
+# Planora — Life Planner 🌙
 
-Elegant realistic premium reminder + planner app (v3.0.0). Two separate sections, every subcategory with its
-own prominent icon and colour.
+Elegant realistic premium life planner (v4.0.0): Today · Plans · Health ·
+Money · Family · Library · Journal, plus the full Reminder + Planner.
+Every subcategory keeps its own realistic icon and soft colour.
 
 ## Reminder
 Birthday · Anniversary · Favourite Person · Important Date · Bills & EMI ·
@@ -21,6 +22,36 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v4.0.0
+- **Life Planner sections (approved preview):** a pill row on Home —
+  **Today · Plans · Health · Money · Family · Library · Journal** —
+  in the same elegant cream/charcoal realistic style, little
+  colourful, not over. Existing Reminder/Planner data, categories,
+  dynamic fields and bottom nav are kept and mapped into the sections.
+- **Today:** sky gradient follows the time of day (morning /
+  afternoon / evening / night), circular day clock with Now/next,
+  Water / Steps / Reading / Money-left cards, Coming up, and
+  **Drag your day** — drag a timed block or use ↑ ↓ to swap times
+  (saved). Week strip, mood, plain-words add and the receipt plan stay.
+- **Plans:** **Climb your goals** mountain with flags from plan /
+  savings / weight progress, and **Flip a trip** postcards that flip
+  to a packing checklist.
+- **Health:** water bottle tracker, manual walk/steps log (8,000
+  goal, no health-app sync), sleep target slider, weight card.
+- **Money:** this-month spending pie + bars by category (manual
+  spends + bill reminders), add a spend, daily budget / money left,
+  and a **savings jar** that fills (jar + savings plans).
+- **Family:** birthday countdown cakes (tap to light, count the
+  sleeps), **spin-for-chores** wheel, and a plants watering checklist.
+- **Library:** reading now with tap-to-log pages, reading goal,
+  bookshelf spines, and a last-12-weeks heatmap.
+- **Journal:** **year in pixels** mood grid, **focus garden** flowers
+  that grow with finished focus sessions, and a one-line journal.
+- **One-click dark/light** toggle in the header (Light/Dark/System
+  still in Profile). All new logs are manual and device-only
+  (localStorage) — no account, no sync. Festival corner elements,
+  7-day rule, PIN, pause-animations and reduced-motion kept.
 
 ## What's new in v3.0.0
 - **Elegant realistic premium (approved preview):** soft warm cream

@@ -1,7 +1,7 @@
 {
   "name": "planora-reminder-planner",
-  "version": "3.0.0",
-  "description": "Planora \u2014 premium Reminder + Planner PWA. Birthdays, bills, insurance, trips, buying plans and goals. Data stays on your device.",
+  "version": "4.0.0",
+  "description": "Planora Life Planner \u2014 Today, Plans, Health, Money, Family, Library, Journal, plus reminders and plans. Data stays on your device.",
   "private": true,
   "engines": {
     "node": ">=18"

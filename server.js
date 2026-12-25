@@ -1,6 +1,6 @@
 "use strict";
 /**
- * Planora — Reminder + Planner
+ * Planora — Life Planner
  * Dependency-free Node.js server (Render-ready).
  * Serves the static PWA in public/ with strict security headers.
  * Personal reminder/planner data never reaches this server:
@@ -10,7 +10,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const VERSION = "3.0.0";
+const VERSION = "4.0.0";
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
