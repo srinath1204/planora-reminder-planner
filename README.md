@@ -1,6 +1,6 @@
 # Planora — Reminder + Planner 🌙
 
-Premium reminder + planner app (v1.9.0). Two separate sections, every subcategory with its
+Premium reminder + planner app (v2.0.0). Two separate sections, every subcategory with its
 own prominent icon and colour.
 
 ## Reminder
@@ -21,6 +21,26 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v2.0.0
+- **Cozy tiny festival village home, like the reel:** while a festival is
+  active, Home opens with a time greeting ("Good morning / afternoon /
+  evening, Srinath") and the full date over the HD village scene sky,
+  a festival greeting chip, and a row of **7 hanging themed lights** —
+  red/gold/green ornaments for Christmas, diyas for Diwali/Navratri,
+  lanterns for Ramzan/Bakrid, sun-petal lights for Pongal, and themed
+  lights for Onam, Holi, New Year and Independence/Republic Day. The
+  lights sway gently; how many are lit follows your completed reminders
+  + plans (up to 7), and tapping a light toggles its glow with a sparkle
+  (remembered on this device). Cozy glass cards show due today,
+  completed, coming in 7 days and active plans, with the village houses
+  glowing along the bottom and all the moving elements from v1.9.0
+  (snow, embers, petals, glints, Santa, twinkle, fireworks) still
+  flowing. No banner box, no toy/cartoon art, text and categories stay
+  clear in Light/Dark/System modes, and pause-animations /
+  `prefers-reduced-motion` stop the motion. Normal Home returns when no
+  festival is active; tabs, dynamic category fields, data and the
+  7-days-before-through-festival-day rule are unchanged.
 
 ## What's new in v1.9.0
 - **HD realistic festival village themes with moving elements:** like a cozy
