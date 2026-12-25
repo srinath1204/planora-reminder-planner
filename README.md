@@ -1,6 +1,6 @@
 # Planora — Life Planner 🌙
 
-Elegant realistic premium life planner (v4.0.0): Today · Plans · Health ·
+Elegant realistic premium life planner (v4.1.0): Today · Plans · Health ·
 Money · Family · Library · Journal, plus the full Reminder + Planner.
 Every subcategory keeps its own realistic icon and soft colour.
 
@@ -22,6 +22,20 @@ Home/Family · Work/Project · Learning · Route/Stops · Event · Food Routine 
 - Checklist steps with auto progress %, target date, budget
 - Current → goal value (e.g. 82 kg → 75 kg), status, notes
 - Home dashboard: today, next 7 days, active plans, stats, quick add
+
+## What's new in v4.1.0
+- **Bright delicate colours (approved preview):** a little brighter —
+  coral / sky / mint / lavender / peach / gold delicate pastel washes
+  on the section pills (each section its own colour), Today mini
+  cards, calm cards, category tiles, receipt pills and mood faces;
+  sunrise-gradient day-clock arc; brighter spending pie, chore
+  wheel, bookshelf spines, heatmap, year-in-pixels, savings jar and
+  focus garden. Realistic icons/images stay prominent (larger,
+  slightly more vivid tiles). Still premium delicate and elegant
+  simple — not over colourful, no over lighting; cream Light and
+  charcoal Dark both stay readable. All v4.0.0 Life Planner
+  categories, features, data, subtle festival elements and modes
+  are unchanged.
 
 ## What's new in v4.0.0
 - **Life Planner sections (approved preview):** a pill row on Home —
